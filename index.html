@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>UST JUDO MANAGER</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0b1422;
+--panel:#111f32;
+--line:#263b55;
+--text:#edf4fc;
+--muted:#9aacc1;
+--blue:#2785d8;
+--gold:#efb94c;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);
+color:var(--text);
+font-family:Cairo,sans-serif;
+min-height:100vh;
+}
+.container{max-width:1150px;margin:auto;padding:22px}
+header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:35px;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+width:50px;height:50px;border-radius:14px;
+background:linear-gradient(135deg,#2785d8,#16466f);
+display:grid;place-items:center;font-size:25px;
+}
+h1{font-size:20px;margin:0}
+.subtitle{font-size:12px;color:var(--muted)}
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:18px;padding:25px;
+}
+.login{max-width:430px;margin:70px auto}
+h2{margin-top:0}
+label{display:block;margin:14px 0 6px;font-size:13px}
+input{
+width:100%;padding:13px;
+border-radius:10px;border:1px solid var(--line);
+background:#0b1728;color:white;font:inherit;
+}
+button{
+border:0;border-radius:10px;padding:12px 18px;
+background:var(--blue);color:white;
+font-family:inherit;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.6}
+.full{width:100%;margin-top:20px}
+.secondary{background:#203650;border:1px solid var(--line)}
+.hidden{display:none!important}
+.message{font-size:13px;color:var(--gold);margin-top:12px}
+.error{color:#ff8992}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:14px;margin:22px 0;
+}
+.stat{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:18px;
+}
+.number{font-size:29px;color:var(--gold);font-weight:800}
+.caption{font-size:13px;color:var(--muted)}
+.modules{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+.module{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:20px;
+}
+.module strong{display:block;margin:8px 0}
+.module small{color:var(--muted)}
+.section-title{
+display:flex;justify-content:space-between;
+align-items:center;margin:28px 0 14px;
+}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold);background:#172941}
+.note{color:var(--muted);font-size:12px;margin-top:15px}
+@media(max-width:700px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.modules{grid-template-columns:repeat(2,1fr)}
+.container{padding:13px}
+}
+@media(max-width:420px){
+.modules{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<div class="brand">
+<div class="logo">柔</div>
+<div>
+<h1>UST JUDO MANAGER</h1>
+<div class="subtitle">منصة إدارة مسابقات الجودو</div>
+</div>
+</div>
+</header>
+
+<!-- LOGIN -->
+<section id="loginView" class="panel login">
+<h2>تسجيل الدخول</h2>
+<p class="subtitle">مرحباً بك في منصة إدارة الجودو.</p>
+
+<form id="loginForm">
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" required>
+
+<label>كلمة المرور</label>
+<input id="password" type="password" required>
+
+<button class="full" id="loginBtn">دخول إلى المنصة</button>
+</form>
+
+<div id="loginMsg" class="message"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="appView" class="hidden">
+
+<div class="section-title">
+<div>
+<h2>لوحة التحكم</h2>
+<div id="userLine" class="subtitle"></div>
+</div>
+<button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+</div>
+
+<div class="stats">
+<div class="stat">
+<div class="number" id="athletesCount">—</div>
+<div class="caption">الرياضيون</div>
+</div>
+
+<div class="stat">
+<div class="number" id="competitionsCount">—</div>
+<div class="caption">المنافسات</div>
+</div>
+
+<div class="stat">
+<div class="number" id="boutsCount">—</div>
+<div class="caption">المنازلات</div>
+</div>
+
+<div class="stat">
+<div class="number" id="medalsCount">—</div>
+<div class="caption">الميداليات</div>
+</div>
+</div>
+
+<div class="section-title">
+<h3>أقسام المنصة</h3>
+</div>
+
+<div class="modules">
+
+<div class="module">
+<span>🥋</span>
+<strong>إدارة الرياضيين</strong>
+<small>ملفات وقوائم الرياضيين</small>
+</div>
+
+<div class="module">
+<span>🏆</span>
+<strong>المنافسات</strong>
+<small>إنشاء وإدارة البطولات</small>
+</div>
+
+<div class="module">
+<span>⚖️</span>
+<strong>الفئات والأوزان</strong>
+<small>الفئات العمرية والوزنية</small>
+</div>
+
+<div class="module">
+<span>🎯</span>
+<strong>القرعة</strong>
+<small>تنظيم جداول المنافسة</small>
+</div>
+
+<div class="module">
+<span>⏱️</span>
+<strong>المنازلات والتحكيم</strong>
+<small>تسجيل أحداث النزال</small>
+</div>
+
+<div class="module">
+<span>🥇</span>
+<strong>النتائج والتتويجات</strong>
+<small>الترتيب والميداليات</small>
+</div>
+
+</div>
+
+<div class="section-title">
+<h3>الرياضيون المسجلون</h3>
+<button class="secondary" id="refreshBtn">تحديث</button>
+</div>
+
+<div class="tablebox">
+<table>
+<thead id="athleteHead"></thead>
+<tbody id="athleteRows">
+<tr><td>تحميل البيانات...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="dataMsg" class="note"></div>
+
+</section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// إعداد الاتصال بقاعدة البيانات
+const SUPABASE_URL = "ضع رابط مشروع Supabase هنا";
+const SUPABASE_ANON_KEY = "ضع مفتاح Publishable الخاص بالمشروع هنا";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id,text,error=false){
+const el=$(id);
+el.textContent=text;
+el.classList.toggle("error",error);
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function showApp(user){
+$("loginView").classList.add("hidden");
+$("appView").classList.remove("hidden");
+$("userLine").textContent=user.email;
+loadDashboard();
+}
+
+async function countRows(table){
+const {count,error}=await db
+.from(table)
+.select("*",{count:"exact",head:true});
+
+if(error) throw error;
+return count ?? 0;
+}
+
+async function loadAthletes(){
+
+const {data,error}=await db
+.from("athletes")
+.select("*")
+.limit(10);
+
+if(error){
+$("athleteRows").innerHTML=
+"<tr><td>تعذر تحميل الرياضيين: "+
+escapeHTML(error.message)+"</td></tr>";
+return;
+}
+
+if(!data || data.length===0){
+$("athleteHead").innerHTML="<tr><th>البيانات</th></tr>";
+$("athleteRows").innerHTML=
+"<tr><td>لا توجد بيانات حالياً</td></tr>";
+return;
+}
+
+const keys=Object.keys(data[0])
+.filter(k=>!["id","created_at","updated_at"].includes(k))
+.slice(0,5);
+
+$("athleteHead").innerHTML=
+"<tr>"+keys.map(k=>"<th>"+escapeHTML(k)+"</th>").join("")+"</tr>";
+
+$("athleteRows").innerHTML=data.map(row=>
+"<tr>"+keys.map(k=>
+"<td>"+escapeHTML(row[k]??"—")+"</td>"
+).join("")+"</tr>"
+).join("");
+}
+
+async function loadDashboard(){
+
+showMessage("dataMsg","جارٍ الاتصال بقاعدة البيانات...");
+
+try{
+
+const [athletes,competitions,bouts,medals]=
+await Promise.all([
+countRows("athletes"),
+countRows("competitions"),
+countRows("bouts"),
+countRows("medals")
+]);
+
+$("athletesCount").textContent=athletes;
+$("competitionsCount").textContent=competitions;
+$("boutsCount").textContent=bouts;
+$("medalsCount").textContent=medals;
+
+await loadAthletes();
+
+showMessage("dataMsg","تم تحديث البيانات.");
+
+}catch(error){
+
+showMessage(
+"dataMsg",
+"تعذر تحميل البيانات: "+error.message,
+true
+);
+
+}
+}
+
+// تسجيل الدخول
+$("loginForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+const btn=$("loginBtn");
+btn.disabled=true;
+btn.textContent="جارٍ التحقق...";
+
+const {data,error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+
+btn.disabled=false;
+btn.textContent="دخول إلى المنصة";
+
+if(error){
+showMessage("loginMsg",error.message,true);
+return;
+}
+
+showMessage("loginMsg","");
+showApp(data.user);
+
+});
+
+// تسجيل الخروج
+$("logoutBtn").addEventListener("click",async()=>{
+
+await db.auth.signOut();
+
+$("appView").classList.add("hidden");
+$("loginView").classList.remove("hidden");
+$("loginForm").reset();
+
+});
+
+// تحديث البيانات
+$("refreshBtn").addEventListener("click",loadDashboard);
+
+// استعادة الجلسة
+(async()=>{
+const {data:{session}}=await db.auth.getSession();
+if(session) showApp(session.user);
+})();
+
+</script>
+</body>
+</html>
