@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243a">
 <title>UST JUDO MANAGER</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
 --bg:#0b1422;
@@ -16,8 +18,11 @@
 --muted:#9aacc1;
 --blue:#2785d8;
 --gold:#efb94c;
+--red:#e45b66;
 }
+
 *{box-sizing:border-box}
+
 body{
 margin:0;
 background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);
@@ -25,77 +30,214 @@ color:var(--text);
 font-family:Cairo,sans-serif;
 min-height:100vh;
 }
-.container{max-width:1150px;margin:auto;padding:22px}
+
+.container{
+max-width:1150px;
+margin:auto;
+padding:22px;
+}
+
 header{
-display:flex;justify-content:space-between;
-align-items:center;margin-bottom:35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
 }
-.brand{display:flex;align-items:center;gap:13px}
+
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
+}
+
 .logo{
-width:50px;height:50px;border-radius:14px;
+width:50px;
+height:50px;
+border-radius:14px;
 background:linear-gradient(135deg,#2785d8,#16466f);
-display:grid;place-items:center;font-size:25px;
+display:grid;
+place-items:center;
+font-size:25px;
+font-weight:bold;
 }
+
 h1{font-size:20px;margin:0}
-.subtitle{font-size:12px;color:var(--muted)}
+
+.subtitle{
+font-size:13px;
+color:var(--muted);
+}
+
 .panel{
 background:var(--panel);
 border:1px solid var(--line);
-border-radius:18px;padding:25px;
+border-radius:18px;
+padding:25px;
 }
-.login{max-width:430px;margin:70px auto}
+
+.login{
+max-width:440px;
+margin:65px auto;
+}
+
 h2{margin-top:0}
-label{display:block;margin:14px 0 6px;font-size:13px}
+
+label{
+display:block;
+margin:14px 0 6px;
+font-size:13px;
+}
+
 input{
-width:100%;padding:13px;
-border-radius:10px;border:1px solid var(--line);
-background:#0b1728;color:white;font:inherit;
+width:100%;
+padding:13px;
+border-radius:10px;
+border:1px solid var(--line);
+background:#0b1728;
+color:white;
+font:inherit;
+outline:none;
 }
+
+input:focus{border-color:var(--blue)}
+
 button{
-border:0;border-radius:10px;padding:12px 18px;
-background:var(--blue);color:white;
-font-family:inherit;font-weight:bold;cursor:pointer;
+border:0;
+border-radius:10px;
+padding:12px 18px;
+background:var(--blue);
+color:white;
+font-family:inherit;
+font-weight:bold;
+cursor:pointer;
 }
-button:disabled{opacity:.6}
-.full{width:100%;margin-top:20px}
-.secondary{background:#203650;border:1px solid var(--line)}
-.hidden{display:none!important}
-.message{font-size:13px;color:var(--gold);margin-top:12px}
+
+button:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+.full{
+width:100%;
+margin-top:20px;
+}
+
+.secondary{
+background:#203650;
+border:1px solid var(--line);
+}
+
+.link{
+display:block;
+margin-top:15px;
+text-align:center;
+color:#65b6ff;
+cursor:pointer;
+font-size:13px;
+}
+
+.message{
+font-size:13px;
+color:var(--gold);
+margin-top:12px;
+line-height:1.8;
+}
+
 .error{color:#ff8992}
+.success{color:#69d9a0}
+
+.hidden{display:none!important}
+
 .stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:14px;margin:22px 0;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin:22px 0;
 }
+
 .stat{
-background:var(--panel);border:1px solid var(--line);
-border-radius:14px;padding:18px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:18px;
 }
-.number{font-size:29px;color:var(--gold);font-weight:800}
-.caption{font-size:13px;color:var(--muted)}
+
+.number{
+font-size:29px;
+color:var(--gold);
+font-weight:800;
+}
+
+.caption{
+font-size:13px;
+color:var(--muted);
+}
+
 .modules{
-display:grid;grid-template-columns:repeat(3,1fr);
+display:grid;
+grid-template-columns:repeat(3,1fr);
 gap:14px;
 }
+
 .module{
-background:var(--panel);border:1px solid var(--line);
-border-radius:14px;padding:20px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:20px;
 }
-.module strong{display:block;margin:8px 0}
+
+.module strong{
+display:block;
+margin:8px 0;
+}
+
 .module small{color:var(--muted)}
+
 .section-title{
-display:flex;justify-content:space-between;
-align-items:center;margin:28px 0 14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin:28px 0 14px;
 }
-.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
-th{color:var(--gold);background:#172941}
-.note{color:var(--muted);font-size:12px;margin-top:15px}
+
+.tablebox{
+overflow:auto;
+border:1px solid var(--line);
+border-radius:12px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:550px;
+}
+
+th,td{
+text-align:right;
+padding:12px;
+border-bottom:1px solid var(--line);
+font-size:13px;
+}
+
+th{
+color:var(--gold);
+background:#172941;
+}
+
+.note{
+color:var(--muted);
+font-size:12px;
+margin-top:15px;
+line-height:1.8;
+}
+
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .modules{grid-template-columns:repeat(2,1fr)}
 .container{padding:13px}
 }
+
 @media(max-width:420px){
 .modules{grid-template-columns:1fr}
 }
@@ -117,34 +259,117 @@ th{color:var(--gold);background:#172941}
 
 <!-- LOGIN -->
 <section id="loginView" class="panel login">
+
 <h2>تسجيل الدخول</h2>
-<p class="subtitle">مرحباً بك في منصة إدارة الجودو.</p>
+<p class="subtitle">مرحباً بك في منصة UST JUDO MANAGER</p>
 
 <form id="loginForm">
+
 <label>البريد الإلكتروني</label>
-<input id="email" type="email" required>
+<input id="email" type="email" required autocomplete="username">
 
 <label>كلمة المرور</label>
-<input id="password" type="password" required>
+<input id="password" type="password" required autocomplete="current-password">
 
-<button class="full" id="loginBtn">دخول إلى المنصة</button>
+<button class="full" id="loginBtn" type="submit">
+دخول إلى المنصة
+</button>
+
 </form>
 
 <div id="loginMsg" class="message"></div>
+
+<span class="link" id="forgotLink">
+نسيت كلمة المرور؟
+</span>
+
+</section>
+
+<!-- FORGOT PASSWORD -->
+<section id="forgotView" class="panel login hidden">
+
+<h2>استعادة كلمة المرور</h2>
+
+<p class="subtitle">
+أدخل بريدك الإلكتروني لنرسل إليك رابط استعادة كلمة المرور.
+</p>
+
+<form id="forgotForm">
+
+<label>البريد الإلكتروني</label>
+<input id="forgotEmail" type="email" required>
+
+<button class="full" id="forgotBtn" type="submit">
+إرسال رابط الاستعادة
+</button>
+
+</form>
+
+<div id="forgotMsg" class="message"></div>
+
+<span class="link" id="backLogin1">
+العودة إلى تسجيل الدخول
+</span>
+
+</section>
+
+<!-- RESET PASSWORD -->
+<section id="resetView" class="panel login hidden">
+
+<h2>تعيين كلمة مرور جديدة</h2>
+
+<p class="subtitle">
+أدخل كلمة المرور الجديدة لحسابك.
+</p>
+
+<form id="resetForm">
+
+<label>كلمة المرور الجديدة</label>
+<input
+id="newPassword"
+type="password"
+minlength="8"
+required
+autocomplete="new-password"
+placeholder="8 أحرف على الأقل">
+
+<label>تأكيد كلمة المرور</label>
+<input
+id="confirmPassword"
+type="password"
+minlength="8"
+required
+autocomplete="new-password"
+placeholder="أعد كتابة كلمة المرور">
+
+<button class="full" id="resetBtn" type="submit">
+حفظ كلمة المرور الجديدة
+</button>
+
+</form>
+
+<div id="resetMsg" class="message"></div>
+
 </section>
 
 <!-- DASHBOARD -->
 <section id="appView" class="hidden">
 
 <div class="section-title">
+
 <div>
 <h2>لوحة التحكم</h2>
 <div id="userLine" class="subtitle"></div>
 </div>
-<button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+
+<button class="secondary" id="logoutBtn">
+تسجيل الخروج
+</button>
+
 </div>
 
 <div class="stats">
+
 <div class="stat">
 <div class="number" id="athletesCount">—</div>
 <div class="caption">الرياضيون</div>
@@ -164,6 +389,7 @@ th{color:var(--gold);background:#172941}
 <div class="number" id="medalsCount">—</div>
 <div class="caption">الميداليات</div>
 </div>
+
 </div>
 
 <div class="section-title">
@@ -211,34 +437,49 @@ th{color:var(--gold);background:#172941}
 </div>
 
 <div class="section-title">
+
 <h3>الرياضيون المسجلون</h3>
-<button class="secondary" id="refreshBtn">تحديث</button>
+
+<button class="secondary" id="refreshBtn">
+تحديث
+</button>
+
 </div>
 
 <div class="tablebox">
+
 <table>
-<thead id="athleteHead"></thead>
+<thead id="athleteHead">
+<tr><th>البيانات</th></tr>
+</thead>
+
 <tbody id="athleteRows">
 <tr><td>تحميل البيانات...</td></tr>
 </tbody>
+
 </table>
+
 </div>
 
 <div id="dataMsg" class="note"></div>
 
 </section>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-// إعداد الاتصال بقاعدة البيانات
+// ===================================
+// SUPABASE CONNECTION
+// ===================================
 
-const SUPABASE_URL = "https://vumjzgcfipkewbcwhqlm.supabase.co";
+const SUPABASE_URL =
+"https://vumjzgcfipkewbcwhqlm.supabase.co";
 
-const SUPABASE_ANON_KEY = "sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
-
+const SUPABASE_ANON_KEY =
+"sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
 
 const db = window.supabase.createClient(
 SUPABASE_URL,
@@ -247,33 +488,95 @@ SUPABASE_ANON_KEY
 
 const $ = id => document.getElementById(id);
 
-function showMessage(id,text,error=false){
+let recoveryMode = false;
+let authReady = false;
+
+// ===================================
+// GENERAL FUNCTIONS
+// ===================================
+
+function showMessage(id,text,type="normal"){
+
 const el=$(id);
+
 el.textContent=text;
-el.classList.toggle("error",error);
+
+el.className="message";
+
+if(type==="error") el.classList.add("error");
+if(type==="success") el.classList.add("success");
+
+}
+
+function hideAllViews(){
+
+[
+"loginView",
+"forgotView",
+"resetView",
+"appView"
+].forEach(id=>{
+$(id).classList.add("hidden");
+});
+
+}
+
+function showLogin(){
+
+hideAllViews();
+
+$("loginView").classList.remove("hidden");
+
+}
+
+function showReset(){
+
+recoveryMode=true;
+
+hideAllViews();
+
+$("resetView").classList.remove("hidden");
+
 }
 
 function escapeHTML(value){
+
 return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[c]));
+
 }
 
+// ===================================
+// DASHBOARD
+// ===================================
+
 function showApp(user){
-$("loginView").classList.add("hidden");
+
+hideAllViews();
+
 $("appView").classList.remove("hidden");
-$("userLine").textContent=user.email;
+
+$("userLine").textContent=user?.email || "";
+
 loadDashboard();
+
 }
 
 async function countRows(table){
+
 const {count,error}=await db
 .from(table)
 .select("*",{count:"exact",head:true});
 
 if(error) throw error;
+
 return count ?? 0;
+
 }
 
 async function loadAthletes(){
@@ -284,17 +587,25 @@ const {data,error}=await db
 .limit(10);
 
 if(error){
+
 $("athleteRows").innerHTML=
 "<tr><td>تعذر تحميل الرياضيين: "+
 escapeHTML(error.message)+"</td></tr>";
+
 return;
+
 }
 
 if(!data || data.length===0){
-$("athleteHead").innerHTML="<tr><th>البيانات</th></tr>";
+
+$("athleteHead").innerHTML=
+"<tr><th>قائمة الرياضيين</th></tr>";
+
 $("athleteRows").innerHTML=
 "<tr><td>لا توجد بيانات حالياً</td></tr>";
+
 return;
+
 }
 
 const keys=Object.keys(data[0])
@@ -302,13 +613,24 @@ const keys=Object.keys(data[0])
 .slice(0,5);
 
 $("athleteHead").innerHTML=
-"<tr>"+keys.map(k=>"<th>"+escapeHTML(k)+"</th>").join("")+"</tr>";
+"<tr>"+
+keys.map(k=>"<th>"+escapeHTML(k)+"</th>").join("")+
+"</tr>";
 
 $("athleteRows").innerHTML=data.map(row=>
-"<tr>"+keys.map(k=>
-"<td>"+escapeHTML(row[k]??"—")+"</td>"
-).join("")+"</tr>"
+"<tr>"+
+keys.map(k=>
+"<td>"+escapeHTML(
+row[k]===null || row[k]===undefined
+?"—"
+:typeof row[k]==="object"
+?JSON.stringify(row[k])
+:row[k]
+)+"</td>"
+).join("")+
+"</tr>"
 ).join("");
+
 }
 
 async function loadDashboard(){
@@ -319,10 +641,12 @@ try{
 
 const [athletes,competitions,bouts,medals]=
 await Promise.all([
+
 countRows("athletes"),
 countRows("competitions"),
 countRows("bouts"),
 countRows("medals")
+
 ]);
 
 $("athletesCount").textContent=athletes;
@@ -332,66 +656,284 @@ $("medalsCount").textContent=medals;
 
 await loadAthletes();
 
-showMessage("dataMsg","تم تحديث البيانات.");
+showMessage(
+"dataMsg",
+"تم تحديث البيانات.",
+"success"
+);
 
 }catch(error){
 
 showMessage(
 "dataMsg",
-"تعذر تحميل البيانات: "+error.message,
-true
+"تعذر تحميل البيانات: "+error.message+
+" — تحقق من الجداول وسياسات الوصول RLS.",
+"error"
 );
 
 }
+
 }
 
-// تسجيل الدخول
+// ===================================
+// LOGIN
+// ===================================
+
 $("loginForm").addEventListener("submit",async e=>{
 
 e.preventDefault();
 
 const btn=$("loginBtn");
+
 btn.disabled=true;
 btn.textContent="جارٍ التحقق...";
 
 const {data,error}=await db.auth.signInWithPassword({
+
 email:$("email").value.trim(),
+
 password:$("password").value
+
 });
 
 btn.disabled=false;
 btn.textContent="دخول إلى المنصة";
 
 if(error){
-showMessage("loginMsg",error.message,true);
+
+showMessage("loginMsg",error.message,"error");
+
 return;
+
 }
 
-showMessage("loginMsg","");
 showApp(data.user);
 
 });
 
-// تسجيل الخروج
+// ===================================
+// FORGOT PASSWORD
+// ===================================
+
+$("forgotLink").addEventListener("click",()=>{
+
+hideAllViews();
+
+$("forgotView").classList.remove("hidden");
+
+$("forgotEmail").value=$("email").value.trim();
+
+});
+
+$("backLogin1").addEventListener("click",showLogin);
+
+$("forgotForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+const btn=$("forgotBtn");
+
+btn.disabled=true;
+btn.textContent="جارٍ الإرسال...";
+
+const email=$("forgotEmail").value.trim();
+
+const redirectTo=
+window.location.origin+
+window.location.pathname;
+
+const {error}=await db.auth.resetPasswordForEmail(
+email,
+{
+redirectTo:redirectTo
+}
+);
+
+btn.disabled=false;
+btn.textContent="إرسال رابط الاستعادة";
+
+if(error){
+
+showMessage(
+"forgotMsg",
+error.message,
+"error"
+);
+
+return;
+
+}
+
+showMessage(
+"forgotMsg",
+"تم إرسال رابط الاستعادة. افحص بريدك الإلكتروني ومجلد الرسائل غير المرغوب فيها.",
+"success"
+);
+
+});
+
+// ===================================
+// PASSWORD RECOVERY
+// ===================================
+
+// يجب الاستماع إلى حدث الاستعادة قبل فحص الجلسة.
+
+db.auth.onAuthStateChange((event,session)=>{
+
+if(event==="PASSWORD_RECOVERY"){
+
+showReset();
+
+}
+
+});
+
+// ===================================
+// SAVE NEW PASSWORD
+// ===================================
+
+$("resetForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+const password=$("newPassword").value;
+
+const confirm=$("confirmPassword").value;
+
+if(password.length<8){
+
+showMessage(
+"resetMsg",
+"كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل.",
+"error"
+);
+
+return;
+
+}
+
+if(password!==confirm){
+
+showMessage(
+"resetMsg",
+"كلمتا المرور غير متطابقتين.",
+"error"
+);
+
+return;
+
+}
+
+const btn=$("resetBtn");
+
+btn.disabled=true;
+btn.textContent="جارٍ حفظ كلمة المرور...";
+
+const {data,error}=await db.auth.updateUser({
+
+password:password
+
+});
+
+btn.disabled=false;
+btn.textContent="حفظ كلمة المرور الجديدة";
+
+if(error){
+
+showMessage(
+"resetMsg",
+error.message,
+"error"
+);
+
+return;
+
+}
+
+recoveryMode=false;
+
+showMessage(
+"resetMsg",
+"تم تغيير كلمة المرور بنجاح.",
+"success"
+);
+
+$("resetForm").reset();
+
+if(data.user){
+
+setTimeout(()=>{
+showApp(data.user);
+},1200);
+
+}
+
+});
+
+// ===================================
+// LOGOUT
+// ===================================
+
 $("logoutBtn").addEventListener("click",async()=>{
 
 await db.auth.signOut();
 
-$("appView").classList.add("hidden");
-$("loginView").classList.remove("hidden");
+recoveryMode=false;
+
 $("loginForm").reset();
+
+showLogin();
 
 });
 
-// تحديث البيانات
-$("refreshBtn").addEventListener("click",loadDashboard);
+// ===================================
+// REFRESH
+// ===================================
 
-// استعادة الجلسة
+$("refreshBtn").addEventListener(
+"click",
+loadDashboard
+);
+
+// ===================================
+// RESTORE SESSION
+// ===================================
+
 (async()=>{
-const {data:{session}}=await db.auth.getSession();
-if(session) showApp(session.user);
+
+const {data,error}=await db.auth.getSession();
+
+authReady=true;
+
+if(error){
+
+showLogin();
+
+return;
+
+}
+
+if(recoveryMode){
+
+showReset();
+
+return;
+
+}
+
+if(data.session){
+
+showApp(data.session.user);
+
+}else{
+
+showLogin();
+
+}
+
 })();
 
 </script>
+
 </body>
 </html>
