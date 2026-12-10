@@ -72,6 +72,10 @@ button:disabled{opacity:.55;cursor:wait}
 .module-icon{font-size:24px}
 .module-clickable{cursor:pointer;transition:.2s}
 .module-clickable:hover{border-color:var(--blue);transform:translateY(-2px)}
+.module-clickable:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:3px
+}
 .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:520px}
 th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
@@ -207,32 +211,42 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
     <div class="section-title"><h3>الإدارة المركزية</h3></div>
 
     <div class="modules">
-      <div class="module">
+      <!-- CLUBS MODULE: NOW CLICKABLE -->
+      <div class="module module-clickable"
+           id="openClubsBtn"
+           role="button"
+           tabindex="0">
         <span class="module-icon">🏢</span>
         <strong>إدارة الأندية</strong>
         <small>إضافة الأندية وتعديل بياناتها</small>
+        <div class="note">اضغط لفتح إدارة الأندية</div>
       </div>
+
       <div class="module">
         <span class="module-icon">👥</span>
         <strong>إدارة المستخدمين</strong>
         <small>المدربون والحكام والمديرون</small>
       </div>
+
       <div class="module module-clickable" id="openCompetitionsBtn" role="button" tabindex="0">
         <span class="module-icon">🏆</span>
         <strong>المنافسات</strong>
         <small>إنشاء ونشر وإدارة المنافسات</small>
         <div class="note">اضغط لفتح إدارة المنافسات</div>
       </div>
+
       <div class="module">
         <span class="module-icon">⚖️</span>
         <strong>الفئات والأوزان</strong>
         <small>إعداد الفئات العمرية والوزنية</small>
       </div>
+
       <div class="module">
         <span class="module-icon">🎯</span>
         <strong>القرعة</strong>
         <small>تنظيم جداول المنافسة</small>
       </div>
+
       <div class="module">
         <span class="module-icon">🥇</span>
         <strong>النتائج والتتويجات</strong>
@@ -246,7 +260,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
       <button class="secondary" id="reloadClubsBtn">تحديث القائمة</button>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="clubsManagementPanel">
       <h3 id="clubFormTitle">إضافة نادٍ جديد</h3>
       <form id="clubForm">
         <div class="form-grid">
@@ -752,6 +766,11 @@ function editClub(club) {
     $("saveClubBtn").textContent = "حفظ التعديلات";
     $("cancelEditBtn").classList.remove("hidden");
     $("clubName").focus();
+
+    $("clubsManagementPanel").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
   } catch (error) {
     showMessage("clubMsg",errorDetails(error),"error");
   }
@@ -839,6 +858,39 @@ $("cancelEditBtn").addEventListener("click",resetClubForm);
 $("reloadClubsBtn").addEventListener("click",async () => {
   await loadClubs();
   await loadAdminDashboard();
+});
+
+// ========================================
+// 6.1 OPEN CLUB MANAGEMENT FROM DASHBOARD
+// ========================================
+
+async function openClubs() {
+  try {
+    ensureAdmin();
+
+    await loadClubs();
+
+    $("clubsManagementPanel").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  } catch (error) {
+    showMessage(
+      "clubMsg",
+      "تعذر فتح إدارة الأندية:\n" + errorDetails(error),
+      "error"
+    );
+  }
+}
+
+$("openClubsBtn").addEventListener("click",openClubs);
+
+$("openClubsBtn").addEventListener("keydown",event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openClubs();
+  }
 });
 
 // ========================================
@@ -1185,7 +1237,6 @@ async function loadCompetitionClubs() {
     $("competitionClubRows").innerHTML =
       '<tr><td colspan="5" class="empty">جارٍ تحميل الأندية المشاركة...</td></tr>';
 
-    // تحميل روابط الأندية بالمنافسة
     const {data:entries,error:entriesError} = await db
       .from("competition_clubs")
       .select("id,competition_id,club_id,registration_status,created_at")
@@ -1199,7 +1250,6 @@ async function loadCompetitionClubs() {
 
     let clubsById = {};
 
-    // تحميل بيانات الأندية المرتبطة
     if (clubIds.length) {
       const {data:clubs,error:clubsError} = await db
         .from("clubs")
