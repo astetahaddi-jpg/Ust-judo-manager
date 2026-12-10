@@ -71,6 +71,8 @@ button:disabled{opacity:.55;cursor:wait}
 .module strong{display:block;margin:8px 0}
 .module small{color:var(--muted)}
 .module-icon{font-size:24px}
+.module-clickable{cursor:pointer;transition:.2s}
+.module-clickable:hover{border-color:var(--blue);transform:translateY(-2px)}
 .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:520px}
 th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
@@ -204,26 +206,33 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
         <strong>إدارة الأندية</strong>
         <small>إضافة الأندية وتعديل بياناتها</small>
       </div>
+
       <div class="module">
         <span class="module-icon">👥</span>
         <strong>إدارة المستخدمين</strong>
         <small>المدربون والحكام والمديرون</small>
       </div>
-      <div class="module">
+
+      <div class="module module-clickable" id="openCompetitionsBtn"
+           role="button" tabindex="0">
         <span class="module-icon">🏆</span>
         <strong>المنافسات</strong>
         <small>إنشاء ونشر وإدارة المنافسات</small>
+        <div class="note">اضغط لفتح إدارة المنافسات</div>
       </div>
+
       <div class="module">
         <span class="module-icon">⚖️</span>
         <strong>الفئات والأوزان</strong>
         <small>إعداد الفئات العمرية والوزنية</small>
       </div>
+
       <div class="module">
         <span class="module-icon">🎯</span>
         <strong>القرعة</strong>
         <small>تنظيم جداول المنافسة</small>
       </div>
+
       <div class="module">
         <span class="module-icon">🥇</span>
         <strong>النتائج والتتويجات</strong>
@@ -291,6 +300,142 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
     </div>
 
     <div id="adminMsg" class="note"></div>
+
+    <!-- COMPETITION MANAGEMENT -->
+    <div id="competitionsSection" class="hidden">
+
+      <div class="section-title">
+        <h3>إدارة المنافسات</h3>
+        <button type="button" class="secondary" id="reloadCompetitionsBtn">
+          تحديث القائمة
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3 id="competitionFormTitle">إنشاء منافسة جديدة</h3>
+
+        <form id="competitionForm">
+
+          <div class="form-grid">
+
+            <div>
+              <label>اسم المنافسة *</label>
+              <input id="competitionName" required maxlength="200"
+                     placeholder="اسم البطولة">
+            </div>
+
+            <div>
+              <label>نوع المنافسة *</label>
+              <input id="competitionType" required maxlength="100"
+                     placeholder="مثلاً: بطولة وطنية">
+            </div>
+
+            <div>
+              <label>تصنيف المنافسة *</label>
+              <select id="competitionClassification" required>
+                <option value="national_or_local">وطنية أو محلية</option>
+                <option value="ijf_world_judo_tour">IJF World Judo Tour</option>
+                <option value="ijf_world_championship">IJF World Championship</option>
+                <option value="ijf_continental_championship">IJF Continental Championship</option>
+                <option value="other_international">دولية أخرى</option>
+              </select>
+            </div>
+
+            <div>
+              <label>مكان المنافسة</label>
+              <input id="competitionLocation" maxlength="200"
+                     placeholder="المدينة أو القاعة">
+            </div>
+
+            <div>
+              <label>تاريخ البداية *</label>
+              <input id="competitionStartDate" type="date" required>
+            </div>
+
+            <div>
+              <label>تاريخ النهاية *</label>
+              <input id="competitionEndDate" type="date" required>
+            </div>
+
+            <div>
+              <label>الموسم الرياضي *</label>
+              <input id="competitionSeason" type="number"
+                     min="2000" max="2100" required>
+            </div>
+
+            <div>
+              <label>حالة المنافسة</label>
+              <select id="competitionStatus">
+                <option value="planned">مسودة</option>
+                <option value="published">منشورة</option>
+                <option value="registration_closed">مغلق التسجيل</option>
+              </select>
+            </div>
+
+            <div>
+              <label>قواعد تنظيم المنافسة (SOR)</label>
+              <select id="competitionRuleset">
+                <option value="">بدون تحديد</option>
+              </select>
+            </div>
+
+            <div>
+              <label>قواعد التحكيم</label>
+              <select id="competitionRefereeingRuleset">
+                <option value="">بدون تحديد</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveCompetitionBtn">
+              حفظ المنافسة
+            </button>
+
+            <button type="button" class="secondary hidden"
+                    id="cancelCompetitionEditBtn">
+              إلغاء التعديل
+            </button>
+          </div>
+        </form>
+
+        <div id="competitionMsg" class="message"></div>
+      </div>
+
+      <div class="section-title">
+        <h3>المنافسات المسجلة</h3>
+        <span class="subtitle" id="competitionListCount">0 منافسة</span>
+      </div>
+
+      <div class="tablebox">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم المنافسة</th>
+              <th>التصنيف</th>
+              <th>التاريخ</th>
+              <th>الموسم</th>
+              <th>الحالة</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="competitionRows">
+            <tr>
+              <td colspan="6" class="empty">جارٍ تحميل المنافسات...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        إنشاء المنافسة لا ينشئ القرعة تلقائياً.
+        سيتم ربط المنافسات بالفئات الوزنية وتسجيل الرياضيين وأنظمة القرعة في المراحل التالية.
+      </div>
+
+    </div>
+    <!-- END COMPETITION MANAGEMENT -->
+
   </div>
 
   <!-- COACH DASHBOARD -->
@@ -344,6 +489,8 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let currentProfile = null;
 let editingClubId = null;
+let editingCompetitionId = null;
+
 let recoveryMode = new URLSearchParams(
   window.location.hash.substring(1)
 ).get("type") === "recovery";
@@ -507,7 +654,7 @@ async function loadAdminDashboard() {
 }
 
 // ========================================
-// 6. CLUB MANAGEMENT
+// 6. ADMIN PERMISSIONS
 // ========================================
 
 function ensureAdmin() {
@@ -515,6 +662,10 @@ function ensureAdmin() {
     throw new Error("هذه العملية متاحة للمدير العام فقط.");
   }
 }
+
+// ========================================
+// 7. CLUB MANAGEMENT
+// ========================================
 
 function resetClubForm() {
   editingClubId = null;
@@ -703,13 +854,414 @@ async function deleteClub(id) {
 }
 
 $("cancelEditBtn").addEventListener("click", resetClubForm);
+
 $("reloadClubsBtn").addEventListener("click", async () => {
   await loadClubs();
   await loadAdminDashboard();
 });
 
 // ========================================
-// 7. LOGIN
+// 8. COMPETITION MANAGEMENT
+// ========================================
+
+const classificationNames = {
+  national_or_local: "وطنية / محلية",
+  ijf_world_judo_tour: "IJF World Judo Tour",
+  ijf_world_championship: "IJF World Championship",
+  ijf_continental_championship: "IJF Continental Championship",
+  other_international: "دولية أخرى"
+};
+
+const competitionStatusNames = {
+  planned: "مسودة",
+  published: "منشورة",
+  registration_closed: "مغلق التسجيل"
+};
+
+function resetCompetitionForm() {
+  editingCompetitionId = null;
+
+  $("competitionForm").reset();
+
+  $("competitionSeason").value = new Date().getFullYear();
+  $("competitionStatus").value = "planned";
+  $("competitionClassification").value = "national_or_local";
+
+  $("competitionFormTitle").textContent =
+    "إنشاء منافسة جديدة";
+
+  $("saveCompetitionBtn").textContent = "حفظ المنافسة";
+
+  $("cancelCompetitionEditBtn").classList.add("hidden");
+
+  $("competitionMsg").textContent = "";
+}
+
+async function loadCompetitionRulesets() {
+  try {
+    ensureAdmin();
+
+    const { data, error } = await db
+      .from("rulesets")
+      .select("id, name, version, ruleset_type, is_active")
+      .order("name", { ascending: true });
+
+    if (error) throw error;
+
+    const sportSelect = $("competitionRuleset");
+    const refereeSelect = $("competitionRefereeingRuleset");
+
+    sportSelect.innerHTML =
+      '<option value="">بدون تحديد</option>';
+
+    refereeSelect.innerHTML =
+      '<option value="">بدون تحديد</option>';
+
+    (data || []).forEach(rule => {
+      const option = document.createElement("option");
+
+      option.value = rule.id;
+      option.textContent =
+        `${rule.name || "قواعد"} - ${rule.version || ""}` +
+        (rule.is_active ? " (نشطة)" : "");
+
+      if (rule.ruleset_type === "refereeing") {
+        refereeSelect.appendChild(option);
+      } else {
+        sportSelect.appendChild(option);
+      }
+    });
+
+    const activeSport = (data || []).find(
+      rule => rule.ruleset_type !== "refereeing" && rule.is_active
+    );
+
+    const activeRefereeing = (data || []).find(
+      rule => rule.ruleset_type === "refereeing" && rule.is_active
+    );
+
+    if (!editingCompetitionId) {
+      sportSelect.value = activeSport?.id || "";
+      refereeSelect.value = activeRefereeing?.id || "";
+    }
+
+  } catch (error) {
+    showMessage(
+      "competitionMsg",
+      "تعذر تحميل القواعد: " + error.message,
+      "error"
+    );
+  }
+}
+
+async function loadCompetitions() {
+  try {
+    ensureAdmin();
+
+    $("competitionRows").innerHTML =
+      '<tr><td colspan="6" class="empty">جارٍ تحميل المنافسات...</td></tr>';
+
+    const { data, error } = await db
+      .from("competitions")
+      .select(`
+        id,
+        name,
+        competition_type,
+        event_classification,
+        location,
+        start_date,
+        end_date,
+        season_year,
+        status,
+        ruleset_id,
+        refereeing_ruleset_id
+      `)
+      .order("start_date", { ascending: false });
+
+    if (error) throw error;
+
+    $("competitionListCount").textContent =
+      `${data?.length || 0} منافسة`;
+
+    if (!data || data.length === 0) {
+      $("competitionRows").innerHTML =
+        '<tr><td colspan="6" class="empty">لا توجد منافسات مسجلة.</td></tr>';
+      return;
+    }
+
+    $("competitionRows").innerHTML = data.map(c => `
+      <tr>
+        <td>${escapeHTML(c.name)}</td>
+        <td>${escapeHTML(
+          classificationNames[c.event_classification] ||
+          c.event_classification
+        )}</td>
+        <td>${escapeHTML(c.start_date)} إلى ${escapeHTML(c.end_date)}</td>
+        <td>${escapeHTML(c.season_year)}</td>
+        <td>${escapeHTML(
+          competitionStatusNames[c.status] || c.status
+        )}</td>
+        <td>
+          <button type="button"
+            class="secondary edit-competition"
+            data-id="${escapeHTML(c.id)}">
+            تعديل
+          </button>
+        </td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll(".edit-competition")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          const competition = data.find(
+            c => c.id === button.dataset.id
+          );
+
+          if (competition) editCompetition(competition);
+        });
+      });
+
+  } catch (error) {
+    $("competitionRows").innerHTML =
+      '<tr><td colspan="6" class="empty">تعذر تحميل المنافسات.</td></tr>';
+
+    showMessage(
+      "competitionMsg",
+      "تعذر تحميل المنافسات: " + error.message,
+      "error"
+    );
+  }
+}
+
+async function editCompetition(competition) {
+  try {
+    ensureAdmin();
+
+    editingCompetitionId = competition.id;
+
+    $("competitionName").value = competition.name || "";
+    $("competitionType").value =
+      competition.competition_type || "";
+
+    $("competitionClassification").value =
+      competition.event_classification || "national_or_local";
+
+    $("competitionLocation").value =
+      competition.location || "";
+
+    $("competitionStartDate").value =
+      competition.start_date || "";
+
+    $("competitionEndDate").value =
+      competition.end_date || "";
+
+    $("competitionSeason").value =
+      competition.season_year || "";
+
+    $("competitionStatus").value =
+      competition.status || "planned";
+
+    $("competitionFormTitle").textContent =
+      "تعديل بيانات المنافسة";
+
+    $("saveCompetitionBtn").textContent =
+      "حفظ التعديلات";
+
+    $("cancelCompetitionEditBtn")
+      .classList.remove("hidden");
+
+    await loadCompetitionRulesets();
+
+    $("competitionRuleset").value =
+      competition.ruleset_id || "";
+
+    $("competitionRefereeingRuleset").value =
+      competition.refereeing_ruleset_id || "";
+
+    $("competitionsSection").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    showMessage(
+      "competitionMsg",
+      "تعذر فتح المنافسة للتعديل: " + error.message,
+      "error"
+    );
+  }
+}
+
+$("competitionForm").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    const button = $("saveCompetitionBtn");
+    button.disabled = true;
+
+    try {
+      ensureAdmin();
+
+      const name = $("competitionName").value.trim();
+      const competitionType =
+        $("competitionType").value.trim();
+
+      const startDate =
+        $("competitionStartDate").value;
+
+      const endDate =
+        $("competitionEndDate").value;
+
+      const season = Number(
+        $("competitionSeason").value
+      );
+
+      if (!name || !competitionType) {
+        throw new Error(
+          "يرجى إدخال اسم المنافسة ونوعها."
+        );
+      }
+
+      if (!startDate || !endDate || endDate < startDate) {
+        throw new Error(
+          "تاريخ النهاية يجب أن يكون مساوياً لتاريخ البداية أو بعده."
+        );
+      }
+
+      if (
+        !Number.isInteger(season) ||
+        season < 2000 ||
+        season > 2100
+      ) {
+        throw new Error("السنة الرياضية غير صحيحة.");
+      }
+
+      const competitionData = {
+        name,
+        competition_type: competitionType,
+
+        event_classification:
+          $("competitionClassification").value,
+
+        location:
+          $("competitionLocation").value.trim() || null,
+
+        start_date: startDate,
+        end_date: endDate,
+        season_year: season,
+
+        status: $("competitionStatus").value,
+
+        ruleset_id:
+          $("competitionRuleset").value || null,
+
+        refereeing_ruleset_id:
+          $("competitionRefereeingRuleset").value || null
+      };
+
+      let result;
+
+      if (editingCompetitionId) {
+        result = await db
+          .from("competitions")
+          .update(competitionData)
+          .eq("id", editingCompetitionId)
+          .select()
+          .single();
+      } else {
+        result = await db
+          .from("competitions")
+          .insert(competitionData)
+          .select()
+          .single();
+      }
+
+      if (result.error) throw result.error;
+
+      const wasEditing = Boolean(editingCompetitionId);
+
+      showMessage(
+        "competitionMsg",
+        wasEditing
+          ? "تم تعديل المنافسة بنجاح."
+          : "تم إنشاء المنافسة بنجاح.",
+        "success"
+      );
+
+      resetCompetitionForm();
+
+      await loadCompetitions();
+      await loadAdminDashboard();
+
+    } catch (error) {
+      showMessage(
+        "competitionMsg",
+        "تعذر حفظ المنافسة: " + error.message,
+        "error"
+      );
+    } finally {
+      button.disabled = false;
+    }
+  }
+);
+
+$("cancelCompetitionEditBtn").addEventListener(
+  "click",
+  resetCompetitionForm
+);
+
+$("reloadCompetitionsBtn").addEventListener(
+  "click",
+  async () => {
+    await loadCompetitionRulesets();
+    await loadCompetitions();
+  }
+);
+
+async function openCompetitions() {
+  try {
+    ensureAdmin();
+
+    $("competitionsSection").classList.remove("hidden");
+
+    resetCompetitionForm();
+
+    await loadCompetitionRulesets();
+    await loadCompetitions();
+
+    $("competitionsSection").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    showMessage(
+      "competitionMsg",
+      error.message,
+      "error"
+    );
+  }
+}
+
+$("openCompetitionsBtn").addEventListener(
+  "click",
+  openCompetitions
+);
+
+$("openCompetitionsBtn").addEventListener(
+  "keydown",
+  event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openCompetitions();
+    }
+  }
+);
+
+// ========================================
+// 9. LOGIN
 // ========================================
 
 $("loginForm").addEventListener("submit", async event => {
@@ -735,6 +1287,9 @@ $("loginForm").addEventListener("submit", async event => {
   } catch (error) {
     await db.auth.signOut();
 
+    currentUser = null;
+    currentProfile = null;
+
     showLogin();
     showMessage("loginMsg", error.message, "error");
 
@@ -745,7 +1300,7 @@ $("loginForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 8. FORGOT PASSWORD
+// 10. FORGOT PASSWORD
 // ========================================
 
 $("forgotLink").addEventListener("click", () => {
@@ -789,7 +1344,7 @@ $("forgotForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 9. PASSWORD RECOVERY
+// 11. PASSWORD RECOVERY
 // ========================================
 
 db.auth.onAuthStateChange(event => {
@@ -867,7 +1422,7 @@ $("resetForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 10. LOGOUT
+// 12. LOGOUT
 // ========================================
 
 $("logoutBtn").addEventListener("click", async () => {
@@ -881,14 +1436,20 @@ $("logoutBtn").addEventListener("click", async () => {
   currentUser = null;
   currentProfile = null;
   editingClubId = null;
+  editingCompetitionId = null;
 
   $("loginForm").reset();
+
   resetClubForm();
+  resetCompetitionForm();
+
+  $("competitionsSection").classList.add("hidden");
+
   showLogin();
 });
 
 // ========================================
-// 11. RESTORE SESSION
+// 13. RESTORE SESSION
 // ========================================
 
 (async () => {
@@ -911,6 +1472,10 @@ $("logoutBtn").addEventListener("click", async () => {
 
   } catch (error) {
     await db.auth.signOut();
+
+    currentUser = null;
+    currentProfile = null;
+
     showLogin();
 
     showMessage(
