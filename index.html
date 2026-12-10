@@ -57,7 +57,7 @@ button:disabled{opacity:.55;cursor:wait}
   display:block;margin-top:15px;text-align:center;
   color:#65b6ff;cursor:pointer;font-size:13px
 }
-.message{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.9}
+.message{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.9;white-space:pre-wrap}
 .error{color:#ff8992}.success{color:#69d9a0}
 .hidden{display:none!important}
 .section-title{
@@ -315,7 +315,6 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
         <h3 id="competitionFormTitle">إنشاء منافسة جديدة</h3>
 
         <form id="competitionForm">
-
           <div class="form-grid">
 
             <div>
@@ -392,7 +391,6 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
             <button type="submit" id="saveCompetitionBtn">
               حفظ المنافسة
             </button>
-
             <button type="button" class="secondary hidden"
                     id="cancelCompetitionEditBtn">
               إلغاء التعديل
@@ -501,6 +499,8 @@ let recoveryMode = new URLSearchParams(
 
 function showMessage(id, text, type = "normal") {
   const el = $(id);
+  if (!el) return;
+
   el.textContent = text;
   el.className = "message";
 
@@ -547,6 +547,23 @@ function roleName(role) {
   return names[role] || "غير محدد";
 }
 
+function ensureAdmin() {
+  if (!currentProfile || currentProfile.role !== "admin") {
+    throw new Error("هذه العملية متاحة للمدير العام فقط.");
+  }
+}
+
+function errorDetails(error) {
+  if (!error) return "خطأ غير معروف";
+
+  return [
+    error.message || "بدون رسالة",
+    error.code ? "Code: " + error.code : "",
+    error.details ? "Details: " + error.details : "",
+    error.hint ? "Hint: " + error.hint : ""
+  ].filter(Boolean).join("\n");
+}
+
 // ========================================
 // 3. LOAD USER PROFILE AND ROLE
 // ========================================
@@ -560,7 +577,8 @@ async function loadUserProfile(user) {
 
   if (error) {
     throw new Error(
-      "تعذر قراءة صلاحيات الحساب من profiles: " + error.message
+      "تعذر قراءة صلاحيات الحساب من profiles: " +
+      errorDetails(error)
     );
   }
 
@@ -596,6 +614,7 @@ async function showApp(user) {
   if (currentProfile.role === "admin") {
     $("dashboardTitle").textContent = "لوحة المدير العام";
     $("adminView").classList.remove("hidden");
+
     await loadAdminDashboard();
     await loadClubs();
     return;
@@ -649,22 +668,12 @@ async function loadAdminDashboard() {
     $("adminMsg").textContent = "تم تحديث الإحصائيات.";
   } catch (error) {
     $("adminMsg").textContent =
-      "تعذر تحميل بعض الإحصائيات: " + error.message;
+      "تعذر تحميل بعض الإحصائيات: " + errorDetails(error);
   }
 }
 
 // ========================================
-// 6. ADMIN PERMISSIONS
-// ========================================
-
-function ensureAdmin() {
-  if (!currentProfile || currentProfile.role !== "admin") {
-    throw new Error("هذه العملية متاحة للمدير العام فقط.");
-  }
-}
-
-// ========================================
-// 7. CLUB MANAGEMENT
+// 6. CLUB MANAGEMENT
 // ========================================
 
 function resetClubForm() {
@@ -705,16 +714,10 @@ async function loadClubs() {
         <td>${escapeHTML(club.city || "—")}</td>
         <td>${escapeHTML(club.country || "—")}</td>
         <td>
-          <button
-            type="button"
-            class="secondary edit-club"
-            data-id="${escapeHTML(club.id)}"
-          >تعديل</button>
-          <button
-            type="button"
-            class="danger delete-club"
-            data-id="${escapeHTML(club.id)}"
-          >حذف</button>
+          <button type="button" class="secondary edit-club"
+            data-id="${escapeHTML(club.id)}">تعديل</button>
+          <button type="button" class="danger delete-club"
+            data-id="${escapeHTML(club.id)}">حذف</button>
         </td>
       </tr>
     `).join("");
@@ -736,7 +739,11 @@ async function loadClubs() {
     $("clubRows").innerHTML =
       '<tr><td colspan="4" class="empty">تعذر تحميل الأندية.</td></tr>';
 
-    showMessage("clubMsg", error.message, "error");
+    showMessage(
+      "clubMsg",
+      "خطأ تحميل الأندية:\n" + errorDetails(error),
+      "error"
+    );
   }
 }
 
@@ -753,11 +760,10 @@ function editClub(club) {
     $("saveClubBtn").textContent = "حفظ التعديلات";
     $("cancelEditBtn").classList.remove("hidden");
 
-    showMessage("clubMsg", "يمكنك الآن تعديل بيانات النادي.");
     $("clubName").focus();
 
   } catch (error) {
-    showMessage("clubMsg", error.message, "error");
+    showMessage("clubMsg", errorDetails(error), "error");
   }
 }
 
@@ -776,7 +782,11 @@ $("clubForm").addEventListener("submit", async event => {
 
     if (!name) throw new Error("يرجى إدخال اسم النادي.");
 
-    const clubData = { name, city: city || null, country };
+    const clubData = {
+      name,
+      city: city || null,
+      country
+    };
 
     let result;
 
@@ -785,13 +795,13 @@ $("clubForm").addEventListener("submit", async event => {
         .from("clubs")
         .update(clubData)
         .eq("id", editingClubId)
-        .select()
+        .select("id, name, city, country")
         .single();
     } else {
       result = await db
         .from("clubs")
         .insert(clubData)
-        .select()
+        .select("id, name, city, country")
         .single();
     }
 
@@ -812,9 +822,10 @@ $("clubForm").addEventListener("submit", async event => {
   } catch (error) {
     showMessage(
       "clubMsg",
-      "تعذر حفظ بيانات النادي: " + error.message,
+      "تعذر حفظ بيانات النادي:\n" + errorDetails(error),
       "error"
     );
+    alert("خطأ حفظ النادي:\n" + errorDetails(error));
   } finally {
     button.disabled = false;
   }
@@ -825,7 +836,7 @@ async function deleteClub(id) {
     ensureAdmin();
 
     const confirmed = confirm(
-      "هل أنت متأكد من حذف هذا النادي؟\n\nإذا كان النادي مرتبطاً برياضيين أو حسابات، فقد تمنع قاعدة البيانات الحذف لحماية العلاقات."
+      "هل أنت متأكد من حذف هذا النادي؟\n\nقد تمنع قاعدة البيانات الحذف إذا كان النادي مرتبطاً ببيانات أخرى."
     );
 
     if (!confirmed) return;
@@ -847,9 +858,10 @@ async function deleteClub(id) {
   } catch (error) {
     showMessage(
       "clubMsg",
-      "تعذر حذف النادي: " + error.message,
+      "تعذر حذف النادي:\n" + errorDetails(error),
       "error"
     );
+    alert("خطأ حذف النادي:\n" + errorDetails(error));
   }
 }
 
@@ -861,7 +873,7 @@ $("reloadClubsBtn").addEventListener("click", async () => {
 });
 
 // ========================================
-// 8. COMPETITION MANAGEMENT
+// 7. COMPETITION MANAGEMENT
 // ========================================
 
 const classificationNames = {
@@ -948,7 +960,7 @@ async function loadCompetitionRulesets() {
   } catch (error) {
     showMessage(
       "competitionMsg",
-      "تعذر تحميل القواعد: " + error.message,
+      "تعذر تحميل القواعد:\n" + errorDetails(error),
       "error"
     );
   }
@@ -1004,9 +1016,7 @@ async function loadCompetitions() {
         <td>
           <button type="button"
             class="secondary edit-competition"
-            data-id="${escapeHTML(c.id)}">
-            تعديل
-          </button>
+            data-id="${escapeHTML(c.id)}">تعديل</button>
         </td>
       </tr>
     `).join("");
@@ -1028,7 +1038,7 @@ async function loadCompetitions() {
 
     showMessage(
       "competitionMsg",
-      "تعذر تحميل المنافسات: " + error.message,
+      "تعذر تحميل المنافسات:\n" + errorDetails(error),
       "error"
     );
   }
@@ -1087,125 +1097,111 @@ async function editCompetition(competition) {
   } catch (error) {
     showMessage(
       "competitionMsg",
-      "تعذر فتح المنافسة للتعديل: " + error.message,
+      "تعذر فتح المنافسة:\n" + errorDetails(error),
       "error"
     );
   }
 }
 
-$("competitionForm").addEventListener(
-  "submit",
-  async event => {
-    event.preventDefault();
+$("competitionForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const button = $("saveCompetitionBtn");
-    button.disabled = true;
+  const button = $("saveCompetitionBtn");
+  button.disabled = true;
 
-    try {
-      ensureAdmin();
+  try {
+    ensureAdmin();
 
-      const name = $("competitionName").value.trim();
-      const competitionType =
-        $("competitionType").value.trim();
+    const name = $("competitionName").value.trim();
+    const competitionType =
+      $("competitionType").value.trim();
 
-      const startDate =
-        $("competitionStartDate").value;
+    const startDate = $("competitionStartDate").value;
+    const endDate = $("competitionEndDate").value;
 
-      const endDate =
-        $("competitionEndDate").value;
+    const season = Number($("competitionSeason").value);
 
-      const season = Number(
-        $("competitionSeason").value
-      );
-
-      if (!name || !competitionType) {
-        throw new Error(
-          "يرجى إدخال اسم المنافسة ونوعها."
-        );
-      }
-
-      if (!startDate || !endDate || endDate < startDate) {
-        throw new Error(
-          "تاريخ النهاية يجب أن يكون مساوياً لتاريخ البداية أو بعده."
-        );
-      }
-
-      if (
-        !Number.isInteger(season) ||
-        season < 2000 ||
-        season > 2100
-      ) {
-        throw new Error("السنة الرياضية غير صحيحة.");
-      }
-
-      const competitionData = {
-        name,
-        competition_type: competitionType,
-
-        event_classification:
-          $("competitionClassification").value,
-
-        location:
-          $("competitionLocation").value.trim() || null,
-
-        start_date: startDate,
-        end_date: endDate,
-        season_year: season,
-
-        status: $("competitionStatus").value,
-
-        ruleset_id:
-          $("competitionRuleset").value || null,
-
-        refereeing_ruleset_id:
-          $("competitionRefereeingRuleset").value || null
-      };
-
-      let result;
-
-      if (editingCompetitionId) {
-        result = await db
-          .from("competitions")
-          .update(competitionData)
-          .eq("id", editingCompetitionId)
-          .select()
-          .single();
-      } else {
-        result = await db
-          .from("competitions")
-          .insert(competitionData)
-          .select()
-          .single();
-      }
-
-      if (result.error) throw result.error;
-
-      const wasEditing = Boolean(editingCompetitionId);
-
-      showMessage(
-        "competitionMsg",
-        wasEditing
-          ? "تم تعديل المنافسة بنجاح."
-          : "تم إنشاء المنافسة بنجاح.",
-        "success"
-      );
-
-      resetCompetitionForm();
-
-      await loadCompetitions();
-      await loadAdminDashboard();
-
-    } catch (error) {
-      showMessage(
-        "competitionMsg",
-        "تعذر حفظ المنافسة: " + error.message,
-        "error"
-      );
-    } finally {
-      button.disabled = false;
+    if (!name || !competitionType) {
+      throw new Error("يرجى إدخال اسم المنافسة ونوعها.");
     }
+
+    if (!startDate || !endDate || endDate < startDate) {
+      throw new Error(
+        "تاريخ النهاية يجب أن يكون مساوياً لتاريخ البداية أو بعده."
+      );
+    }
+
+    if (
+      !Number.isInteger(season) ||
+      season < 2000 ||
+      season > 2100
+    ) {
+      throw new Error("السنة الرياضية غير صحيحة.");
+    }
+
+    const competitionData = {
+      name,
+      competition_type: competitionType,
+      event_classification:
+        $("competitionClassification").value,
+      location:
+        $("competitionLocation").value.trim() || null,
+      start_date: startDate,
+      end_date: endDate,
+      season_year: season,
+      status: $("competitionStatus").value,
+      ruleset_id:
+        $("competitionRuleset").value || null,
+      refereeing_ruleset_id:
+        $("competitionRefereeingRuleset").value || null
+    };
+
+    let result;
+
+    if (editingCompetitionId) {
+      result = await db
+        .from("competitions")
+        .update(competitionData)
+        .eq("id", editingCompetitionId)
+        .select()
+        .single();
+    } else {
+      result = await db
+        .from("competitions")
+        .insert(competitionData)
+        .select()
+        .single();
+    }
+
+    if (result.error) throw result.error;
+
+    const wasEditing = Boolean(editingCompetitionId);
+
+    resetCompetitionForm();
+
+    showMessage(
+      "competitionMsg",
+      wasEditing
+        ? "تم تعديل المنافسة بنجاح."
+        : "تم إنشاء المنافسة بنجاح.",
+      "success"
+    );
+
+    await loadCompetitions();
+    await loadAdminDashboard();
+
+  } catch (error) {
+    showMessage(
+      "competitionMsg",
+      "تعذر حفظ المنافسة:\n" + errorDetails(error),
+      "error"
+    );
+
+    alert("خطأ حفظ المنافسة:\n" + errorDetails(error));
+  } finally {
+    button.disabled = false;
   }
-);
+});
 
 $("cancelCompetitionEditBtn").addEventListener(
   "click",
@@ -1221,10 +1217,10 @@ $("reloadCompetitionsBtn").addEventListener(
 );
 
 async function openCompetitions() {
+  $("competitionsSection").classList.remove("hidden");
+
   try {
     ensureAdmin();
-
-    $("competitionsSection").classList.remove("hidden");
 
     resetCompetitionForm();
 
@@ -1239,9 +1235,11 @@ async function openCompetitions() {
   } catch (error) {
     showMessage(
       "competitionMsg",
-      error.message,
+      "تعذر فتح المنافسات:\n" + errorDetails(error),
       "error"
     );
+
+    alert("خطأ فتح المنافسات:\n" + errorDetails(error));
   }
 }
 
@@ -1261,7 +1259,7 @@ $("openCompetitionsBtn").addEventListener(
 );
 
 // ========================================
-// 9. LOGIN
+// 8. LOGIN
 // ========================================
 
 $("loginForm").addEventListener("submit", async event => {
@@ -1291,7 +1289,12 @@ $("loginForm").addEventListener("submit", async event => {
     currentProfile = null;
 
     showLogin();
-    showMessage("loginMsg", error.message, "error");
+
+    showMessage(
+      "loginMsg",
+      errorDetails(error),
+      "error"
+    );
 
   } finally {
     button.disabled = false;
@@ -1300,7 +1303,7 @@ $("loginForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 10. FORGOT PASSWORD
+// 9. FORGOT PASSWORD
 // ========================================
 
 $("forgotLink").addEventListener("click", () => {
@@ -1336,7 +1339,11 @@ $("forgotForm").addEventListener("submit", async event => {
     );
 
   } catch (error) {
-    showMessage("forgotMsg", error.message, "error");
+    showMessage(
+      "forgotMsg",
+      errorDetails(error),
+      "error"
+    );
   } finally {
     button.disabled = false;
     button.textContent = "إرسال رابط الاستعادة";
@@ -1344,7 +1351,7 @@ $("forgotForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 11. PASSWORD RECOVERY
+// 10. PASSWORD RECOVERY
 // ========================================
 
 db.auth.onAuthStateChange(event => {
@@ -1412,7 +1419,7 @@ $("resetForm").addEventListener("submit", async event => {
   } catch (error) {
     showMessage(
       "resetMsg",
-      "تعذر تغيير كلمة المرور: " + error.message,
+      "تعذر تغيير كلمة المرور:\n" + errorDetails(error),
       "error"
     );
   } finally {
@@ -1422,14 +1429,14 @@ $("resetForm").addEventListener("submit", async event => {
 });
 
 // ========================================
-// 12. LOGOUT
+// 11. LOGOUT
 // ========================================
 
 $("logoutBtn").addEventListener("click", async () => {
   const { error } = await db.auth.signOut();
 
   if (error) {
-    alert("تعذر تسجيل الخروج: " + error.message);
+    alert("تعذر تسجيل الخروج: " + errorDetails(error));
     return;
   }
 
@@ -1449,7 +1456,7 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 // ========================================
-// 13. RESTORE SESSION
+// 12. RESTORE SESSION
 // ========================================
 
 (async () => {
@@ -1480,7 +1487,7 @@ $("logoutBtn").addEventListener("click", async () => {
 
     showMessage(
       "loginMsg",
-      "تعذر التحقق من الحساب أو صلاحياته: " + error.message,
+      "تعذر التحقق من الحساب أو صلاحياته:\n" + errorDetails(error),
       "error"
     );
   }
