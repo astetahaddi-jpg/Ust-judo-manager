@@ -10,105 +10,88 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#0b1422;
-  --panel:#111f32;
-  --line:#263b55;
-  --text:#edf4fc;
-  --muted:#9aacc1;
-  --blue:#2785d8;
-  --gold:#efb94c;
+:root{
+  --bg:#0b1422;--panel:#111f32;--line:#263b55;
+  --text:#edf4fc;--muted:#9aacc1;--blue:#2785d8;
+  --gold:#efb94c;--red:#d94b59;--green:#28a879;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);
-  color:var(--text);
-  font-family:Cairo,sans-serif;
-  min-height:100vh;
+  margin:0;background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);
+  color:var(--text);font-family:Cairo,sans-serif;min-height:100vh
 }
-.container{max-width:1150px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:35px}
+.container{max-width:1150px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:13px}
 .logo{
   width:50px;height:50px;border-radius:14px;
   background:linear-gradient(135deg,#2785d8,#16466f);
-  display:grid;place-items:center;font-size:25px;
+  display:grid;place-items:center;font-size:25px
 }
 h1{font-size:20px;margin:0}
+h2,h3{margin-top:0}
 .subtitle{font-size:13px;color:var(--muted)}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:25px;
+.panel,.stat,.module{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:22px
 }
 .login{max-width:440px;margin:65px auto}
-h2{margin-top:0}
-label{display:block;margin:14px 0 6px;font-size:13px}
-input{
-  width:100%;padding:13px;
-  border-radius:10px;border:1px solid var(--line);
-  background:#0b1728;color:white;
-  font:inherit;outline:none;
+label{display:block;margin:13px 0 6px;font-size:13px}
+input,select{
+  width:100%;padding:12px;border-radius:10px;
+  border:1px solid var(--line);background:#0b1728;
+  color:white;font:inherit;outline:none
 }
-input:focus{border-color:var(--blue)}
+input:focus,select:focus{border-color:var(--blue)}
 button{
-  border:0;border-radius:10px;
-  padding:12px 18px;background:var(--blue);
-  color:white;font-family:inherit;font-weight:bold;
-  cursor:pointer;
+  border:0;border-radius:10px;padding:11px 17px;
+  background:var(--blue);color:white;font-family:inherit;
+  font-weight:bold;cursor:pointer
 }
-button:disabled{opacity:.6;cursor:wait}
-.full{width:100%;margin-top:20px}
+button:disabled{opacity:.55;cursor:wait}
+.full{width:100%;margin-top:18px}
 .secondary{background:#203650;border:1px solid var(--line)}
+.danger{background:#842e3a}
+.success-btn{background:#187d60}
 .link{
   display:block;margin-top:15px;text-align:center;
-  color:#65b6ff;cursor:pointer;font-size:13px;
+  color:#65b6ff;cursor:pointer;font-size:13px
 }
 .message{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.9}
-.error{color:#ff8992}
-.success{color:#69d9a0}
+.error{color:#ff8992}.success{color:#69d9a0}
 .hidden{display:none!important}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;margin:22px 0;
-}
-.stat{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:18px;
-}
-.number{font-size:29px;color:var(--gold);font-weight:800}
-.caption{font-size:13px;color:var(--muted)}
-.modules{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.module{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:20px;
-}
-.module strong{display:block;margin:8px 0}
-.module small{color:var(--muted)}
 .section-title{
   display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin:28px 0 14px;
+  align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 14px
 }
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.number{font-size:29px;color:var(--gold);font-weight:800}
+.caption{font-size:13px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.module strong{display:block;margin:8px 0}
+.module small{color:var(--muted)}
+.module-icon{font-size:24px}
 .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{
-  text-align:right;padding:12px;
-  border-bottom:1px solid var(--line);font-size:13px;
-}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
 th{color:var(--gold);background:#172941}
-.note{color:var(--muted);font-size:12px;margin-top:15px;line-height:1.8}
+td button{padding:7px 11px;font-size:12px;margin:2px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{
+  display:inline-block;padding:4px 12px;border-radius:20px;
+  background:#203650;color:#8fcaff;font-size:12px
+}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:13px}
+.empty{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:700px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .modules{grid-template-columns:repeat(2,1fr)}
   .container{padding:13px}
 }
-@media(max-width:420px){
-  .modules{grid-template-columns:1fr}
+@media(max-width:430px){
+  .modules,.form-grid{grid-template-columns:1fr}
+  header{align-items:flex-start}
 }
 </style>
 </head>
@@ -121,14 +104,13 @@ th{color:var(--gold);background:#172941}
     <div class="logo">柔</div>
     <div>
       <h1>UST JUDO MANAGER</h1>
-      <div class="subtitle">منصة إدارة مسابقات الجودو</div>
+      <div class="subtitle">منصة إدارة منافسات الجودو</div>
     </div>
   </div>
 </header>
 
 <!-- LOGIN -->
 <section id="loginView" class="panel login">
-
   <h2>تسجيل الدخول</h2>
   <p class="subtitle">مرحباً بك في منصة UST JUDO MANAGER</p>
 
@@ -139,180 +121,203 @@ th{color:var(--gold);background:#172941}
     <label>كلمة المرور</label>
     <input id="password" type="password" required autocomplete="current-password">
 
-    <button class="full" id="loginBtn" type="submit">
-      دخول إلى المنصة
-    </button>
+    <button class="full" id="loginBtn" type="submit">دخول إلى المنصة</button>
   </form>
 
   <div id="loginMsg" class="message"></div>
-
-  <span class="link" id="forgotLink">
-    نسيت كلمة المرور؟
-  </span>
-
+  <span class="link" id="forgotLink">نسيت كلمة المرور؟</span>
 </section>
 
 <!-- FORGOT PASSWORD -->
 <section id="forgotView" class="panel login hidden">
-
   <h2>استعادة كلمة المرور</h2>
-  <p class="subtitle">
-    أدخل بريدك الإلكتروني لإرسال رابط الاستعادة.
-  </p>
+  <p class="subtitle">أدخل بريدك الإلكتروني لإرسال رابط الاستعادة.</p>
 
   <form id="forgotForm">
     <label>البريد الإلكتروني</label>
     <input id="forgotEmail" type="email" required>
-
-    <button class="full" id="forgotBtn" type="submit">
-      إرسال رابط الاستعادة
-    </button>
+    <button class="full" id="forgotBtn" type="submit">إرسال رابط الاستعادة</button>
   </form>
 
   <div id="forgotMsg" class="message"></div>
-
-  <span class="link" id="backLogin">
-    العودة إلى تسجيل الدخول
-  </span>
-
+  <span class="link" id="backLogin">العودة إلى تسجيل الدخول</span>
 </section>
 
 <!-- RESET PASSWORD -->
 <section id="resetView" class="panel login hidden">
-
   <h2>تعيين كلمة مرور جديدة</h2>
-  <p class="subtitle">
-    أدخل كلمة المرور الجديدة لحسابك.
-  </p>
 
   <form id="resetForm">
-
     <label>كلمة المرور الجديدة</label>
-    <input
-      id="newPassword"
-      type="password"
-      minlength="8"
-      required
-      autocomplete="new-password"
-      placeholder="8 أحرف على الأقل">
+    <input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
 
     <label>تأكيد كلمة المرور</label>
-    <input
-      id="confirmPassword"
-      type="password"
-      minlength="8"
-      required
-      autocomplete="new-password"
-      placeholder="أعد كتابة كلمة المرور">
+    <input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
 
-    <button class="full" id="resetBtn" type="submit">
-      حفظ كلمة المرور الجديدة
-    </button>
-
+    <button class="full" id="resetBtn" type="submit">حفظ كلمة المرور الجديدة</button>
   </form>
 
   <div id="resetMsg" class="message"></div>
-
 </section>
 
-<!-- DASHBOARD -->
+<!-- APPLICATION -->
 <section id="appView" class="hidden">
 
   <div class="section-title">
     <div>
-      <h2>لوحة التحكم</h2>
+      <h2 id="dashboardTitle">لوحة التحكم</h2>
       <div id="userLine" class="subtitle"></div>
+      <span id="roleBadge" class="badge"></span>
     </div>
-    <button class="secondary" id="logoutBtn">
-      تسجيل الخروج
-    </button>
+    <button class="secondary" id="logoutBtn">تسجيل الخروج</button>
   </div>
 
-  <div class="stats">
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminView" class="hidden">
 
-    <div class="stat">
-      <div class="number" id="athletesCount">—</div>
-      <div class="caption">الرياضيون</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="number" id="clubsCount">—</div>
+        <div class="caption">الأندية</div>
+      </div>
+      <div class="stat">
+        <div class="number" id="athletesCount">—</div>
+        <div class="caption">الرياضيون</div>
+      </div>
+      <div class="stat">
+        <div class="number" id="competitionsCount">—</div>
+        <div class="caption">المنافسات</div>
+      </div>
+      <div class="stat">
+        <div class="number" id="boutsCount">—</div>
+        <div class="caption">المنازلات</div>
+      </div>
     </div>
 
-    <div class="stat">
-      <div class="number" id="competitionsCount">—</div>
-      <div class="caption">المنافسات</div>
+    <div class="section-title">
+      <h3>الإدارة المركزية</h3>
     </div>
 
-    <div class="stat">
-      <div class="number" id="boutsCount">—</div>
-      <div class="caption">المنازلات</div>
+    <div class="modules">
+      <div class="module">
+        <span class="module-icon">🏢</span>
+        <strong>إدارة الأندية</strong>
+        <small>إضافة الأندية وتعديل بياناتها</small>
+      </div>
+      <div class="module">
+        <span class="module-icon">👥</span>
+        <strong>إدارة المستخدمين</strong>
+        <small>المدربون والحكام والمديرون</small>
+      </div>
+      <div class="module">
+        <span class="module-icon">🏆</span>
+        <strong>المنافسات</strong>
+        <small>إنشاء ونشر وإدارة المنافسات</small>
+      </div>
+      <div class="module">
+        <span class="module-icon">⚖️</span>
+        <strong>الفئات والأوزان</strong>
+        <small>إعداد الفئات العمرية والوزنية</small>
+      </div>
+      <div class="module">
+        <span class="module-icon">🎯</span>
+        <strong>القرعة</strong>
+        <small>تنظيم جداول المنافسة</small>
+      </div>
+      <div class="module">
+        <span class="module-icon">🥇</span>
+        <strong>النتائج والتتويجات</strong>
+        <small>النتائج والميداليات</small>
+      </div>
     </div>
 
-    <div class="stat">
-      <div class="number" id="medalsCount">—</div>
-      <div class="caption">الميداليات</div>
+    <!-- CLUB MANAGEMENT -->
+    <div class="section-title">
+      <h3>إدارة الأندية</h3>
+      <button class="secondary" id="reloadClubsBtn">تحديث القائمة</button>
     </div>
 
+    <div class="panel">
+      <h3 id="clubFormTitle">إضافة نادٍ جديد</h3>
+
+      <form id="clubForm">
+        <div class="form-grid">
+          <div>
+            <label>اسم النادي *</label>
+            <input id="clubName" required maxlength="150" placeholder="اسم النادي">
+          </div>
+          <div>
+            <label>المدينة</label>
+            <input id="clubCity" maxlength="100" placeholder="المدينة">
+          </div>
+          <div>
+            <label>الدولة</label>
+            <input id="clubCountry" maxlength="100" value="Algeria">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="saveClubBtn">حفظ النادي</button>
+          <button type="button" class="secondary hidden" id="cancelEditBtn">إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <div id="clubMsg" class="message"></div>
+    </div>
+
+    <div class="section-title">
+      <h3>قائمة الأندية المسجلة</h3>
+      <span class="subtitle" id="clubListCount">0 نادٍ</span>
+    </div>
+
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr>
+            <th>اسم النادي</th>
+            <th>المدينة</th>
+            <th>الدولة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="clubRows">
+          <tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      إضافة النادي لا تنشئ حساب مدرب تلقائياً. سنربط حساب المدرب بالنادي من قسم إدارة المستخدمين في المرحلة القادمة.
+    </div>
+
+    <div id="adminMsg" class="note"></div>
   </div>
 
-  <div class="section-title">
-    <h3>أقسام المنصة</h3>
+  <!-- COACH DASHBOARD -->
+  <div id="coachView" class="hidden">
+    <div class="panel">
+      <h3>لوحة المدرب</h3>
+      <p>مرحباً بك في مساحة المدرب.</p>
+      <p class="note">ستظهر هنا إدارة رياضيي ناديك والتسجيل في المنافسات التي ينشرها المدير. لم يتم تفعيل هذه الوظائف بعد.</p>
+    </div>
   </div>
 
-  <div class="modules">
-
-    <div class="module">
-      <span>🥋</span>
-      <strong>إدارة الرياضيين</strong>
-      <small>ملفات وقوائم الرياضيين</small>
+  <!-- REFEREE DASHBOARD -->
+  <div id="refereeView" class="hidden">
+    <div class="panel">
+      <h3>لوحة التحكيم</h3>
+      <p>مرحباً بك في مساحة الحكم.</p>
+      <p class="note">ستظهر هنا النزالات المسندة إليك وأدوات التحكيم. لم يتم تفعيل هذه الوظائف بعد.</p>
     </div>
-
-    <div class="module">
-      <span>🏆</span>
-      <strong>المنافسات</strong>
-      <small>إنشاء وإدارة البطولات</small>
-    </div>
-
-    <div class="module">
-      <span>⚖️</span>
-      <strong>الفئات والأوزان</strong>
-      <small>الفئات العمرية والوزنية</small>
-    </div>
-
-    <div class="module">
-      <span>🎯</span>
-      <strong>القرعة</strong>
-      <small>تنظيم جداول المنافسة</small>
-    </div>
-
-    <div class="module">
-      <span>⏱️</span>
-      <strong>المنازلات والتحكيم</strong>
-      <small>تسجيل أحداث النزال</small>
-    </div>
-
-    <div class="module">
-      <span>🥇</span>
-      <strong>النتائج والتتويجات</strong>
-      <small>الترتيب والميداليات</small>
-    </div>
-
   </div>
 
-  <div class="section-title">
-    <h3>الرياضيون المسجلون</h3>
-    <button class="secondary" id="refreshBtn">تحديث</button>
+  <!-- UNKNOWN ROLE -->
+  <div id="unknownRoleView" class="hidden">
+    <div class="panel">
+      <h3>الحساب غير مهيأ</h3>
+      <p>لم يتم تحديد صلاحية مناسبة لهذا الحساب. يرجى التواصل مع مدير المنصة.</p>
+    </div>
   </div>
-
-  <div class="tablebox">
-    <table>
-      <thead id="athleteHead">
-        <tr><th>البيانات</th></tr>
-      </thead>
-      <tbody id="athleteRows">
-        <tr><td>تحميل البيانات...</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div id="dataMsg" class="note"></div>
 
 </section>
 </div>
@@ -320,16 +325,14 @@ th{color:var(--gold);background:#172941}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+"use strict";
 
 // ========================================
 // 1. SUPABASE CONNECTION
 // ========================================
 
-const SUPABASE_URL =
-"https://vumjzgcflpkewbcwhqlm.supabase.co";
-
-const SUPABASE_ANON_KEY =
-"sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
+const SUPABASE_URL = "https://vumjzgcflpkewbcwhqlm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -338,354 +341,497 @@ const db = window.supabase.createClient(
 
 const $ = id => document.getElementById(id);
 
-let recoveryMode =
-  new URLSearchParams(window.location.hash.substring(1))
-  .get("type") === "recovery";
+let currentUser = null;
+let currentProfile = null;
+let editingClubId = null;
+let recoveryMode = new URLSearchParams(
+  window.location.hash.substring(1)
+).get("type") === "recovery";
 
 // ========================================
 // 2. GENERAL FUNCTIONS
 // ========================================
 
-function showMessage(id,text,type="normal") {
-
+function showMessage(id, text, type = "normal") {
   const el = $(id);
   el.textContent = text;
   el.className = "message";
 
-  if(type==="error") el.classList.add("error");
-  if(type==="success") el.classList.add("success");
-
+  if (type === "error") el.classList.add("error");
+  if (type === "success") el.classList.add("success");
 }
 
 function hideAllViews() {
-
   [
     "loginView",
     "forgotView",
     "resetView",
     "appView"
-  ].forEach(id => {
-    $(id).classList.add("hidden");
-  });
-
+  ].forEach(id => $(id).classList.add("hidden"));
 }
 
 function showLogin() {
-
   hideAllViews();
   $("loginView").classList.remove("hidden");
-
 }
 
 function showReset() {
-
   recoveryMode = true;
   hideAllViews();
   $("resetView").classList.remove("hidden");
-
 }
 
 function escapeHTML(value) {
-
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[c]));
+}
 
+function roleName(role) {
+  const names = {
+    admin: "المدير العام",
+    coach: "مدرب",
+    referee: "حكم"
+  };
+  return names[role] || "غير محدد";
 }
 
 // ========================================
-// 3. DASHBOARD
+// 3. LOAD USER PROFILE AND ROLE
 // ========================================
 
-function showApp(user) {
+async function loadUserProfile(user) {
+  const { data, error } = await db
+    .from("profiles")
+    .select("id, full_name, role, club_id")
+    .eq("id", user.id)
+    .single();
 
-  recoveryMode = false;
+  if (error) {
+    throw new Error(
+      "تعذر قراءة صلاحيات الحساب من profiles: " + error.message
+    );
+  }
 
+  if (!data || !["admin", "coach", "referee"].includes(data.role)) {
+    throw new Error("هذا الحساب لا يملك دوراً معتمداً في المنصة.");
+  }
+
+  currentUser = user;
+  currentProfile = data;
+
+  return data;
+}
+
+// ========================================
+// 4. DISPLAY ROLE-BASED DASHBOARD
+// ========================================
+
+async function showApp(user) {
   hideAllViews();
   $("appView").classList.remove("hidden");
 
-  $("userLine").textContent = user?.email || "";
+  $("dashboardTitle").textContent = "لوحة التحكم";
+  $("userLine").textContent =
+    currentProfile.full_name || user.email || "";
 
-  loadDashboard();
+  $("roleBadge").textContent = roleName(currentProfile.role);
 
+  $("adminView").classList.add("hidden");
+  $("coachView").classList.add("hidden");
+  $("refereeView").classList.add("hidden");
+  $("unknownRoleView").classList.add("hidden");
+
+  if (currentProfile.role === "admin") {
+    $("dashboardTitle").textContent = "لوحة المدير العام";
+    $("adminView").classList.remove("hidden");
+    await loadAdminDashboard();
+    await loadClubs();
+    return;
+  }
+
+  if (currentProfile.role === "coach") {
+    $("dashboardTitle").textContent = "لوحة المدرب";
+    $("coachView").classList.remove("hidden");
+    return;
+  }
+
+  if (currentProfile.role === "referee") {
+    $("dashboardTitle").textContent = "لوحة التحكيم";
+    $("refereeView").classList.remove("hidden");
+    return;
+  }
+
+  $("unknownRoleView").classList.remove("hidden");
 }
+
+// ========================================
+// 5. ADMIN STATISTICS
+// ========================================
 
 async function countRows(table) {
-
-  const {count,error} = await db
+  const { count, error } = await db
     .from(table)
-    .select("*",{count:"exact",head:true});
+    .select("*", { count: "exact", head: true });
 
-  if(error) throw error;
-
+  if (error) throw error;
   return count ?? 0;
-
 }
 
-async function loadAthletes() {
-
-  const {data,error} = await db
-    .from("athletes")
-    .select("*")
-    .limit(10);
-
-  if(error) {
-
-    $("athleteRows").innerHTML =
-      "<tr><td>تعذر تحميل الرياضيين: "+
-      escapeHTML(error.message)+"</td></tr>";
-
-    return;
-
-  }
-
-  if(!data || data.length===0) {
-
-    $("athleteHead").innerHTML =
-      "<tr><th>قائمة الرياضيين</th></tr>";
-
-    $("athleteRows").innerHTML =
-      "<tr><td>لا توجد بيانات حالياً</td></tr>";
-
-    return;
-
-  }
-
-  const keys = Object.keys(data[0])
-    .filter(k=>!["id","created_at","updated_at"].includes(k))
-    .slice(0,5);
-
-  $("athleteHead").innerHTML =
-    "<tr>"+
-    keys.map(k=>"<th>"+escapeHTML(k)+"</th>").join("")+
-    "</tr>";
-
-  $("athleteRows").innerHTML = data.map(row =>
-    "<tr>"+
-    keys.map(k =>
-      "<td>"+escapeHTML(
-        row[k]===null || row[k]===undefined
-          ? "—"
-          : typeof row[k]==="object"
-            ? JSON.stringify(row[k])
-            : row[k]
-      )+"</td>"
-    ).join("")+
-    "</tr>"
-  ).join("");
-
-}
-
-async function loadDashboard() {
-
-  showMessage("dataMsg","جارٍ الاتصال بقاعدة البيانات...");
+async function loadAdminDashboard() {
+  $("adminMsg").textContent = "جارٍ تحميل الإحصائيات...";
 
   try {
-
-    const [athletes,competitions,bouts,medals] =
+    const [clubs, athletes, competitions, bouts] =
       await Promise.all([
+        countRows("clubs"),
         countRows("athletes"),
         countRows("competitions"),
-        countRows("bouts"),
-        countRows("medals")
+        countRows("bouts")
       ]);
 
+    $("clubsCount").textContent = clubs;
     $("athletesCount").textContent = athletes;
     $("competitionsCount").textContent = competitions;
     $("boutsCount").textContent = bouts;
-    $("medalsCount").textContent = medals;
 
-    await loadAthletes();
-
-    showMessage(
-      "dataMsg",
-      "تم تحديث البيانات بنجاح.",
-      "success"
-    );
-
-  } catch(error) {
-
-    showMessage(
-      "dataMsg",
-      "تعذر تحميل البيانات: "+error.message+
-      " — تحقق من الجداول وسياسات RLS.",
-      "error"
-    );
-
+    $("adminMsg").textContent = "تم تحديث الإحصائيات.";
+  } catch (error) {
+    $("adminMsg").textContent =
+      "تعذر تحميل بعض الإحصائيات: " + error.message;
   }
-
 }
 
 // ========================================
-// 4. LOGIN
+// 6. CLUB MANAGEMENT
 // ========================================
 
-$("loginForm").addEventListener("submit",async e=>{
+function ensureAdmin() {
+  if (!currentProfile || currentProfile.role !== "admin") {
+    throw new Error("هذه العملية متاحة للمدير العام فقط.");
+  }
+}
 
-  e.preventDefault();
+function resetClubForm() {
+  editingClubId = null;
+  $("clubForm").reset();
+  $("clubCountry").value = "Algeria";
+  $("clubFormTitle").textContent = "إضافة نادٍ جديد";
+  $("saveClubBtn").textContent = "حفظ النادي";
+  $("cancelEditBtn").classList.add("hidden");
+}
 
-  const btn = $("loginBtn");
-
-  btn.disabled = true;
-  btn.textContent = "جارٍ التحقق...";
-
+async function loadClubs() {
   try {
+    ensureAdmin();
 
-    const {data,error} = await db.auth.signInWithPassword({
+    $("clubRows").innerHTML =
+      '<tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr>';
 
-      email: $("email").value.trim(),
-      password: $("password").value
+    const { data, error } = await db
+      .from("clubs")
+      .select("id, name, country, city, created_at")
+      .order("name", { ascending: true });
 
+    if (error) throw error;
+
+    $("clubListCount").textContent =
+      (data?.length || 0) + " نادٍ";
+
+    if (!data || data.length === 0) {
+      $("clubRows").innerHTML =
+        '<tr><td colspan="4" class="empty">لا توجد أندية مسجلة. يمكنك إضافة أول نادٍ.</td></tr>';
+      return;
+    }
+
+    $("clubRows").innerHTML = data.map(club => `
+      <tr>
+        <td>${escapeHTML(club.name)}</td>
+        <td>${escapeHTML(club.city || "—")}</td>
+        <td>${escapeHTML(club.country || "—")}</td>
+        <td>
+          <button
+            type="button"
+            class="secondary edit-club"
+            data-id="${escapeHTML(club.id)}"
+          >تعديل</button>
+          <button
+            type="button"
+            class="danger delete-club"
+            data-id="${escapeHTML(club.id)}"
+          >حذف</button>
+        </td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll(".edit-club").forEach(button => {
+      button.addEventListener("click", () => {
+        const club = data.find(c => c.id === button.dataset.id);
+        if (club) editClub(club);
+      });
     });
 
-    if(error) throw error;
+    document.querySelectorAll(".delete-club").forEach(button => {
+      button.addEventListener("click", () => {
+        deleteClub(button.dataset.id);
+      });
+    });
 
-    showApp(data.user);
+  } catch (error) {
+    $("clubRows").innerHTML =
+      '<tr><td colspan="4" class="empty">تعذر تحميل الأندية.</td></tr>';
 
-  } catch(error) {
-
-    showMessage("loginMsg",error.message,"error");
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = "دخول إلى المنصة";
-
+    showMessage("clubMsg", error.message, "error");
   }
+}
 
-});
+function editClub(club) {
+  try {
+    ensureAdmin();
 
-// ========================================
-// 5. FORGOT PASSWORD
-// ========================================
+    editingClubId = club.id;
+    $("clubName").value = club.name || "";
+    $("clubCity").value = club.city || "";
+    $("clubCountry").value = club.country || "Algeria";
 
-$("forgotLink").addEventListener("click",()=>{
+    $("clubFormTitle").textContent = "تعديل بيانات النادي";
+    $("saveClubBtn").textContent = "حفظ التعديلات";
+    $("cancelEditBtn").classList.remove("hidden");
 
-  hideAllViews();
+    showMessage("clubMsg", "يمكنك الآن تعديل بيانات النادي.");
+    $("clubName").focus();
 
-  $("forgotView").classList.remove("hidden");
+  } catch (error) {
+    showMessage("clubMsg", error.message, "error");
+  }
+}
 
-  $("forgotEmail").value =
-    $("email").value.trim();
+$("clubForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-});
-
-$("backLogin").addEventListener("click",showLogin);
-
-$("forgotForm").addEventListener("submit",async e=>{
-
-  e.preventDefault();
-
-  const btn = $("forgotBtn");
-
-  btn.disabled = true;
-  btn.textContent = "جارٍ الإرسال...";
+  const button = $("saveClubBtn");
+  button.disabled = true;
 
   try {
+    ensureAdmin();
 
-    const email = $("forgotEmail").value.trim();
+    const name = $("clubName").value.trim();
+    const city = $("clubCity").value.trim();
+    const country = $("clubCountry").value.trim() || "Algeria";
 
-    const redirectTo =
-      window.location.origin +
-      window.location.pathname;
+    if (!name) throw new Error("يرجى إدخال اسم النادي.");
 
-    const {error} = await db.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: redirectTo
-      }
-    );
+    const clubData = { name, city: city || null, country };
 
-    if(error) throw error;
+    let result;
+
+    if (editingClubId) {
+      result = await db
+        .from("clubs")
+        .update(clubData)
+        .eq("id", editingClubId)
+        .select()
+        .single();
+    } else {
+      result = await db
+        .from("clubs")
+        .insert(clubData)
+        .select()
+        .single();
+    }
+
+    if (result.error) throw result.error;
 
     showMessage(
-      "forgotMsg",
-      "تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني ومجلد الرسائل غير المرغوب فيها.",
+      "clubMsg",
+      editingClubId
+        ? "تم تعديل بيانات النادي بنجاح."
+        : "تمت إضافة النادي بنجاح.",
       "success"
     );
 
-  } catch(error) {
+    resetClubForm();
+    await loadClubs();
+    await loadAdminDashboard();
+
+  } catch (error) {
+    showMessage(
+      "clubMsg",
+      "تعذر حفظ بيانات النادي: " + error.message,
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function deleteClub(id) {
+  try {
+    ensureAdmin();
+
+    const confirmed = confirm(
+      "هل أنت متأكد من حذف هذا النادي؟\n\nإذا كان النادي مرتبطاً برياضيين أو حسابات، فقد تمنع قاعدة البيانات الحذف لحماية العلاقات."
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await db
+      .from("clubs")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    showMessage("clubMsg", "تم حذف النادي بنجاح.", "success");
+
+    if (editingClubId === id) resetClubForm();
+
+    await loadClubs();
+    await loadAdminDashboard();
+
+  } catch (error) {
+    showMessage(
+      "clubMsg",
+      "تعذر حذف النادي: " + error.message,
+      "error"
+    );
+  }
+}
+
+$("cancelEditBtn").addEventListener("click", resetClubForm);
+$("reloadClubsBtn").addEventListener("click", async () => {
+  await loadClubs();
+  await loadAdminDashboard();
+});
+
+// ========================================
+// 7. LOGIN
+// ========================================
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("loginBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ التحقق...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+
+    if (error) throw error;
+
+    await loadUserProfile(data.user);
+    await showApp(data.user);
+
+    showMessage("loginMsg", "", "normal");
+
+  } catch (error) {
+    await db.auth.signOut();
+
+    showLogin();
+    showMessage("loginMsg", error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "دخول إلى المنصة";
+  }
+});
+
+// ========================================
+// 8. FORGOT PASSWORD
+// ========================================
+
+$("forgotLink").addEventListener("click", () => {
+  hideAllViews();
+  $("forgotView").classList.remove("hidden");
+  $("forgotEmail").value = $("email").value.trim();
+});
+
+$("backLogin").addEventListener("click", showLogin);
+
+$("forgotForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("forgotBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ الإرسال...";
+
+  try {
+    const redirectTo =
+      window.location.origin + window.location.pathname;
+
+    const { error } = await db.auth.resetPasswordForEmail(
+      $("forgotEmail").value.trim(),
+      { redirectTo }
+    );
+
+    if (error) throw error;
 
     showMessage(
       "forgotMsg",
-      "تعذر إرسال الرابط: "+error.message,
-      "error"
+      "تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.",
+      "success"
     );
 
+  } catch (error) {
+    showMessage("forgotMsg", error.message, "error");
   } finally {
-
-    btn.disabled = false;
-    btn.textContent = "إرسال رابط الاستعادة";
-
+    button.disabled = false;
+    button.textContent = "إرسال رابط الاستعادة";
   }
-
 });
 
 // ========================================
-// 6. RECOVERY EVENT
+// 9. PASSWORD RECOVERY
 // ========================================
 
-db.auth.onAuthStateChange((event,session)=>{
-
-  if(event==="PASSWORD_RECOVERY") {
-
+db.auth.onAuthStateChange(event => {
+  if (event === "PASSWORD_RECOVERY") {
     showReset();
-
   }
-
 });
 
-// ========================================
-// 7. SAVE NEW PASSWORD
-// ========================================
-
-$("resetForm").addEventListener("submit",async e=>{
-
-  e.preventDefault();
+$("resetForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
   const password = $("newPassword").value;
-  const confirm = $("confirmPassword").value;
+  const confirmPassword = $("confirmPassword").value;
 
-  if(password.length < 8) {
-
+  if (password.length < 8) {
     showMessage(
       "resetMsg",
       "كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل.",
       "error"
     );
-
     return;
-
   }
 
-  if(password !== confirm) {
-
+  if (password !== confirmPassword) {
     showMessage(
       "resetMsg",
       "كلمتا المرور غير متطابقتين.",
       "error"
     );
-
     return;
-
   }
 
-  const btn = $("resetBtn");
-
-  btn.disabled = true;
-  btn.textContent = "جارٍ حفظ كلمة المرور...";
+  const button = $("resetBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ الحفظ...";
 
   try {
-
-    const {data,error} = await db.auth.updateUser({
-      password: password
+    const { data, error } = await db.auth.updateUser({
+      password
     });
 
-    if(error) throw error;
+    if (error) throw error;
 
     recoveryMode = false;
 
@@ -697,113 +843,83 @@ $("resetForm").addEventListener("submit",async e=>{
 
     $("resetForm").reset();
 
-    // إزالة رمز الاستعادة من شريط العنوان
     window.history.replaceState(
       {},
       document.title,
       window.location.pathname
     );
 
-    if(data.user) {
-
-      setTimeout(()=>{
-        showApp(data.user);
-      },1200);
-
+    if (data.user) {
+      await loadUserProfile(data.user);
+      await showApp(data.user);
     }
 
-  } catch(error) {
-
+  } catch (error) {
     showMessage(
       "resetMsg",
-      "تعذر تغيير كلمة المرور: "+error.message,
+      "تعذر تغيير كلمة المرور: " + error.message,
       "error"
     );
-
   } finally {
-
-    btn.disabled = false;
-    btn.textContent = "حفظ كلمة المرور الجديدة";
-
+    button.disabled = false;
+    button.textContent = "حفظ كلمة المرور الجديدة";
   }
-
 });
 
 // ========================================
-// 8. LOGOUT
+// 10. LOGOUT
 // ========================================
 
-$("logoutBtn").addEventListener("click",async()=>{
+$("logoutBtn").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
 
-  const {error} = await db.auth.signOut();
-
-  if(error) {
-
-    alert("تعذر تسجيل الخروج: "+error.message);
+  if (error) {
+    alert("تعذر تسجيل الخروج: " + error.message);
     return;
-
   }
+
+  currentUser = null;
+  currentProfile = null;
+  editingClubId = null;
 
   $("loginForm").reset();
-
+  resetClubForm();
   showLogin();
-
 });
 
 // ========================================
-// 9. REFRESH DATA
+// 11. RESTORE SESSION
 // ========================================
 
-$("refreshBtn").addEventListener(
-  "click",
-  loadDashboard
-);
-
-// ========================================
-// 10. RESTORE SESSION
-// ========================================
-
-(async()=>{
-
+(async () => {
   try {
+    const { data, error } = await db.auth.getSession();
 
-    const {data,error} = await db.auth.getSession();
+    if (error) throw error;
 
-    if(error) throw error;
-
-    if(recoveryMode) {
-
+    if (recoveryMode) {
       showReset();
-
       return;
-
     }
 
-    if(data.session) {
-
-      showApp(data.session.user);
-
+    if (data.session) {
+      await loadUserProfile(data.session.user);
+      await showApp(data.session.user);
     } else {
-
       showLogin();
-
     }
 
-  } catch(error) {
-
+  } catch (error) {
+    await db.auth.signOut();
     showLogin();
 
     showMessage(
       "loginMsg",
-      "تعذر التحقق من الجلسة: "+error.message,
+      "تعذر التحقق من الحساب أو صلاحياته: " + error.message,
       "error"
     );
-
   }
-
 })();
-
 </script>
-
 </body>
 </html>
