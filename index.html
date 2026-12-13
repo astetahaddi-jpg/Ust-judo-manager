@@ -84,6 +84,9 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
   display:inline-block;padding:4px 12px;border-radius:20px;
   background:#203650;color:#8fcaff;font-size:12px
 }
+.badge-protected{
+  background:#49391d;color:#f5cc75;
+}
 .note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:13px}
 .empty{text-align:center;color:var(--muted);padding:24px}
 .competition-club-panel{
@@ -108,6 +111,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 .user-actions{display:flex;gap:5px;flex-wrap:wrap}
 .user-actions button{white-space:nowrap}
 .password-hint{font-size:11px;color:var(--muted);margin-top:5px}
+.protected-account{color:#f5cc75;font-size:11px}
 @media(max-width:700px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .modules{grid-template-columns:repeat(2,1fr)}
@@ -222,7 +226,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
       <div class="module module-clickable" id="openUsersBtn" role="button" tabindex="0">
         <span class="module-icon">👥</span>
         <strong>إدارة المستخدمين</strong>
-        <small>المدربون والحكام والمديرون</small>
+        <small>المدربون والحكام</small>
         <div class="note">اضغط لإدارة الحسابات والصلاحيات</div>
       </div>
 
@@ -282,10 +286,10 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 
             <div>
               <label for="managedUserRole">الدور والصلاحية *</label>
+              <!-- المدير العام غير متاح للإنشاء أو التعيين من هذه الواجهة -->
               <select id="managedUserRole" required>
                 <option value="coach">مدرب</option>
                 <option value="referee">حكم</option>
-                <option value="admin">مدير عام</option>
               </select>
             </div>
 
@@ -305,6 +309,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 
         <div id="userMsg" class="message"></div>
         <div class="note">
+          يمكن إنشاء حسابات المدربين والحكام فقط. حساب المدير العام محمي ولا يمكن تعديله أو حذفه من هذه الواجهة.
           عند إنشاء الحساب، سيتم إنشاء مستخدم في Supabase Auth وربطه بملف الصلاحيات في جدول profiles.
           لا يمكن تعديل البريد الإلكتروني من هذه الواجهة حالياً.
         </div>
@@ -583,20 +588,20 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 "use strict";
 
 // ========================================
-// 0. DOM HELPER - FIXED
+// 0. DOM HELPER
 // ========================================
-// هذه الدالة كانت مفقودة، وكانت توقف تنفيذ بقية JavaScript.
 const $ = id => document.getElementById(id);
 
 // ========================================
 // 1. SUPABASE CONNECTION
 // ========================================
-
 const SUPABASE_URL = "https://vumjzgcflpkewbcwhqlm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
 
 if (!window.supabase) {
-  throw new Error("تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.");
+  document.body.innerHTML =
+    '<div style="padding:30px;color:white;font-family:Cairo,sans-serif">تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد تحميل الصفحة.</div>';
+  throw new Error("Supabase library unavailable");
 }
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -620,7 +625,6 @@ let recoveryMode = new URLSearchParams(
 // ========================================
 // 2. GENERAL FUNCTIONS
 // ========================================
-
 function showMessage(id,text,type="normal"){
   const el=$(id);
   if(!el)return;
@@ -688,7 +692,6 @@ function formatDate(value){
 // ========================================
 // 3. ADMIN USERS EDGE FUNCTION
 // ========================================
-
 async function callAdminUsers(payload){
   ensureAdmin();
 
@@ -727,7 +730,6 @@ async function callAdminUsers(payload){
 // ========================================
 // 4. LOAD USER PROFILE AND ROLE
 // ========================================
-
 async function loadUserProfile(user){
   const {data,error}=await db
     .from("profiles")
@@ -751,7 +753,6 @@ async function loadUserProfile(user){
 // ========================================
 // 5. DISPLAY ROLE-BASED DASHBOARD
 // ========================================
-
 async function showApp(user){
   hideAllViews();
   $("appView").classList.remove("hidden");
@@ -789,7 +790,6 @@ async function showApp(user){
 // ========================================
 // 6. ADMIN STATISTICS
 // ========================================
-
 async function countRows(table){
   const {count,error}=await db
     .from(table)
@@ -822,7 +822,6 @@ async function loadAdminDashboard(){
 // ========================================
 // 7. CLUB MANAGEMENT
 // ========================================
-
 function resetClubForm(){
   editingClubId=null;
   $("clubForm").reset();
@@ -985,7 +984,6 @@ $("openClubsBtn").addEventListener("keydown",event=>{
 // ========================================
 // 8. USER MANAGEMENT
 // ========================================
-
 function populateUserClubSelect(){
   const select=$("managedUserClub");
   const previous=select.value;
@@ -1013,6 +1011,8 @@ function resetUserForm(){
   $("managedUserPassword").required=true;
   $("managedUserPassword").value="";
   $("userPasswordGroup").classList.remove("hidden");
+  $("managedUserRole").value="coach";
+  $("managedUserRole").disabled=false;
   $("cancelUserEditBtn").classList.add("hidden");
   populateUserClubSelect();
 }
@@ -1041,20 +1041,37 @@ async function loadUsers(){
 
     $("userRows").innerHTML=allUsersCache.map(user=>{
       const isCurrentUser=user.id===currentUser?.id;
+      const isAdminAccount=user.role==="admin";
+      const isProtected=isCurrentUser||isAdminAccount;
+
+      let actions="";
+
+      if(isAdminAccount){
+        actions='<span class="protected-account">حساب المدير العام محمي</span>';
+      }else{
+        actions=`
+          <div class="user-actions">
+            <button type="button" class="secondary edit-user" data-id="${escapeHTML(user.id)}">تعديل</button>
+            ${!isCurrentUser?`<button type="button" class="danger delete-user" data-id="${escapeHTML(user.id)}">حذف</button>`:""}
+          </div>
+        `;
+      }
 
       return `
         <tr>
-          <td>${escapeHTML(user.full_name||"بدون اسم")}${isCurrentUser?' <span class="badge">حسابك</span>':""}</td>
+          <td>
+            ${escapeHTML(user.full_name||"بدون اسم")}
+            ${isCurrentUser?' <span class="badge">حسابك</span>':""}
+          </td>
           <td>${escapeHTML(user.email||"—")}</td>
-          <td><span class="badge">${escapeHTML(roleName(user.role))}</span></td>
+          <td>
+            <span class="badge ${isAdminAccount?"badge-protected":""}">
+              ${escapeHTML(roleName(user.role))}
+            </span>
+          </td>
           <td>${escapeHTML(userClubName(user.club_id))}</td>
           <td>${escapeHTML(formatDate(user.last_sign_in_at))}</td>
-          <td>
-            <div class="user-actions">
-              <button type="button" class="secondary edit-user" data-id="${escapeHTML(user.id)}">تعديل</button>
-              ${!isCurrentUser?`<button type="button" class="danger delete-user" data-id="${escapeHTML(user.id)}">حذف</button>`:""}
-            </div>
-          </td>
+          <td>${actions}</td>
         </tr>
       `;
     }).join("");
@@ -1083,6 +1100,20 @@ async function loadUsers(){
 function editUser(user){
   try{
     ensureAdmin();
+
+    // حماية حساب المدير العام والحساب الحالي
+    if(user.role==="admin"){
+      throw new Error("لا يمكن تعديل حساب المدير العام من إدارة المستخدمين.");
+    }
+
+    if(user.id===currentUser?.id){
+      throw new Error("لا يمكن تعديل الحساب المستخدم حالياً من هذه الواجهة.");
+    }
+
+    if(!["coach","referee"].includes(user.role)){
+      throw new Error("لا يمكن تعديل حساب بصلاحية غير مدرب أو حكم.");
+    }
+
     editingUserId=user.id;
 
     $("userFormTitle").textContent="تعديل بيانات المستخدم";
@@ -1096,13 +1127,12 @@ function editUser(user){
 
     populateUserClubSelect();
     $("managedUserClub").value=user.club_id||"";
-    $("managedUserRole").value=user.role||"coach";
+    $("managedUserRole").value=user.role;
+    $("managedUserRole").disabled=false;
 
     $("cancelUserEditBtn").classList.remove("hidden");
 
-    // FIX: الاسم الصحيح للقسم هو usersSection
     $("usersSection").scrollIntoView({behavior:"smooth",block:"start"});
-
     $("managedUserName").focus();
 
     showMessage("userMsg","أنت تعدل بيانات: "+(user.email||""),"normal");
@@ -1126,7 +1156,26 @@ $("userForm").addEventListener("submit",async event=>{
 
     if(!full_name)throw new Error("يرجى إدخال الاسم الكامل.");
 
+    // لا يسمح بإنشاء أو تعيين أي صلاحية غير مدرب أو حكم
+    if(!["coach","referee"].includes(role)){
+      throw new Error("الصلاحيات المسموح بها هي مدرب أو حكم فقط.");
+    }
+
     if(editingUserId){
+      const targetUser=allUsersCache.find(user=>user.id===editingUserId);
+
+      if(!targetUser){
+        throw new Error("تعذر العثور على الحساب المطلوب تعديله.");
+      }
+
+      if(targetUser.role==="admin"){
+        throw new Error("تم رفض تعديل حساب المدير العام.");
+      }
+
+      if(targetUser.id===currentUser?.id){
+        throw new Error("لا يمكنك تعديل حسابك الحالي من هذه الواجهة.");
+      }
+
       await callAdminUsers({
         action:"update",
         user_id:editingUserId,
@@ -1172,6 +1221,10 @@ async function deleteUser(userId){
 
     const user=allUsersCache.find(u=>u.id===userId);
     if(!user)throw new Error("المستخدم غير موجود في القائمة.");
+
+    if(user.role==="admin"){
+      throw new Error("حذف حساب المدير العام ممنوع.");
+    }
 
     if(userId===currentUser?.id){
       throw new Error("لا يمكنك حذف الحساب الذي تستخدمه حالياً.");
@@ -1231,7 +1284,6 @@ $("openUsersBtn").addEventListener("keydown",event=>{
 // ========================================
 // 9. COMPETITION MANAGEMENT
 // ========================================
-
 const classificationNames={
   national_or_local:"وطنية / محلية",
   ijf_world_judo_tour:"IJF World Judo Tour",
@@ -1477,7 +1529,6 @@ $("openCompetitionsBtn").addEventListener("keydown",event=>{
 // ========================================
 // 10. COMPETITION CLUBS MANAGEMENT
 // ========================================
-
 function closeCompetitionClubs(){
   selectedCompetitionId=null;
   selectedCompetition=null;
@@ -1671,7 +1722,6 @@ $("closeCompetitionClubsBtn").addEventListener("click",closeCompetitionClubs);
 // ========================================
 // 11. LOGIN
 // ========================================
-
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
@@ -1706,7 +1756,6 @@ $("loginForm").addEventListener("submit",async event=>{
 // ========================================
 // 12. FORGOT PASSWORD
 // ========================================
-
 $("forgotLink").addEventListener("click",()=>{
   hideAllViews();
   $("forgotView").classList.remove("hidden");
@@ -1745,7 +1794,6 @@ $("forgotForm").addEventListener("submit",async event=>{
 // ========================================
 // 13. PASSWORD RECOVERY
 // ========================================
-
 db.auth.onAuthStateChange(event=>{
   if(event==="PASSWORD_RECOVERY")showReset();
 });
@@ -1796,7 +1844,6 @@ $("resetForm").addEventListener("submit",async event=>{
 // ========================================
 // 14. LOGOUT
 // ========================================
-
 $("logoutBtn").addEventListener("click",async()=>{
   const {error}=await db.auth.signOut();
 
@@ -1827,7 +1874,6 @@ $("logoutBtn").addEventListener("click",async()=>{
 // ========================================
 // 15. RESTORE SESSION
 // ========================================
-
 (async()=>{
   try{
     const {data,error}=await db.auth.getSession();
