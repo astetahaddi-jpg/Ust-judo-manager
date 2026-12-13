@@ -8,35 +8,145 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1422;--panel:#111f32;--line:#263b55;--text:#edf4fc;--muted:#9aacc1;--blue:#2785d8;--gold:#efb94c;--red:#d94b59;--green:#28a879}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);color:var(--text);font-family:Cairo,sans-serif;min-height:100vh}
-.container{max-width:1150px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2785d8,#16466f);display:grid;place-items:center;font-size:25px}h1{font-size:20px;margin:0}h2,h3{margin-top:0}.subtitle{font-size:13px;color:var(--muted)}
-.panel,.stat,.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.login{max-width:440px;margin:65px auto}label{display:block;margin:13px 0 6px;font-size:13px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1728;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}
-button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);color:white;font-family:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.full{width:100%;margin-top:18px}.secondary{background:#203650;border:1px solid var(--line)}.danger{background:#842e3a}.success-btn{background:#187d60}.link{display:block;margin-top:15px;text-align:center;color:#65b6ff;cursor:pointer;font-size:13px}.message{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.9;white-space:pre-wrap}.error{color:#ff8992}.success{color:#69d9a0}.hidden{display:none!important}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.number{font-size:29px;color:var(--gold);font-weight:800}.caption{font-size:13px;color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.module strong{display:block;margin:8px 0}.module small{color:var(--muted)}.module-icon{font-size:24px}.module-clickable{cursor:pointer;transition:.2s}.module-clickable:hover{border-color:var(--blue);transform:translateY(-2px)}.module-clickable:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);background:#172941}td button{padding:7px 11px;font-size:12px;margin:2px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:#203650;color:#8fcaff;font-size:12px}.badge-protected{background:#49391d;color:#f5cc75}.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:13px}.empty{text-align:center;color:var(--muted);padding:24px}.competition-club-panel{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#0d1a2b}.competition-club-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.club-count{display:inline-block;padding:5px 13px;border-radius:20px;background:#183b59;color:#8fcaff;font-size:12px}.club-add-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin:15px 0}.club-add-row label{margin-top:0}.user-form-panel{margin-top:15px}.user-actions{display:flex;gap:5px;flex-wrap:wrap}.user-actions button{white-space:nowrap}.password-hint{font-size:11px;color:var(--muted);margin-top:5px}.protected-account{color:#f5cc75;font-size:11px}.file-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.file-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.file-item:last-child{border-bottom:0}.file-meta{min-width:0}.file-name{overflow-wrap:anywhere;font-weight:700}.file-sub{font-size:11px;color:var(--muted)}.file-actions{display:flex;gap:5px;flex-wrap:wrap}.file-actions button{white-space:nowrap}.file-drop{border:1px dashed #46617f;border-radius:12px;padding:15px;margin-top:14px;background:#0d1a2b}.inline-note{font-size:12px;color:var(--muted);line-height:1.8}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0b1422,#10243a,#0b1422);color:var(--text);font-family:Cairo,sans-serif;min-height:100vh}
+.container{max-width:1150px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2785d8,#16466f);display:grid;place-items:center;font-size:25px}
+h1{font-size:20px;margin:0}
+h2,h3{margin-top:0}
+.subtitle{font-size:13px;color:var(--muted)}
+.panel,.stat,.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.login{max-width:440px;margin:65px auto}
+label{display:block;margin:13px 0 6px;font-size:13px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1728;color:white;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);color:white;font-family:inherit;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.full{width:100%;margin-top:18px}
+.secondary{background:#203650;border:1px solid var(--line)}
+.danger{background:#842e3a}
+.success-btn{background:#187d60}
+.link{display:block;margin-top:15px;text-align:center;color:#65b6ff;cursor:pointer;font-size:13px}
+.message{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.9;white-space:pre-wrap}
+.error{color:#ff8992}
+.success{color:#69d9a0}
+.hidden{display:none!important}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.number{font-size:29px;color:var(--gold);font-weight:800}
+.caption{font-size:13px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.module strong{display:block;margin:8px 0}
+.module small{color:var(--muted)}
+.module-icon{font-size:24px}
+.module-clickable{cursor:pointer;transition:.2s}
+.module-clickable:hover{border-color:var(--blue);transform:translateY(-2px)}
+.module-clickable:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold);background:#172941}
+td button{padding:7px 11px;font-size:12px;margin:2px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:#203650;color:#8fcaff;font-size:12px}
+.badge-protected{background:#49391d;color:#f5cc75}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:13px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.competition-club-panel{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#0d1a2b}
+.competition-club-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.club-count{display:inline-block;padding:5px 13px;border-radius:20px;background:#183b59;color:#8fcaff;font-size:12px}
+.club-add-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin:15px 0}
+.club-add-row label{margin-top:0}
+.user-form-panel{margin-top:15px}
+.user-actions{display:flex;gap:5px;flex-wrap:wrap}
+.user-actions button{white-space:nowrap}
+.password-hint{font-size:11px;color:var(--muted);margin-top:5px}
+.protected-account{color:#f5cc75;font-size:11px}
+.file-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.file-item:last-child{border-bottom:0}
+.file-meta{min-width:0}
+.file-name{overflow-wrap:anywhere;font-weight:700}
+.file-sub{font-size:11px;color:var(--muted)}
+.file-actions{display:flex;gap:5px;flex-wrap:wrap}
+.file-actions button{white-space:nowrap}
+.file-drop{border:1px dashed #46617f;border-radius:12px;padding:15px;margin-top:14px;background:#0d1a2b}
+.inline-note{font-size:12px;color:var(--muted);line-height:1.8}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}.container{padding:13px}}
 @media(max-width:430px){.modules,.form-grid,.file-toolbar{grid-template-columns:1fr}.club-add-row{grid-template-columns:1fr}header{align-items:flex-start}.file-item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="container">
-<header><div class="brand"><div class="logo">柔</div><div><h1>UST JUDO MANAGER</h1><div class="subtitle">منصة إدارة منافسات الجودو</div></div></div></header>
+<header>
+<div class="brand">
+<div class="logo">柔</div>
+<div>
+<h1>UST JUDO MANAGER</h1>
+<div class="subtitle">منصة إدارة منافسات الجودو</div>
+</div>
+</div>
+</header>
 
 <section id="loginView" class="panel login">
-<h2>تسجيل الدخول</h2><p class="subtitle">مرحباً بك في منصة UST JUDO MANAGER</p>
-<form id="loginForm"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password"><button class="full" id="loginBtn" type="submit">دخول إلى المنصة</button></form>
-<div id="loginMsg" class="message"></div><span class="link" id="forgotLink">نسيت كلمة المرور؟</span>
+<h2>تسجيل الدخول</h2>
+<p class="subtitle">مرحباً بك في منصة UST JUDO MANAGER</p>
+<form id="loginForm">
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" required autocomplete="username">
+<label>كلمة المرور</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button class="full" id="loginBtn" type="submit">دخول إلى المنصة</button>
+</form>
+<div id="loginMsg" class="message"></div>
+<span class="link" id="forgotLink">نسيت كلمة المرور؟</span>
 </section>
 
-<section id="forgotView" class="panel login hidden"><h2>استعادة كلمة المرور</h2><p class="subtitle">أدخل بريدك الإلكتروني لإرسال رابط الاستعادة.</p><form id="forgotForm"><label>البريد الإلكتروني</label><input id="forgotEmail" type="email" required><button class="full" id="forgotBtn" type="submit">إرسال رابط الاستعادة</button></form><div id="forgotMsg" class="message"></div><span class="link" id="backLogin">العودة إلى تسجيل الدخول</span></section>
+<section id="forgotView" class="panel login hidden">
+<h2>استعادة كلمة المرور</h2>
+<p class="subtitle">أدخل بريدك الإلكتروني لإرسال رابط الاستعادة.</p>
+<form id="forgotForm">
+<label>البريد الإلكتروني</label>
+<input id="forgotEmail" type="email" required>
+<button class="full" id="forgotBtn" type="submit">إرسال رابط الاستعادة</button>
+</form>
+<div id="forgotMsg" class="message"></div>
+<span class="link" id="backLogin">العودة إلى تسجيل الدخول</span>
+</section>
 
-<section id="resetView" class="panel login hidden"><h2>تعيين كلمة مرور جديدة</h2><form id="resetForm"><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"><button class="full" id="resetBtn" type="submit">حفظ كلمة المرور الجديدة</button></form><div id="resetMsg" class="message"></div></section>
+<section id="resetView" class="panel login hidden">
+<h2>تعيين كلمة مرور جديدة</h2>
+<form id="resetForm">
+<label>كلمة المرور الجديدة</label>
+<input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
+<label>تأكيد كلمة المرور</label>
+<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+<button class="full" id="resetBtn" type="submit">حفظ كلمة المرور الجديدة</button>
+</form>
+<div id="resetMsg" class="message"></div>
+</section>
 
 <section id="appView" class="hidden">
-<div class="section-title"><div><h2 id="dashboardTitle">لوحة التحكم</h2><div id="userLine" class="subtitle"></div><span id="roleBadge" class="badge"></span></div><button class="secondary" id="logoutBtn">تسجيل الخروج</button></div>
+<div class="section-title">
+<div>
+<h2 id="dashboardTitle">لوحة التحكم</h2>
+<div id="userLine" class="subtitle"></div>
+<span id="roleBadge" class="badge"></span>
+</div>
+<button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+</div>
 
 <div id="adminView" class="hidden">
-<div class="stats"><div class="stat"><div class="number" id="clubsCount">—</div><div class="caption">الأندية</div></div><div class="stat"><div class="number" id="athletesCount">—</div><div class="caption">الرياضيون</div></div><div class="stat"><div class="number" id="competitionsCount">—</div><div class="caption">المنافسات</div></div><div class="stat"><div class="number" id="boutsCount">—</div><div class="caption">المنازلات</div></div></div>
+<div class="stats">
+<div class="stat"><div class="number" id="clubsCount">—</div><div class="caption">الأندية</div></div>
+<div class="stat"><div class="number" id="athletesCount">—</div><div class="caption">الرياضيون</div></div>
+<div class="stat"><div class="number" id="competitionsCount">—</div><div class="caption">المنافسات</div></div>
+<div class="stat"><div class="number" id="boutsCount">—</div><div class="caption">المنازلات</div></div>
+</div>
+
 <div class="section-title"><h3>الإدارة المركزية</h3></div>
 <div class="modules">
 <div class="module module-clickable" id="openClubsBtn" role="button" tabindex="0"><span class="module-icon">🏢</span><strong>إدارة الأندية</strong><small>إضافة الأندية وتعديل بياناتها</small></div>
@@ -49,34 +159,66 @@ button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);colo
 
 <section id="usersSection" class="hidden">
 <div class="section-title"><h3>إدارة المستخدمين</h3><button type="button" class="secondary" id="reloadUsersBtn">تحديث القائمة</button></div>
-<div class="panel user-form-panel"><h3 id="userFormTitle">إنشاء حساب جديد</h3>
-<form id="userForm"><div class="form-grid">
+<div class="panel user-form-panel">
+<h3 id="userFormTitle">إنشاء حساب جديد</h3>
+<form id="userForm">
+<div class="form-grid">
 <div><label for="managedUserName">الاسم الكامل *</label><input id="managedUserName" maxlength="150" required placeholder="اسم المستخدم"></div>
 <div><label for="managedUserEmail">البريد الإلكتروني *</label><input id="managedUserEmail" type="email" required autocomplete="off" placeholder="example@email.com"></div>
 <div id="userPasswordGroup"><label for="managedUserPassword">كلمة المرور *</label><input id="managedUserPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"><div class="password-hint">8 أحرف على الأقل.</div></div>
 <div><label for="managedUserRole">الدور والصلاحية *</label><select id="managedUserRole" required><option value="coach">مدرب</option><option value="referee">حكم</option></select></div>
 <div><label for="managedUserClub">النادي</label><select id="managedUserClub"><option value="">بدون نادٍ</option></select></div>
-</div><div class="form-actions"><button type="submit" id="saveUserBtn">إنشاء الحساب</button><button type="button" class="secondary hidden" id="cancelUserEditBtn">إلغاء التعديل</button></div></form>
-<div id="userMsg" class="message"></div><div class="note">يمكن إنشاء حسابات المدربين والحكام فقط. حساب المدير العام محمي. يتم إنشاء المستخدم عبر Edge Function وربطه بجدول profiles. لا يمكن تعديل البريد الإلكتروني من هذه الواجهة.</div></div>
+</div>
+<div class="form-actions">
+<button type="submit" id="saveUserBtn">إنشاء الحساب</button>
+<button type="button" class="secondary hidden" id="cancelUserEditBtn">إلغاء التعديل</button>
+</div>
+</form>
+<div id="userMsg" class="message"></div>
+<div class="note">يمكن إنشاء حسابات المدربين والحكام فقط. حساب المدير العام محمي. يتم إنشاء المستخدم عبر Edge Function وربطه بجدول profiles. لا يمكن تعديل البريد الإلكتروني من هذه الواجهة.</div>
+</div>
 <div class="section-title"><h3>الحسابات المسجلة</h3><span class="subtitle" id="userListCount">0 مستخدم</span></div>
-<div class="tablebox"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الصلاحية</th><th>النادي</th><th>آخر دخول</th><th>الإجراءات</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="empty">اضغط تحديث القائمة لعرض المستخدمين.</td></tr></tbody></table></div>
+<div class="tablebox">
+<table>
+<thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الصلاحية</th><th>النادي</th><th>آخر دخول</th><th>الإجراءات</th></tr></thead>
+<tbody id="userRows"><tr><td colspan="6" class="empty">اضغط تحديث القائمة لعرض المستخدمين.</td></tr></tbody>
+</table>
+</div>
 </section>
 
 <section id="clubsSection">
 <div class="section-title"><h3>إدارة الأندية</h3><button class="secondary" id="reloadClubsBtn">تحديث القائمة</button></div>
-<div class="panel" id="clubsManagementPanel"><h3 id="clubFormTitle">إضافة نادٍ جديد</h3><form id="clubForm"><div class="form-grid">
+<div class="panel" id="clubsManagementPanel">
+<h3 id="clubFormTitle">إضافة نادٍ جديد</h3>
+<form id="clubForm">
+<div class="form-grid">
 <div><label>اسم النادي *</label><input id="clubName" required maxlength="150" placeholder="اسم النادي"></div>
 <div><label>المدينة</label><input id="clubCity" maxlength="100" placeholder="المدينة"></div>
 <div><label>الدولة</label><input id="clubCountry" maxlength="100" value="Algeria"></div>
-</div><div class="form-actions"><button type="submit" id="saveClubBtn">حفظ النادي</button><button type="button" class="secondary hidden" id="cancelEditBtn">إلغاء التعديل</button></div></form><div id="clubMsg" class="message"></div></div>
+</div>
+<div class="form-actions">
+<button type="submit" id="saveClubBtn">حفظ النادي</button>
+<button type="button" class="secondary hidden" id="cancelEditBtn">إلغاء التعديل</button>
+</div>
+</form>
+<div id="clubMsg" class="message"></div>
+</div>
 <div class="section-title"><h3>قائمة الأندية المسجلة</h3><span class="subtitle" id="clubListCount">0 نادٍ</span></div>
-<div class="tablebox"><table><thead><tr><th>اسم النادي</th><th>المدينة</th><th>الدولة</th><th>الإجراءات</th></tr></thead><tbody id="clubRows"><tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr></tbody></table></div>
+<div class="tablebox">
+<table>
+<thead><tr><th>اسم النادي</th><th>المدينة</th><th>الدولة</th><th>الإجراءات</th></tr></thead>
+<tbody id="clubRows"><tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr></tbody>
+</table>
+</div>
 <div class="note">إضافة النادي لا تنشئ حساب مدرب تلقائياً. اربط حساب المدرب بالنادي من قسم إدارة المستخدمين.</div>
 </section>
 
 <section id="competitionsSection" class="hidden">
 <div class="section-title"><h3>إدارة المنافسات</h3><button type="button" class="secondary" id="reloadCompetitionsBtn">تحديث القائمة</button></div>
-<div class="panel"><h3 id="competitionFormTitle">إنشاء منافسة جديدة</h3><form id="competitionForm"><div class="form-grid">
+<div class="panel">
+<h3 id="competitionFormTitle">إنشاء منافسة جديدة</h3>
+<form id="competitionForm">
+<div class="form-grid">
 <div><label>اسم المنافسة *</label><input id="competitionName" required maxlength="200" placeholder="اسم البطولة"></div>
 <div><label>نوع المنافسة *</label><input id="competitionType" required maxlength="100" placeholder="مثلاً: بطولة وطنية"></div>
 <div><label>تصنيف المنافسة *</label><select id="competitionClassification"><option value="national_or_local">وطنية أو محلية</option><option value="ijf_world_judo_tour">IJF World Judo Tour</option><option value="ijf_world_championship">IJF World Championship</option><option value="ijf_continental_championship">IJF Continental Championship</option><option value="other_international">دولية أخرى</option></select></div>
@@ -87,13 +229,41 @@ button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);colo
 <div><label>حالة المنافسة</label><select id="competitionStatus"><option value="planned">مسودة</option><option value="published">منشورة</option><option value="registration_closed">مغلق التسجيل</option></select></div>
 <div><label>قواعد تنظيم المنافسة (SOR)</label><select id="competitionRuleset"><option value="">بدون تحديد</option></select></div>
 <div><label>قواعد التحكيم</label><select id="competitionRefereeingRuleset"><option value="">بدون تحديد</option></select></div>
-</div><div class="form-actions"><button type="submit" id="saveCompetitionBtn">حفظ المنافسة</button><button type="button" class="secondary hidden" id="cancelCompetitionEditBtn">إلغاء التعديل</button></div></form><div id="competitionMsg" class="message"></div></div>
+</div>
+<div class="form-actions">
+<button type="submit" id="saveCompetitionBtn">حفظ المنافسة</button>
+<button type="button" class="secondary hidden" id="cancelCompetitionEditBtn">إلغاء التعديل</button>
+</div>
+</form>
+<div id="competitionMsg" class="message"></div>
+</div>
 <div class="section-title"><h3>المنافسات المسجلة</h3><span class="subtitle" id="competitionListCount">0 منافسة</span></div>
-<div class="tablebox"><table><thead><tr><th>اسم المنافسة</th><th>التصنيف</th><th>التاريخ</th><th>الموسم</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="competitionRows"><tr><td colspan="6" class="empty">جارٍ تحميل المنافسات...</td></tr></tbody></table></div>
-<section id="competitionClubsSection" class="competition-club-panel hidden"><div class="competition-club-header"><div><h3>إدارة الأندية المشاركة</h3><div class="subtitle" id="selectedCompetitionName">المنافسة المحددة</div></div><span class="club-count" id="competitionClubsCount">0 نادٍ مشارك</span></div>
-<div class="club-add-row"><div><label for="availableClubsSelect">إضافة نادٍ إلى هذه المنافسة</label><select id="availableClubsSelect"><option value="">اختر النادي</option></select></div><button type="button" id="addCompetitionClubBtn">إضافة النادي</button></div><div id="competitionClubsMsg" class="message"></div>
+<div class="tablebox">
+<table>
+<thead><tr><th>اسم المنافسة</th><th>التصنيف</th><th>التاريخ</th><th>الموسم</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+<tbody id="competitionRows"><tr><td colspan="6" class="empty">جارٍ تحميل المنافسات...</td></tr></tbody>
+</table>
+</div>
+<section id="competitionClubsSection" class="competition-club-panel hidden">
+<div class="competition-club-header">
+<div><h3>إدارة الأندية المشاركة</h3><div class="subtitle" id="selectedCompetitionName">المنافسة المحددة</div></div>
+<span class="club-count" id="competitionClubsCount">0 نادٍ مشارك</span>
+</div>
+<div class="club-add-row">
+<div><label for="availableClubsSelect">إضافة نادٍ إلى هذه المنافسة</label><select id="availableClubsSelect"><option value="">اختر النادي</option></select></div>
+<button type="button" id="addCompetitionClubBtn">إضافة النادي</button>
+</div>
+<div id="competitionClubsMsg" class="message"></div>
 <div class="section-title"><h3>الأندية المسجلة في المنافسة</h3><button type="button" class="secondary" id="reloadCompetitionClubsBtn">تحديث القائمة</button></div>
-<div class="tablebox"><table><thead><tr><th>النادي</th><th>المدينة</th><th>الدولة</th><th>حالة التسجيل</th><th>الإجراء</th></tr></thead><tbody id="competitionClubRows"><tr><td colspan="5" class="empty">اختر منافسة لعرض أنديتها.</td></tr></tbody></table></div><div class="form-actions"><button type="button" class="secondary" id="closeCompetitionClubsBtn">إغلاق إدارة الأندية</button></div><div class="note">إزالة النادي من المنافسة لا تحذف النادي من قاعدة البيانات.</div></section>
+<div class="tablebox">
+<table>
+<thead><tr><th>النادي</th><th>المدينة</th><th>الدولة</th><th>حالة التسجيل</th><th>الإجراء</th></tr></thead>
+<tbody id="competitionClubRows"><tr><td colspan="5" class="empty">اختر منافسة لعرض أنديتها.</td></tr></tbody>
+</table>
+</div>
+<div class="form-actions"><button type="button" class="secondary" id="closeCompetitionClubsBtn">إغلاق إدارة الأندية</button></div>
+<div class="note">إزالة النادي من المنافسة لا تحذف النادي من قاعدة البيانات.</div>
+</section>
 <div class="note">إنشاء المنافسة لا ينشئ القرعة تلقائياً. لم يتم تفعيل القرعة والنتائج حتى لا تُنفّذ عمليات غير متوافقة مع قواعد المنافسة.</div>
 </section>
 
@@ -101,12 +271,23 @@ button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);colo
 <div class="section-title"><h3>إدارة ملفات الأندية</h3><button type="button" class="secondary" id="reloadFilesBtn">تحديث الملفات</button></div>
 <div class="panel">
 <div class="file-toolbar">
-<div id="fileClubWrap"><label for="fileClubSelect">النادي صاحب الملفات</label><select id="fileClubSelect"><option value="">اختر النادي</option></select></div>
-<div><label for="fileFolderSelect">نوع الملفات</label><select id="fileFolderSelect"><option value="documents">وثائق</option><option value="athletes">ملفات الرياضيين</option><option value="logo">شعار النادي</option></select></div>
+<div id="fileClubWrap">
+<label for="fileClubSelect">النادي صاحب الملفات</label>
+<select id="fileClubSelect"><option value="">اختر النادي</option></select>
+</div>
+<div>
+<label for="fileFolderSelect">نوع الملفات</label>
+<select id="fileFolderSelect">
+<option value="documents">وثائق</option>
+<option value="athletes">ملفات الرياضيين</option>
+<option value="logo">شعار النادي</option>
+</select>
+</div>
 </div>
 <div class="file-drop">
-<label for="fileInput">اختيار ملف للرفع</label><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
-<div class="inline-note">الحد الأقصى 5 ميغابايت. الصيغ المسموحة: JPG وPNG وWEBP وPDF. تُخزّن الملفات داخل مجلد النادي في مساحة ust-judo-files الخاصة.</div>
+<label for="fileInput">اختيار ملف للرفع</label>
+<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="inline-note">الحد الأقصى 5 ميغابايت. الصيغ المسموحة: JPG وPNG وWEBP. تُخزّن الملفات داخل مجلد النادي في مساحة ust-judo-files الخاصة.</div>
 <div class="form-actions"><button type="button" id="uploadFileBtn">رفع الملف</button></div>
 <div id="fileMsg" class="message"></div>
 </div>
@@ -115,165 +296,1418 @@ button{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);colo
 </div>
 <div class="note">مساحة التخزين خاصة (Private). لا يتم إنشاء رابط عام؛ عند فتح الملف ينشئ التطبيق رابطاً مؤقتاً. يستطيع المدرب الوصول إلى ملفات ناديه فقط وفق سياسات RLS، بينما يستطيع المدير إدارة ملفات الأندية.</div>
 </section>
+
 <div id="adminMsg" class="note"></div>
 </div>
 
-<div id="coachView" class="hidden"><div class="panel"><h3>لوحة المدرب</h3><p>مرحباً بك في مساحة المدرب.</p><p class="note">سيتم تفعيل إدارة رياضيي النادي والتسجيل في المنافسات في مرحلة لاحقة.</p></div></div>
-<div id="refereeView" class="hidden"><div class="panel"><h3>لوحة التحكيم</h3><p>مرحباً بك في مساحة الحكم.</p><p class="note">ستظهر هنا النزالات المسندة إليك وأدوات التحكيم عند تفعيلها.</p></div></div>
-<div id="unknownRoleView" class="hidden"><div class="panel"><h3>الحساب غير مهيأ</h3><p>لم يتم تحديد صلاحية مناسبة لهذا الحساب. يرجى التواصل مع مدير المنصة.</p></div></div>
+<div id="coachView" class="hidden">
+<div class="panel"><h3>لوحة المدرب</h3><p>مرحباً بك في مساحة المدرب.</p><p class="note">سيتم تفعيل إدارة رياضيي النادي والتسجيل في المنافسات في مرحلة لاحقة.</p></div>
+</div>
+<div id="refereeView" class="hidden">
+<div class="panel"><h3>لوحة التحكيم</h3><p>مرحباً بك في مساحة الحكم.</p><p class="note">ستظهر هنا النزالات المسندة إليك وأدوات التحكيم عند تفعيلها.</p></div>
+</div>
+<div id="unknownRoleView" class="hidden">
+<div class="panel"><h3>الحساب غير مهيأ</h3><p>لم يتم تحديد صلاحية مناسبة لهذا الحساب. يرجى التواصل مع مدير المنصة.</p></div>
+</div>
 </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
+
 const $=id=>document.getElementById(id);
 const SUPABASE_URL="https://vumjzgcflpkewbcwhqlm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
 const STORAGE_BUCKET="ust-judo-files";
-if(!window.supabase){document.body.innerHTML='<div style="padding:30px;color:white">تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.</div>';throw new Error("Supabase library unavailable");}
+
+if(!window.supabase){
+ document.body.innerHTML='<div style="padding:30px;color:white">تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.</div>';
+ throw new Error("Supabase library unavailable");
+}
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const ADMIN_USERS_URL=`${SUPABASE_URL}/functions/v1/admin-users`;
+
 let currentUser=null,currentProfile=null,editingClubId=null,editingCompetitionId=null,editingUserId=null,selectedCompetitionId=null,selectedCompetition=null;
 let allClubsCache=[],allUsersCache=[],competitionClubsCache=[],currentFiles=[];
 let recoveryMode=new URLSearchParams(location.hash.substring(1)).get("type")==="recovery";
-function showMessage(id,text,type="normal"){const el=$(id);if(!el)return;el.textContent=text;el.className="message";if(type==="error")el.classList.add("error");if(type==="success")el.classList.add("success");}
-function hideAllViews(){["loginView","forgotView","resetView","appView"].forEach(id=>$(id).classList.add("hidden"));}
-function showLogin(){hideAllViews();$("loginView").classList.remove("hidden");}
-function showReset(){recoveryMode=true;hideAllViews();$("resetView").classList.remove("hidden");}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function roleName(r){return({admin:"المدير العام",coach:"مدرب",referee:"حكم",viewer:"مشاهد"})[r]||"غير محدد";}
-function ensureAdmin(){if(!currentProfile||currentProfile.role!=="admin")throw new Error("هذه العملية متاحة للمدير العام فقط.");}
-function ensureFileAccess(){if(!currentProfile||!["admin","coach"].includes(currentProfile.role))throw new Error("لا تملك صلاحية إدارة الملفات.");}
-function errorDetails(e){if(!e)return"خطأ غير معروف";return[e.message||"بدون رسالة",e.code?"Code: "+e.code:"",e.details?"Details: "+e.details:"",e.hint?"Hint: "+e.hint:""].filter(Boolean).join("\n");}
-function formatDate(v){if(!v)return"—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("ar-DZ");}
-function safeFileName(name){return String(name||"file").normalize("NFKC").replace(/[^\p{L}\p{N}._-]+/gu,"_").replace(/^\.+|\.+$/g,"").slice(0,100)||"file";}
 let selectedFileClubId="";
-function activeFileClubId(){
-  if(currentProfile?.role==="coach") return String(currentProfile.club_id||"").trim();
-  const select=$("fileClubSelect");
-  const value=String(select?.value||selectedFileClubId||"").trim();
-  if(value) selectedFileClubId=value;
-  return value;
-}
-async function callAdminUsers(payload){ensureAdmin();const {data,error}=await db.auth.getSession();if(error)throw error;const token=data.session?.access_token;if(!token)throw new Error("انتهت جلسة الدخول.");const response=await fetch(ADMIN_USERS_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${token}`,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify(payload)});let result={};try{result=await response.json();}catch(_){throw new Error("تعذر قراءة استجابة الخادم.");}if(!response.ok||result.success===false)throw new Error(result.error||result.message||`خطأ الخادم: ${response.status}`);return result;}
-async function loadUserProfile(user){const {data,error}=await db.from("profiles").select("id,full_name,role,club_id").eq("id",user.id).single();if(error)throw new Error("تعذر قراءة صلاحيات الحساب: "+errorDetails(error));if(!data||!["admin","coach","referee"].includes(data.role))throw new Error("هذا الحساب لا يملك دوراً معتمداً.");if(data.role==="coach"&&!data.club_id)throw new Error("حساب المدرب غير مرتبط بنادٍ. يرجى التواصل مع المدير.");currentUser=user;currentProfile=data;return data;}
-async function showApp(user){hideAllViews();$("appView").classList.remove("hidden");$("dashboardTitle").textContent="لوحة التحكم";$("userLine").textContent=currentProfile.full_name||user.email||"";$("roleBadge").textContent=roleName(currentProfile.role);["adminView","coachView","refereeView","unknownRoleView"].forEach(id=>$(id).classList.add("hidden"));if(currentProfile.role==="admin"){$("dashboardTitle").textContent="لوحة المدير العام";$("adminView").classList.remove("hidden");await loadAdminDashboard();await loadClubs();return;}if(currentProfile.role==="coach"){$("dashboardTitle").textContent="لوحة المدرب";$("coachView").classList.remove("hidden");return;}if(currentProfile.role==="referee"){$("dashboardTitle").textContent="لوحة التحكيم";$("refereeView").classList.remove("hidden");return;}$("unknownRoleView").classList.remove("hidden");}
-async function countRows(table){const {count,error}=await db.from(table).select("*",{count:"exact",head:true});if(error)throw error;return count??0;}
-async function loadAdminDashboard(){$("adminMsg").textContent="جارٍ تحميل الإحصائيات...";try{const [clubs,athletes,competitions,bouts]=await Promise.all([countRows("clubs"),countRows("athletes"),countRows("competitions"),countRows("bouts")]);$("clubsCount").textContent=clubs;$("athletesCount").textContent=athletes;$("competitionsCount").textContent=competitions;$("boutsCount").textContent=bouts;$("adminMsg").textContent="تم تحديث الإحصائيات.";}catch(e){$("adminMsg").textContent="تعذر تحميل بعض الإحصائيات: "+errorDetails(e);}}
-function resetClubForm(){editingClubId=null;$("clubForm").reset();$("clubCountry").value="Algeria";$("clubFormTitle").textContent="إضافة نادٍ جديد";$("saveClubBtn").textContent="حفظ النادي";$("cancelEditBtn").classList.add("hidden");}
-async function loadClubs(){try{ensureAdmin();$("clubRows").innerHTML='<tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr>';const {data,error}=await db.from("clubs").select("id,name,country,city,created_at").order("name");if(error)throw error;allClubsCache=data||[];$("clubListCount").textContent=allClubsCache.length+" نادٍ";$("clubRows").innerHTML=allClubsCache.length?allClubsCache.map(c=>`<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.city||"—")}</td><td>${escapeHTML(c.country||"—")}</td><td><button type="button" class="secondary edit-club" data-id="${escapeHTML(c.id)}">تعديل</button><button type="button" class="danger delete-club" data-id="${escapeHTML(c.id)}">حذف</button></td></tr>`).join(""):'<tr><td colspan="4" class="empty">لا توجد أندية مسجلة.</td></tr>';document.querySelectorAll(".edit-club").forEach(b=>b.addEventListener("click",()=>{const c=allClubsCache.find(x=>x.id===b.dataset.id);if(c)editClub(c);}));document.querySelectorAll(".delete-club").forEach(b=>b.addEventListener("click",()=>deleteClub(b.dataset.id)));populateUserClubSelect();populateFileClubSelect();}catch(e){$("clubRows").innerHTML='<tr><td colspan="4" class="empty">تعذر تحميل الأندية.</td></tr>';showMessage("clubMsg","خطأ تحميل الأندية:\n"+errorDetails(e),"error");}}
-function editClub(c){try{ensureAdmin();editingClubId=c.id;$("clubName").value=c.name||"";$("clubCity").value=c.city||"";$("clubCountry").value=c.country||"Algeria";$("clubFormTitle").textContent="تعديل بيانات النادي";$("saveClubBtn").textContent="حفظ التعديلات";$("cancelEditBtn").classList.remove("hidden");$("clubsManagementPanel").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("clubMsg",errorDetails(e),"error");}}
-$("clubForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("saveClubBtn");b.disabled=true;try{ensureAdmin();const name=$("clubName").value.trim();if(!name)throw new Error("أدخل اسم النادي.");const payload={name,city:$("clubCity").value.trim()||null,country:$("clubCountry").value.trim()||"Algeria"};const result=editingClubId?await db.from("clubs").update(payload).eq("id",editingClubId).select().single():await db.from("clubs").insert(payload).select().single();if(result.error)throw result.error;showMessage("clubMsg",editingClubId?"تم تعديل النادي.":"تمت إضافة النادي.","success");resetClubForm();await loadClubs();await loadAdminDashboard();}catch(e){showMessage("clubMsg","تعذر حفظ النادي:\n"+errorDetails(e),"error");}finally{b.disabled=false;}});
-async function deleteClub(id){try{ensureAdmin();if(!confirm("هل تريد حذف هذا النادي؟ قد تمنع العلاقات المرتبطة الحذف."))return;const {error}=await db.from("clubs").delete().eq("id",id);if(error)throw error;showMessage("clubMsg","تم حذف النادي.","success");if(editingClubId===id)resetClubForm();await loadClubs();await loadAdminDashboard();}catch(e){showMessage("clubMsg","تعذر حذف النادي:\n"+errorDetails(e),"error");}}
-$("cancelEditBtn").addEventListener("click",resetClubForm);$("reloadClubsBtn").addEventListener("click",async()=>{await loadClubs();await loadAdminDashboard();});
-function populateUserClubSelect(){const s=$("managedUserClub");if(!s)return;const old=s.value;s.innerHTML='<option value="">بدون نادٍ</option>';allClubsCache.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name+(c.city?" - "+c.city:"");s.appendChild(o);});if(allClubsCache.some(c=>c.id===old))s.value=old;}
-function populateFileClubSelect(){
-  const s=$("fileClubSelect"); if(!s) return;
-  const old=String(s.value||selectedFileClubId||"").trim();
-  s.innerHTML='<option value="">اختر النادي</option>';
-  allClubsCache.forEach(c=>{
-    const o=document.createElement("option");
-    o.value=String(c.id).trim();
-    o.textContent=c.name+(c.city?" - "+c.city:"");
-    s.appendChild(o);
-  });
-  if(currentProfile?.role==="coach"){
-    selectedFileClubId=String(currentProfile.club_id||"").trim();
-    s.value=selectedFileClubId;
-    s.disabled=true;
-  }else{
-    s.disabled=false;
-    const wanted=old && allClubsCache.some(c=>String(c.id).trim()===old) ? old : selectedFileClubId;
-    if(wanted && allClubsCache.some(c=>String(c.id).trim()===wanted)) s.value=wanted;
-    selectedFileClubId=String(s.value||"").trim();
-  }
-}
-function resetUserForm(){editingUserId=null;$("userForm").reset();$("userFormTitle").textContent="إنشاء حساب جديد";$("saveUserBtn").textContent="إنشاء الحساب";$("managedUserEmail").disabled=false;$("managedUserPassword").required=true;$("managedUserPassword").value="";$("userPasswordGroup").classList.remove("hidden");$("managedUserRole").value="coach";$("managedUserRole").disabled=false;$("cancelUserEditBtn").classList.add("hidden");populateUserClubSelect();}
-function userClubName(id){if(!id)return"بدون نادٍ";return allClubsCache.find(c=>c.id===id)?.name||"نادي غير موجود";}
-async function loadUsers(){try{ensureAdmin();$("userRows").innerHTML='<tr><td colspan="6" class="empty">جارٍ تحميل المستخدمين...</td></tr>';$("reloadUsersBtn").disabled=true;const r=await callAdminUsers({action:"list",page:1});allUsersCache=r.users||[];$("userListCount").textContent=allUsersCache.length+" مستخدم";$("userRows").innerHTML=allUsersCache.length?allUsersCache.map(u=>{const admin=u.role==="admin";const actions=admin?'<span class="protected-account">حساب المدير العام محمي</span>':`<div class="user-actions"><button type="button" class="secondary edit-user" data-id="${escapeHTML(u.id)}">تعديل</button>${u.id!==currentUser?.id?`<button type="button" class="danger delete-user" data-id="${escapeHTML(u.id)}">حذف</button>`:""}</div>`;return`<tr><td>${escapeHTML(u.full_name||"بدون اسم")}${u.id===currentUser?.id?' <span class="badge">حسابك</span>':""}</td><td>${escapeHTML(u.email||"—")}</td><td><span class="badge ${admin?"badge-protected":""}">${escapeHTML(roleName(u.role))}</span></td><td>${escapeHTML(userClubName(u.club_id))}</td><td>${escapeHTML(formatDate(u.last_sign_in_at))}</td><td>${actions}</td></tr>`;}).join(""):'<tr><td colspan="6" class="empty">لا توجد حسابات.</td></tr>';document.querySelectorAll(".edit-user").forEach(b=>b.addEventListener("click",()=>{const u=allUsersCache.find(x=>x.id===b.dataset.id);if(u)editUser(u);}));document.querySelectorAll(".delete-user").forEach(b=>b.addEventListener("click",()=>deleteUser(b.dataset.id)));showMessage("userMsg","تم تحميل المستخدمين.","success");}catch(e){$("userRows").innerHTML='<tr><td colspan="6" class="empty">تعذر تحميل المستخدمين.</td></tr>';showMessage("userMsg","خطأ تحميل المستخدمين:\n"+errorDetails(e),"error");}finally{$("reloadUsersBtn").disabled=false;}}
-function editUser(u){try{ensureAdmin();if(u.role==="admin"||u.id===currentUser?.id)throw new Error("لا يمكن تعديل حساب المدير العام أو الحساب الحالي.");if(!["coach","referee"].includes(u.role))throw new Error("الدور غير قابل للتعديل.");editingUserId=u.id;$("userFormTitle").textContent="تعديل بيانات المستخدم";$("saveUserBtn").textContent="حفظ التعديلات";$("managedUserName").value=u.full_name||"";$("managedUserEmail").value=u.email||"";$("managedUserEmail").disabled=true;$("managedUserPassword").required=false;$("userPasswordGroup").classList.add("hidden");populateUserClubSelect();$("managedUserClub").value=u.club_id||"";$("managedUserRole").value=u.role;$("cancelUserEditBtn").classList.remove("hidden");$("usersSection").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("userMsg",errorDetails(e),"error");}}
-$("userForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("saveUserBtn");b.disabled=true;try{ensureAdmin();const full_name=$("managedUserName").value.trim(),role=$("managedUserRole").value,club_id=$("managedUserClub").value||null;if(!full_name||!["coach","referee"].includes(role))throw new Error("تحقق من الاسم والصلاحية.");if(editingUserId){const u=allUsersCache.find(x=>x.id===editingUserId);if(!u||u.role==="admin"||u.id===currentUser?.id)throw new Error("الحساب غير صالح للتعديل.");await callAdminUsers({action:"update",user_id:editingUserId,full_name,role,club_id});showMessage("userMsg","تم تعديل المستخدم.","success");}else{const email=$("managedUserEmail").value.trim(),password=$("managedUserPassword").value;if(!email||password.length<8)throw new Error("أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.");await callAdminUsers({action:"create",email,password,full_name,role,club_id});showMessage("userMsg","تم إنشاء الحساب.","success");}resetUserForm();await loadUsers();}catch(e){showMessage("userMsg","تعذرت العملية:\n"+errorDetails(e),"error");}finally{b.disabled=false;}});
-async function deleteUser(id){try{ensureAdmin();const u=allUsersCache.find(x=>x.id===id);if(!u||u.role==="admin"||id===currentUser?.id)throw new Error("لا يمكن حذف هذا الحساب.");if(!confirm(`حذف الحساب ${u.full_name||u.email}؟`))return;await callAdminUsers({action:"delete",user_id:id});showMessage("userMsg","تم حذف الحساب.","success");await loadUsers();}catch(e){showMessage("userMsg","تعذر حذف الحساب:\n"+errorDetails(e),"error");}}
-$("cancelUserEditBtn").addEventListener("click",()=>{resetUserForm();showMessage("userMsg","تم إلغاء التعديل.");});$("reloadUsersBtn").addEventListener("click",loadUsers);
-async function openUsers(){try{ensureAdmin();$("usersSection").classList.remove("hidden");await loadClubs();resetUserForm();await loadUsers();$("usersSection").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("userMsg",errorDetails(e),"error");}}
-const classifications={national_or_local:"وطنية / محلية",ijf_world_judo_tour:"IJF World Judo Tour",ijf_world_championship:"IJF World Championship",ijf_continental_championship:"IJF Continental Championship",other_international:"دولية أخرى"},statuses={planned:"مسودة",published:"منشورة",registration_closed:"مغلق التسجيل"};
-function resetCompetitionForm(){editingCompetitionId=null;$("competitionForm").reset();$("competitionSeason").value=new Date().getFullYear();$("competitionStatus").value="planned";$("competitionClassification").value="national_or_local";$("competitionFormTitle").textContent="إنشاء منافسة جديدة";$("saveCompetitionBtn").textContent="حفظ المنافسة";$("cancelCompetitionEditBtn").classList.add("hidden");$("competitionMsg").textContent="";}
-async function loadCompetitionRulesets(){try{ensureAdmin();const {data,error}=await db.from("rulesets").select("id,name,version,ruleset_type,is_active").order("name");if(error)throw error;const a=$("competitionRuleset"),b=$("competitionRefereeingRuleset");a.innerHTML='<option value="">بدون تحديد</option>';b.innerHTML='<option value="">بدون تحديد</option>';(data||[]).forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=`${r.name||"قواعد"} - ${r.version||""}`+(r.is_active?" (نشطة)":"");(r.ruleset_type==="refereeing"?b:a).appendChild(o);});if(!editingCompetitionId){a.value=(data||[]).find(r=>r.ruleset_type!=="refereeing"&&r.is_active)?.id||"";b.value=(data||[]).find(r=>r.ruleset_type==="refereeing"&&r.is_active)?.id||"";}}catch(e){showMessage("competitionMsg","تعذر تحميل القواعد:\n"+errorDetails(e),"error");}}
-async function loadCompetitions(){try{ensureAdmin();$("competitionRows").innerHTML='<tr><td colspan="6" class="empty">جارٍ تحميل المنافسات...</td></tr>';const {data,error}=await db.from("competitions").select("id,name,competition_type,event_classification,location,start_date,end_date,season_year,status,ruleset_id,refereeing_ruleset_id").order("start_date",{ascending:false});if(error)throw error;$("competitionListCount").textContent=(data?.length||0)+" منافسة";$("competitionRows").innerHTML=data?.length?data.map(c=>`<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(classifications[c.event_classification]||c.event_classification)}</td><td>${escapeHTML(c.start_date)} إلى ${escapeHTML(c.end_date)}</td><td>${escapeHTML(c.season_year)}</td><td>${escapeHTML(statuses[c.status]||c.status)}</td><td><button type="button" class="secondary edit-competition" data-id="${escapeHTML(c.id)}">تعديل</button><button type="button" class="success-btn manage-competition-clubs" data-id="${escapeHTML(c.id)}">إدارة الأندية</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">لا توجد منافسات.</td></tr>';document.querySelectorAll(".edit-competition").forEach(b=>b.addEventListener("click",()=>{const c=data.find(x=>x.id===b.dataset.id);if(c)editCompetition(c);}));document.querySelectorAll(".manage-competition-clubs").forEach(b=>b.addEventListener("click",()=>{const c=data.find(x=>x.id===b.dataset.id);if(c)openCompetitionClubs(c);}));}catch(e){$("competitionRows").innerHTML='<tr><td colspan="6" class="empty">تعذر تحميل المنافسات.</td></tr>';showMessage("competitionMsg",errorDetails(e),"error");}}
-async function editCompetition(c){try{ensureAdmin();closeCompetitionClubs();editingCompetitionId=c.id;$("competitionName").value=c.name||"";$("competitionType").value=c.competition_type||"";$("competitionClassification").value=c.event_classification||"national_or_local";$("competitionLocation").value=c.location||"";$("competitionStartDate").value=c.start_date||"";$("competitionEndDate").value=c.end_date||"";$("competitionSeason").value=c.season_year||"";$("competitionStatus").value=c.status||"planned";$("competitionFormTitle").textContent="تعديل بيانات المنافسة";$("saveCompetitionBtn").textContent="حفظ التعديلات";$("cancelCompetitionEditBtn").classList.remove("hidden");await loadCompetitionRulesets();$("competitionRuleset").value=c.ruleset_id||"";$("competitionRefereeingRuleset").value=c.refereeing_ruleset_id||"";$("competitionsSection").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("competitionMsg",errorDetails(e),"error");}}
-$("competitionForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("saveCompetitionBtn");b.disabled=true;try{ensureAdmin();const name=$("competitionName").value.trim(),type=$("competitionType").value.trim(),start=$("competitionStartDate").value,end=$("competitionEndDate").value,season=Number($("competitionSeason").value);if(!name||!type||!start||!end||end<start||!Number.isInteger(season)||season<2000||season>2100)throw new Error("تحقق من الاسم والنوع والتواريخ والموسم.");const payload={name,competition_type:type,event_classification:$("competitionClassification").value,location:$("competitionLocation").value.trim()||null,start_date:start,end_date:end,season_year:season,status:$("competitionStatus").value,ruleset_id:$("competitionRuleset").value||null,refereeing_ruleset_id:$("competitionRefereeingRuleset").value||null};const q=editingCompetitionId?db.from("competitions").update(payload).eq("id",editingCompetitionId):db.from("competitions").insert(payload);const {error}=await q;if(error)throw error;showMessage("competitionMsg",editingCompetitionId?"تم تعديل المنافسة.":"تم إنشاء المنافسة.","success");resetCompetitionForm();await loadCompetitions();await loadAdminDashboard();}catch(e){showMessage("competitionMsg","تعذر حفظ المنافسة:\n"+errorDetails(e),"error");}finally{b.disabled=false;}});
-$("cancelCompetitionEditBtn").addEventListener("click",resetCompetitionForm);$("reloadCompetitionsBtn").addEventListener("click",async()=>{await loadCompetitionRulesets();await loadCompetitions();});
-async function openCompetitions(){try{ensureAdmin();$("competitionsSection").classList.remove("hidden");resetCompetitionForm();await loadCompetitionRulesets();await loadCompetitions();$("competitionsSection").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("competitionMsg",errorDetails(e),"error");}}
-function closeCompetitionClubs(){selectedCompetitionId=null;selectedCompetition=null;competitionClubsCache=[];$("competitionClubsSection").classList.add("hidden");$("selectedCompetitionName").textContent="";$("competitionClubsCount").textContent="0 نادٍ مشارك";$("availableClubsSelect").innerHTML='<option value="">اختر النادي</option>';$("competitionClubRows").innerHTML='<tr><td colspan="5" class="empty">اختر منافسة لعرض أنديتها.</td></tr>';}
-async function openCompetitionClubs(c){try{ensureAdmin();selectedCompetitionId=c.id;selectedCompetition=c;$("competitionClubsSection").classList.remove("hidden");$("selectedCompetitionName").textContent="المنافسة: "+c.name;await loadCompetitionClubs();$("competitionClubsSection").scrollIntoView({behavior:"smooth"});}catch(e){showMessage("competitionClubsMsg",errorDetails(e),"error");}}
-async function loadCompetitionClubs(){try{ensureAdmin();if(!selectedCompetitionId)throw new Error("لم يتم تحديد منافسة.");const {data,error}=await db.from("competition_clubs").select("id,competition_id,club_id,registration_status,created_at").eq("competition_id",selectedCompetitionId).order("created_at");if(error)throw error;const links=data||[],ids=links.map(x=>x.club_id);let map={};if(ids.length){const r=await db.from("clubs").select("id,name,city,country").in("id",ids);if(r.error)throw r.error;(r.data||[]).forEach(c=>map[c.id]=c);}competitionClubsCache=links.map(x=>({...x,club:map[x.club_id]||null}));renderCompetitionClubs();renderAvailableClubs();showMessage("competitionClubsMsg","تم تحديث الأندية المشاركة.","success");}catch(e){showMessage("competitionClubsMsg",errorDetails(e),"error");}}
-function renderCompetitionClubs(){const n=competitionClubsCache.length;$("competitionClubsCount").textContent=n+" نادٍ مشارك";$("competitionClubRows").innerHTML=n?competitionClubsCache.map(x=>`<tr><td>${escapeHTML(x.club?.name||"غير متاح")}</td><td>${escapeHTML(x.club?.city||"—")}</td><td>${escapeHTML(x.club?.country||"—")}</td><td>${escapeHTML(x.registration_status||"registered")}</td><td><button type="button" class="danger remove-competition-club" data-id="${escapeHTML(x.id)}" data-name="${escapeHTML(x.club?.name||"النادي")}">إزالة</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">لا توجد أندية مشاركة.</td></tr>';document.querySelectorAll(".remove-competition-club").forEach(b=>b.addEventListener("click",()=>removeCompetitionClub(b.dataset.id,b.dataset.name)));}
-function renderAvailableClubs(){const s=$("availableClubsSelect"),used=new Set(competitionClubsCache.map(x=>x.club_id)),available=allClubsCache.filter(c=>!used.has(c.id));s.innerHTML='<option value="">اختر النادي</option>';available.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;s.appendChild(o);});$("addCompetitionClubBtn").disabled=!available.length;}
-async function addCompetitionClub(){try{ensureAdmin();if(!selectedCompetitionId)throw new Error("اختر المنافسة.");const club_id=$("availableClubsSelect").value;if(!club_id)throw new Error("اختر نادياً.");if(competitionClubsCache.some(x=>x.club_id===club_id))throw new Error("النادي مسجل بالفعل.");$("addCompetitionClubBtn").disabled=true;const {error}=await db.from("competition_clubs").insert({competition_id:selectedCompetitionId,club_id,registration_status:"registered"});if(error)throw error;await loadCompetitionClubs();}catch(e){showMessage("competitionClubsMsg",errorDetails(e),"error");}finally{$("addCompetitionClubBtn").disabled=false;}}
-async function removeCompetitionClub(id,name){try{ensureAdmin();if(!confirm(`إزالة ${name} من المنافسة؟`))return;const {error}=await db.from("competition_clubs").delete().eq("id",id).eq("competition_id",selectedCompetitionId);if(error)throw error;await loadCompetitionClubs();}catch(e){showMessage("competitionClubsMsg",errorDetails(e),"error");}}
-$("addCompetitionClubBtn").addEventListener("click",addCompetitionClub);$("reloadCompetitionClubsBtn").addEventListener("click",async()=>{await loadClubs();await loadCompetitionClubs();});$("closeCompetitionClubsBtn").addEventListener("click",closeCompetitionClubs);
 
-// ========================================
-// FILE STORAGE: private bucket, club-id first folder
-// ========================================
-async function openFiles(){
-  try{
-    ensureFileAccess();
-    $("filesSection").classList.remove("hidden");
-    $("fileClubWrap").classList.toggle("hidden",currentProfile.role==="coach");
-    if(currentProfile.role==="admin" && !allClubsCache.length){
-      const {data,error}=await db.from("clubs").select("id,name,country,city,created_at").order("name");
-      if(error) throw error;
-      allClubsCache=data||[];
-    }
-    populateFileClubSelect();
-    if(currentProfile.role==="coach"){
-      selectedFileClubId=String(currentProfile.club_id||"").trim();
-      $("fileClubSelect").value=selectedFileClubId;
-      $("fileClubSelect").disabled=true;
-    }else{
-      $("fileClubSelect").disabled=false;
-      selectedFileClubId=String($("fileClubSelect").value||selectedFileClubId||"").trim();
-    }
-    $("filesSection").scrollIntoView({behavior:"smooth"});
-    await loadFiles();
-  }catch(e){showMessage("fileMsg","تعذر فتح إدارة الملفات:\n"+errorDetails(e),"error");}
+function showMessage(id,text,type="normal"){
+ const el=$(id);
+ if(!el)return;
+ el.textContent=text;
+ el.className="message";
+ if(type==="error")el.classList.add("error");
+ if(type==="success")el.classList.add("success");
 }
-function selectedFileFolder(){return $("fileFolderSelect").value;}
-function fileRootPath(){
-  const clubId=activeFileClubId();
-  if(!clubId) throw new Error("يرجى اختيار النادي من قائمة «النادي صاحب الملفات» قبل المتابعة.");
-  if(currentProfile.role==="coach" && clubId!==String(currentProfile.club_id||"").trim()) throw new Error("لا يمكنك الوصول إلى ملفات نادٍ آخر.");
-  const folder=selectedFileFolder();
-  if(!["documents","athletes","logo"].includes(folder)) throw new Error("نوع مجلد الملفات غير صالح.");
-  return `${clubId}/${folder}`;
+
+function hideAllViews(){
+ ["loginView","forgotView","resetView","appView"].forEach(id=>$(id).classList.add("hidden"));
 }
-function fileTypeLabel(type){return({documents:"وثائق",athletes:"ملفات الرياضيين",logo:"شعار النادي"})[type]||type;}
-function fileSizeLabel(bytes){if(!bytes)return"—";return bytes<1024?bytes+" B":bytes<1048576?(bytes/1024).toFixed(1)+" KB":(bytes/1048576).toFixed(2)+" MB";}
-async function loadFiles(){try{ensureFileAccess();const path=fileRootPath();$("fileRows").innerHTML='<div class="empty">جارٍ تحميل الملفات...</div>';$("reloadFilesBtn").disabled=true;const {data,error}=await db.storage.from(STORAGE_BUCKET).list(path,{limit:100,sortBy:{column:"name",order:"asc"}});if(error)throw error;currentFiles=(data||[]).filter(x=>x.name&&!x.name.startsWith("."));$("fileListCount").textContent=currentFiles.length+" ملف";if(!currentFiles.length){$("fileRows").innerHTML='<div class="empty">لا توجد ملفات في هذا المجلد.</div>';return;}$("fileRows").innerHTML=currentFiles.map((f,i)=>`<div class="file-item"><div class="file-meta"><div class="file-name">${escapeHTML(f.name)}</div><div class="file-sub">${escapeHTML(fileSizeLabel(f.metadata?.size))} · ${escapeHTML(formatDate(f.updated_at||f.created_at))}</div></div><div class="file-actions"><button type="button" class="secondary file-open" data-index="${i}">فتح / تنزيل</button><button type="button" class="danger file-delete" data-index="${i}">حذف</button></div></div>`).join("");document.querySelectorAll(".file-open").forEach(b=>b.addEventListener("click",()=>openStoredFile(Number(b.dataset.index))));document.querySelectorAll(".file-delete").forEach(b=>b.addEventListener("click",()=>deleteStoredFile(Number(b.dataset.index))));}catch(e){$("fileRows").innerHTML='<div class="empty">تعذر عرض الملفات.</div>';showMessage("fileMsg","تعذر تحميل الملفات:\n"+errorDetails(e),"error");}finally{$("reloadFilesBtn").disabled=false;}}
-async function uploadFile(){const b=$("uploadFileBtn");b.disabled=true;try{ensureFileAccess();const file=$("fileInput").files?.[0];if(!file)throw new Error("اختر ملفاً قبل الرفع.");if(file.size>5*1024*1024)throw new Error("حجم الملف يتجاوز 5 ميغابايت.");const allowed=["image/jpeg","image/png","image/webp","application/pdf"];if(!allowed.includes(file.type))throw new Error("نوع الملف غير مسموح. استخدم JPG أو PNG أو WEBP أو PDF.");const root=fileRootPath();const safe=safeFileName(file.name);const unique=`${Date.now()}_${crypto.randomUUID()}_${safe}`;const path=`${root}/${unique}`;showMessage("fileMsg","جارٍ رفع الملف...");const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(error)throw error;$("fileInput").value="";showMessage("fileMsg","تم رفع الملف بنجاح.","success");await loadFiles();}catch(e){showMessage("fileMsg","تعذر رفع الملف:\n"+errorDetails(e),"error");}finally{b.disabled=false;}}
-async function openStoredFile(index){try{ensureFileAccess();const f=currentFiles[index];if(!f)throw new Error("الملف غير موجود.");const path=`${fileRootPath()}/${f.name}`;const {data,error}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,300,{download:false});if(error)throw error;if(!data?.signedUrl)throw new Error("تعذر إنشاء رابط مؤقت للملف.");window.open(data.signedUrl,"_blank","noopener,noreferrer");}catch(e){showMessage("fileMsg","تعذر فتح الملف:\n"+errorDetails(e),"error");}}
-async function deleteStoredFile(index){try{ensureFileAccess();const f=currentFiles[index];if(!f)throw new Error("الملف غير موجود.");if(!confirm(`هل تريد حذف الملف "${f.name}" نهائياً؟`))return;const path=`${fileRootPath()}/${f.name}`;const {error}=await db.storage.from(STORAGE_BUCKET).remove([path]);if(error)throw error;showMessage("fileMsg","تم حذف الملف.","success");await loadFiles();}catch(e){showMessage("fileMsg","تعذر حذف الملف:\n"+errorDetails(e),"error");}}
-$("uploadFileBtn").addEventListener("click",uploadFile);
-$("reloadFilesBtn").addEventListener("click",loadFiles);
-$("fileClubSelect").addEventListener("change",()=>{
-  selectedFileClubId=String($("fileClubSelect").value||"").trim();
-  loadFiles();
+
+function showLogin(){
+ hideAllViews();
+ $("loginView").classList.remove("hidden");
+}
+
+function showReset(){
+ recoveryMode=true;
+ hideAllViews();
+ $("resetView").classList.remove("hidden");
+}
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function roleName(r){
+ return({admin:"المدير العام",coach:"مدرب",referee:"حكم",viewer:"مشاهد"})[r]||"غير محدد";
+}
+
+function ensureAdmin(){
+ if(!currentProfile||currentProfile.role!=="admin")throw new Error("هذه العملية متاحة للمدير العام فقط.");
+}
+
+function ensureFileAccess(){
+ if(!currentProfile||!["admin","coach"].includes(currentProfile.role))throw new Error("لا تملك صلاحية إدارة الملفات.");
+}
+
+function errorDetails(e){
+ if(!e)return"خطأ غير معروف";
+ return[e.message||"بدون رسالة",e.code?"Code: "+e.code:"",e.details?"Details: "+e.details:"",e.hint?"Hint: "+e.hint:""].filter(Boolean).join("\n");
+}
+
+function formatDate(v){
+ if(!v)return"—";
+ const d=new Date(v);
+ return Number.isNaN(d.getTime())?"—":d.toLocaleString("ar-DZ");
+}
+
+function safeFileName(name){
+ return String(name||"file").normalize("NFKC").replace(/[^\p{L}\p{N}._-]+/gu,"_").replace(/^\.+|\.+$/g,"").slice(0,100)||"file";
+}
+
+async function callAdminUsers(payload){
+ ensureAdmin();
+ const {data,error}=await db.auth.getSession();
+ if(error)throw error;
+ const token=data.session?.access_token;
+ if(!token)throw new Error("انتهت جلسة الدخول.");
+ const response=await fetch(ADMIN_USERS_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":`Bearer ${token}`,"apikey":SUPABASE_ANON_KEY},
+  body:JSON.stringify(payload)
+ });
+ let result={};
+ try{result=await response.json();}
+ catch(_){throw new Error("تعذر قراءة استجابة الخادم.");}
+ if(!response.ok||result.success===false)throw new Error(result.error||result.message||`خطأ الخادم: ${response.status}`);
+ return result;
+}
+
+async function loadUserProfile(user){
+ const {data,error}=await db.from("profiles").select("id,full_name,role,club_id").eq("id",user.id).single();
+ if(error)throw new Error("تعذر قراءة صلاحيات الحساب: "+errorDetails(error));
+ if(!data||!["admin","coach","referee"].includes(data.role))throw new Error("هذا الحساب لا يملك دوراً معتمداً.");
+ if(data.role==="coach"&&!data.club_id)throw new Error("حساب المدرب غير مرتبط بنادٍ. يرجى التواصل مع المدير.");
+ currentUser=user;
+ currentProfile=data;
+ return data;
+}
+
+async function showApp(user){
+ hideAllViews();
+ $("appView").classList.remove("hidden");
+ $("dashboardTitle").textContent="لوحة التحكم";
+ $("userLine").textContent=currentProfile.full_name||user.email||"";
+ $("roleBadge").textContent=roleName(currentProfile.role);
+ ["adminView","coachView","refereeView","unknownRoleView"].forEach(id=>$(id).classList.add("hidden"));
+
+ if(currentProfile.role==="admin"){
+  $("dashboardTitle").textContent="لوحة المدير العام";
+  $("adminView").classList.remove("hidden");
+  await loadAdminDashboard();
+  await loadClubs();
+  return;
+ }
+ if(currentProfile.role==="coach"){
+  $("dashboardTitle").textContent="لوحة المدرب";
+  $("coachView").classList.remove("hidden");
+  return;
+ }
+ if(currentProfile.role==="referee"){
+  $("dashboardTitle").textContent="لوحة التحكيم";
+  $("refereeView").classList.remove("hidden");
+  return;
+ }
+ $("unknownRoleView").classList.remove("hidden");
+}
+
+async function countRows(table){
+ const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
+ if(error)throw error;
+ return count??0;
+}
+
+async function loadAdminDashboard(){
+ $("adminMsg").textContent="جارٍ تحميل الإحصائيات...";
+ try{
+  const [clubs,athletes,competitions,bouts]=await Promise.all([
+   countRows("clubs"),countRows("athletes"),countRows("competitions"),countRows("bouts")
+  ]);
+  $("clubsCount").textContent=clubs;
+  $("athletesCount").textContent=athletes;
+  $("competitionsCount").textContent=competitions;
+  $("boutsCount").textContent=bouts;
+  $("adminMsg").textContent="تم تحديث الإحصائيات.";
+ }catch(e){
+  $("adminMsg").textContent="تعذر تحميل بعض الإحصائيات: "+errorDetails(e);
+ }
+}
+
+function resetClubForm(){
+ editingClubId=null;
+ $("clubForm").reset();
+ $("clubCountry").value="Algeria";
+ $("clubFormTitle").textContent="إضافة نادٍ جديد";
+ $("saveClubBtn").textContent="حفظ النادي";
+ $("cancelEditBtn").classList.add("hidden");
+}
+
+async function loadClubs(){
+ try{
+  ensureAdmin();
+  $("clubRows").innerHTML='<tr><td colspan="4" class="empty">جارٍ تحميل الأندية...</td></tr>';
+  const {data,error}=await db.from("clubs").select("id,name,country,city,created_at").order("name");
+  if(error)throw error;
+
+  allClubsCache=data||[];
+  $("clubListCount").textContent=allClubsCache.length+" نادٍ";
+
+  $("clubRows").innerHTML=allClubsCache.length
+   ?allClubsCache.map(c=>`<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.city||"—")}</td><td>${escapeHTML(c.country||"—")}</td><td><button type="button" class="secondary edit-club" data-id="${escapeHTML(c.id)}">تعديل</button><button type="button" class="danger delete-club" data-id="${escapeHTML(c.id)}">حذف</button></td></tr>`).join("")
+   :'<tr><td colspan="4" class="empty">لا توجد أندية مسجلة.</td></tr>';
+
+  document.querySelectorAll(".edit-club").forEach(b=>b.addEventListener("click",()=>{
+   const c=allClubsCache.find(x=>x.id===b.dataset.id);
+   if(c)editClub(c);
+  }));
+
+  document.querySelectorAll(".delete-club").forEach(b=>b.addEventListener("click",()=>deleteClub(b.dataset.id)));
+
+  populateUserClubSelect();
+  populateFileClubSelect();
+ }catch(e){
+  $("clubRows").innerHTML='<tr><td colspan="4" class="empty">تعذر تحميل الأندية.</td></tr>';
+  showMessage("clubMsg","خطأ تحميل الأندية:\n"+errorDetails(e),"error");
+ }
+}
+
+function editClub(c){
+ try{
+  ensureAdmin();
+  editingClubId=c.id;
+  $("clubName").value=c.name||"";
+  $("clubCity").value=c.city||"";
+  $("clubCountry").value=c.country||"Algeria";
+  $("clubFormTitle").textContent="تعديل بيانات النادي";
+  $("saveClubBtn").textContent="حفظ التعديلات";
+  $("cancelEditBtn").classList.remove("hidden");
+  $("clubsManagementPanel").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  showMessage("clubMsg",errorDetails(e),"error");
+ }
+}
+
+$("clubForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const b=$("saveClubBtn");
+ b.disabled=true;
+ try{
+  ensureAdmin();
+  const name=$("clubName").value.trim();
+  if(!name)throw new Error("أدخل اسم النادي.");
+  const payload={name,city:$("clubCity").value.trim()||null,country:$("clubCountry").value.trim()||"Algeria"};
+  const result=editingClubId
+   ?await db.from("clubs").update(payload).eq("id",editingClubId).select().single()
+   :await db.from("clubs").insert(payload).select().single();
+  if(result.error)throw result.error;
+  showMessage("clubMsg",editingClubId?"تم تعديل النادي.":"تمت إضافة النادي.","success");
+  resetClubForm();
+  await loadClubs();
+  await loadAdminDashboard();
+ }catch(e){
+  showMessage("clubMsg","تعذر حفظ النادي:\n"+errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
 });
-$("fileFolderSelect").addEventListener("change",loadFiles);
-function bindCard(id,fn){$(id).addEventListener("click",fn);$(id).addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();}});}
-bindCard("openClubsBtn",async()=>{$("clubsSection").scrollIntoView({behavior:"smooth"});await loadClubs();});
-bindCard("openUsersBtn",openUsers);bindCard("openCompetitionsBtn",openCompetitions);bindCard("openFilesBtn",openFiles);
 
-// Auth and password recovery
-$("loginForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("loginBtn");b.disabled=true;b.textContent="جارٍ التحقق...";try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await loadUserProfile(data.user);await showApp(data.user);showMessage("loginMsg","","normal");}catch(e){await db.auth.signOut();currentUser=null;currentProfile=null;showLogin();showMessage("loginMsg",errorDetails(e),"error");}finally{b.disabled=false;b.textContent="دخول إلى المنصة";}});
-$("forgotLink").addEventListener("click",()=>{hideAllViews();$("forgotView").classList.remove("hidden");$("forgotEmail").value=$("email").value.trim();});$("backLogin").addEventListener("click",showLogin);
-$("forgotForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("forgotBtn");b.disabled=true;try{const redirectTo=location.origin+location.pathname;const {error}=await db.auth.resetPasswordForEmail($("forgotEmail").value.trim(),{redirectTo});if(error)throw error;showMessage("forgotMsg","تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.","success");}catch(e){showMessage("forgotMsg",errorDetails(e),"error");}finally{b.disabled=false;}});
-db.auth.onAuthStateChange(event=>{if(event==="PASSWORD_RECOVERY")showReset();});
-$("resetForm").addEventListener("submit",async ev=>{ev.preventDefault();const p=$("newPassword").value,c=$("confirmPassword").value;if(p.length<8||p!==c){showMessage("resetMsg",p.length<8?"كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل.":"كلمتا المرور غير متطابقتين.","error");return;}const b=$("resetBtn");b.disabled=true;try{const {data,error}=await db.auth.updateUser({password:p});if(error)throw error;recoveryMode=false;showMessage("resetMsg","تم تغيير كلمة المرور بنجاح.","success");$("resetForm").reset();history.replaceState({},document.title,location.pathname);if(data.user){await loadUserProfile(data.user);await showApp(data.user);}}catch(e){showMessage("resetMsg",errorDetails(e),"error");}finally{b.disabled=false;}});
-$("logoutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){alert(errorDetails(error));return;}currentUser=null;currentProfile=null;allUsersCache=[];currentFiles=[];selectedFileClubId="";closeCompetitionClubs();["competitionsSection","usersSection","filesSection"].forEach(id=>$(id).classList.add("hidden"));resetClubForm();resetCompetitionForm();resetUserForm();$("loginForm").reset();showLogin();});
-(async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;if(recoveryMode){showReset();return;}if(data.session){await loadUserProfile(data.session.user);await showApp(data.session.user);}else showLogin();}catch(e){await db.auth.signOut();currentUser=null;currentProfile=null;showLogin();showMessage("loginMsg","تعذر التحقق من الحساب أو الصلاحيات:\n"+errorDetails(e),"error");}})();
+async function deleteClub(id){
+ try{
+  ensureAdmin();
+  if(!confirm("هل تريد حذف هذا النادي؟ قد تمنع العلاقات المرتبطة الحذف."))return;
+  const {error}=await db.from("clubs").delete().eq("id",id);
+  if(error)throw error;
+  showMessage("clubMsg","تم حذف النادي.","success");
+  if(editingClubId===id)resetClubForm();
+  await loadClubs();
+  await loadAdminDashboard();
+ }catch(e){
+  showMessage("clubMsg","تعذر حذف النادي:\n"+errorDetails(e),"error");
+ }
+}
+
+$("cancelEditBtn").addEventListener("click",resetClubForm);
+$("reloadClubsBtn").addEventListener("click",async()=>{
+ await loadClubs();
+ await loadAdminDashboard();
+});
+
+function populateUserClubSelect(){
+ const s=$("managedUserClub");
+ if(!s)return;
+ const old=s.value;
+ s.innerHTML='<option value="">بدون نادٍ</option>';
+ allClubsCache.forEach(c=>{
+  const o=document.createElement("option");
+  o.value=c.id;
+  o.textContent=c.name+(c.city?" - "+c.city:"");
+  s.appendChild(o);
+ });
+ if(allClubsCache.some(c=>c.id===old))s.value=old;
+}
+
+/* =====================================================
+   إصلاح اختيار النادي في إدارة الملفات
+   المدير: يعتمد حصراً على قيمة القائمة الحالية.
+   المدرب: يعتمد حصراً على club_id الموجود في ملفه.
+===================================================== */
+
+function populateFileClubSelect(){
+ const s=$("fileClubSelect");
+ if(!s)return;
+
+ const oldValue=String(s.value||"").trim();
+
+ s.innerHTML='<option value="">اختر النادي</option>';
+
+ allClubsCache.forEach(c=>{
+  const o=document.createElement("option");
+  o.value=String(c.id).trim();
+  o.textContent=c.name+(c.city?" - "+c.city:"");
+  s.appendChild(o);
+ });
+
+ if(currentProfile?.role==="coach"){
+  const coachClubId=String(currentProfile.club_id||"").trim();
+  const exists=allClubsCache.some(c=>String(c.id).trim()===coachClubId);
+
+  s.value=exists?coachClubId:"";
+  s.disabled=true;
+  selectedFileClubId=exists?coachClubId:"";
+ }else{
+  s.disabled=false;
+
+  const oldStillExists=oldValue&&allClubsCache.some(c=>String(c.id).trim()===oldValue);
+
+  if(oldStillExists){
+   s.value=oldValue;
+  }else{
+   s.value="";
+  }
+
+  selectedFileClubId=String(s.value||"").trim();
+ }
+}
+
+function activeFileClubId(){
+ if(!currentProfile)return "";
+
+ if(currentProfile.role==="coach"){
+  return String(currentProfile.club_id||"").trim();
+ }
+
+ if(currentProfile.role==="admin"){
+  return String($("fileClubSelect")?.value||"").trim();
+ }
+
+ return "";
+}
+
+function selectedFileFolder(){
+ return $("fileFolderSelect").value;
+}
+
+function validateFileClubSelection(){
+ ensureFileAccess();
+
+ const clubId=activeFileClubId();
+
+ if(!clubId){
+  if(currentProfile.role==="admin"&&allClubsCache.length===0){
+   throw new Error("لا توجد أندية مسجلة في قاعدة البيانات. أضف نادياً أولاً من قسم إدارة الأندية.");
+  }
+  throw new Error("يرجى اختيار النادي من قائمة «النادي صاحب الملفات» قبل المتابعة.");
+ }
+
+ const exists=allClubsCache.some(c=>String(c.id).trim()===clubId);
+
+ if(!exists){
+  throw new Error("النادي المحدد غير موجود في قائمة الأندية الحالية. حدّث قائمة الأندية ثم اختر النادي من جديد.");
+ }
+
+ if(currentProfile.role==="coach"&&clubId!==String(currentProfile.club_id||"").trim()){
+  throw new Error("لا يمكنك الوصول إلى ملفات نادٍ آخر.");
+ }
+
+ return clubId;
+}
+
+function fileRootPath(){
+ const clubId=validateFileClubSelection();
+ const folder=selectedFileFolder();
+
+ if(!["documents","athletes","logo"].includes(folder)){
+  throw new Error("نوع مجلد الملفات غير صالح.");
+ }
+
+ return `${clubId}/${folder}`;
+}
+
+function fileTypeLabel(type){
+ return({documents:"وثائق",athletes:"ملفات الرياضيين",logo:"شعار النادي"})[type]||type;
+}
+
+function fileSizeLabel(bytes){
+ if(!bytes)return"—";
+ return bytes<1024?bytes+" B":bytes<1048576?(bytes/1024).toFixed(1)+" KB":(bytes/1048576).toFixed(2)+" MB";
+}
+
+function showFileSelectionMessage(){
+ currentFiles=[];
+ $("fileListCount").textContent="0 ملف";
+ $("fileRows").innerHTML='<div class="empty">اختر النادي لعرض ملفاته.</div>';
+}
+
+async function openFiles(){
+ try{
+  ensureFileAccess();
+
+  $("filesSection").classList.remove("hidden");
+  $("fileClubWrap").classList.toggle("hidden",currentProfile.role==="coach");
+
+  $("fileMsg").textContent="";
+  showFileSelectionMessage();
+
+  if(currentProfile.role==="admin"){
+   $("fileClubSelect").disabled=true;
+   $("fileClubSelect").innerHTML='<option value="">جارٍ تحميل الأندية...</option>';
+
+   const {data,error}=await db.from("clubs")
+    .select("id,name,country,city,created_at")
+    .order("name");
+
+   if(error)throw new Error("تعذر تحميل قائمة الأندية من قاعدة البيانات:\n"+errorDetails(error));
+
+   allClubsCache=data||[];
+
+   populateFileClubSelect();
+
+   $("fileClubSelect").disabled=false;
+
+   if(allClubsCache.length===0){
+    showMessage("fileMsg","لا توجد أندية مسجلة حالياً. أضف نادياً أولاً من قسم إدارة الأندية.","error");
+    $("filesSection").scrollIntoView({behavior:"smooth"});
+    return;
+   }
+
+   if(!$("fileClubSelect").value){
+    showMessage("fileMsg","تم تحميل قائمة الأندية بنجاح. اختر النادي صاحب الملفات لعرض ملفاته.","normal");
+    $("filesSection").scrollIntoView({behavior:"smooth"});
+    return;
+   }
+  }
+
+  if(currentProfile.role==="coach"){
+   const coachClubId=String(currentProfile.club_id||"").trim();
+
+   if(!coachClubId)throw new Error("حساب المدرب غير مرتبط بنادٍ.");
+
+   const {data,error}=await db.from("clubs")
+    .select("id,name,country,city")
+    .eq("id",coachClubId)
+    .maybeSingle();
+
+   if(error)throw new Error("تعذر التحقق من النادي المرتبط بحساب المدرب:\n"+errorDetails(error));
+   if(!data)throw new Error("النادي المرتبط بحساب المدرب غير موجود أو لا يمكن الوصول إليه.");
+
+   allClubsCache=[data];
+   populateFileClubSelect();
+  }
+
+  $("filesSection").scrollIntoView({behavior:"smooth"});
+  await loadFiles();
+
+ }catch(e){
+  showFileSelectionMessage();
+  showMessage("fileMsg","تعذر فتح إدارة الملفات:\n"+errorDetails(e),"error");
+ }
+}
+
+async function loadFiles(){
+ const reloadButton=$("reloadFilesBtn");
+
+ try{
+  ensureFileAccess();
+
+  const clubId=activeFileClubId();
+
+  if(!clubId){
+   showFileSelectionMessage();
+
+   if(currentProfile.role==="admin"&&allClubsCache.length===0){
+    showMessage("fileMsg","لا توجد أندية مسجلة. أضف نادياً أولاً من قسم إدارة الأندية.","error");
+   }else{
+    showMessage("fileMsg","اختر النادي من القائمة أولاً، ثم ستظهر ملفاته هنا.","normal");
+   }
+   return;
+  }
+
+  const path=fileRootPath();
+
+  $("fileRows").innerHTML='<div class="empty">جارٍ تحميل الملفات...</div>';
+  $("fileListCount").textContent="—";
+  reloadButton.disabled=true;
+
+  const {data,error}=await db.storage.from(STORAGE_BUCKET).list(path,{
+   limit:100,
+   sortBy:{column:"name",order:"asc"}
+  });
+
+  if(error){
+   const message=errorDetails(error);
+   throw new Error("تعذر الوصول إلى مساحة التخزين. تحقق من سياسات Storage وRLS وصلاحيات الحساب.\n"+message);
+  }
+
+  currentFiles=(data||[]).filter(x=>x.name&&!x.name.startsWith("."));
+
+  $("fileListCount").textContent=currentFiles.length+" ملف";
+
+  if(!currentFiles.length){
+   $("fileRows").innerHTML='<div class="empty">لا توجد ملفات في هذا المجلد.</div>';
+   showMessage("fileMsg","تم الوصول إلى مجلد النادي بنجاح. لا توجد ملفات حالياً.","success");
+   return;
+  }
+
+  $("fileRows").innerHTML=currentFiles.map((f,i)=>`
+   <div class="file-item">
+    <div class="file-meta">
+     <div class="file-name">${escapeHTML(f.name)}</div>
+     <div class="file-sub">${escapeHTML(fileSizeLabel(f.metadata?.size))} · ${escapeHTML(formatDate(f.updated_at||f.created_at))}</div>
+    </div>
+    <div class="file-actions">
+     <button type="button" class="secondary file-open" data-index="${i}">فتح / تنزيل</button>
+     <button type="button" class="danger file-delete" data-index="${i}">حذف</button>
+    </div>
+   </div>
+  `).join("");
+
+  document.querySelectorAll(".file-open").forEach(b=>{
+   b.addEventListener("click",()=>openStoredFile(Number(b.dataset.index)));
+  });
+
+  document.querySelectorAll(".file-delete").forEach(b=>{
+   b.addEventListener("click",()=>deleteStoredFile(Number(b.dataset.index)));
+  });
+
+  showMessage("fileMsg","تم تحميل الملفات بنجاح.","success");
+
+ }catch(e){
+  currentFiles=[];
+  $("fileRows").innerHTML='<div class="empty">تعذر عرض الملفات.</div>';
+  $("fileListCount").textContent="0 ملف";
+  showMessage("fileMsg","تعذر تحميل الملفات:\n"+errorDetails(e),"error");
+ }finally{
+  reloadButton.disabled=false;
+ }
+}
+
+async function uploadFile(){
+ const b=$("uploadFileBtn");
+ b.disabled=true;
+
+ try{
+  ensureFileAccess();
+
+  const root=fileRootPath();
+  const file=$("fileInput").files?.[0];
+
+  if(!file)throw new Error("اختر ملفاً قبل الرفع.");
+  if(file.size>5*1024*1024)throw new Error("حجم الملف يتجاوز 5 ميغابايت.");
+
+  const allowed=["image/jpeg","image/png","image/webp"];
+
+  if(!allowed.includes(file.type)){
+   throw new Error("نوع الملف غير مسموح. استخدم JPG أو PNG أو WEBP فقط.");
+  }
+
+  const safe=safeFileName(file.name);
+  const unique=`${Date.now()}_${crypto.randomUUID()}_${safe}`;
+  const path=`${root}/${unique}`;
+
+  showMessage("fileMsg","جارٍ رفع الملف...");
+
+  const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{
+   cacheControl:"3600",
+   upsert:false,
+   contentType:file.type
+  });
+
+  if(error){
+   throw new Error("فشل رفع الملف إلى مساحة التخزين. تحقق من صلاحيات Storage وسياسات RLS.\n"+errorDetails(error));
+  }
+
+  $("fileInput").value="";
+  showMessage("fileMsg","تم رفع الملف بنجاح.","success");
+
+  await loadFiles();
+
+ }catch(e){
+  showMessage("fileMsg","تعذر رفع الملف:\n"+errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
+}
+
+async function openStoredFile(index){
+ try{
+  ensureFileAccess();
+
+  const f=currentFiles[index];
+  if(!f)throw new Error("الملف غير موجود.");
+
+  const path=`${fileRootPath()}/${f.name}`;
+
+  const {data,error}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,300,{download:false});
+
+  if(error)throw error;
+  if(!data?.signedUrl)throw new Error("تعذر إنشاء رابط مؤقت للملف.");
+
+  window.open(data.signedUrl,"_blank","noopener,noreferrer");
+
+ }catch(e){
+  showMessage("fileMsg","تعذر فتح الملف:\n"+errorDetails(e),"error");
+ }
+}
+
+async function deleteStoredFile(index){
+ try{
+  ensureFileAccess();
+
+  const f=currentFiles[index];
+  if(!f)throw new Error("الملف غير موجود.");
+
+  if(!confirm(`هل تريد حذف الملف "${f.name}" نهائياً؟`))return;
+
+  const path=`${fileRootPath()}/${f.name}`;
+
+  const {error}=await db.storage.from(STORAGE_BUCKET).remove([path]);
+  if(error)throw error;
+
+  showMessage("fileMsg","تم حذف الملف.","success");
+  await loadFiles();
+
+ }catch(e){
+  showMessage("fileMsg","تعذر حذف الملف:\n"+errorDetails(e),"error");
+ }
+}
+
+$("uploadFileBtn").addEventListener("click",uploadFile);
+
+$("reloadFilesBtn").addEventListener("click",async()=>{
+ if(currentProfile?.role==="admin"){
+  try{
+   $("reloadFilesBtn").disabled=true;
+
+   const {data,error}=await db.from("clubs")
+    .select("id,name,country,city,created_at")
+    .order("name");
+
+   if(error)throw error;
+
+   const currentSelection=String($("fileClubSelect").value||"").trim();
+
+   allClubsCache=data||[];
+   populateFileClubSelect();
+
+   if(currentSelection&&!allClubsCache.some(c=>String(c.id).trim()===currentSelection)){
+    $("fileClubSelect").value="";
+    selectedFileClubId="";
+    showFileSelectionMessage();
+    showMessage("fileMsg","النادي الذي كان محدداً لم يعد موجوداً في قائمة الأندية. اختر نادياً آخر.","error");
+    return;
+   }
+
+   if(!$("fileClubSelect").value){
+    showFileSelectionMessage();
+    showMessage("fileMsg",allClubsCache.length?"اختر النادي أولاً لعرض ملفاته.":"لا توجد أندية مسجلة حالياً.","normal");
+    return;
+   }
+
+   await loadFiles();
+
+  }catch(e){
+   showMessage("fileMsg","تعذر تحديث قائمة الأندية أو الملفات:\n"+errorDetails(e),"error");
+  }finally{
+   $("reloadFilesBtn").disabled=false;
+  }
+ }else{
+  await loadFiles();
+ }
+});
+
+$("fileClubSelect").addEventListener("change",()=>{
+ selectedFileClubId=String($("fileClubSelect").value||"").trim();
+
+ if(!selectedFileClubId){
+  showFileSelectionMessage();
+  showMessage("fileMsg","اختر النادي لعرض ملفاته.","normal");
+  return;
+ }
+
+ loadFiles();
+});
+
+$("fileFolderSelect").addEventListener("change",()=>{
+ if(!activeFileClubId()){
+  showFileSelectionMessage();
+  showMessage("fileMsg","اختر النادي أولاً قبل تحديد مجلد الملفات.","normal");
+  return;
+ }
+ loadFiles();
+});
+
+/* =====================================================
+   إدارة المستخدمين
+===================================================== */
+
+function resetUserForm(){
+ editingUserId=null;
+ $("userForm").reset();
+ $("userFormTitle").textContent="إنشاء حساب جديد";
+ $("saveUserBtn").textContent="إنشاء الحساب";
+ $("managedUserEmail").disabled=false;
+ $("managedUserPassword").required=true;
+ $("managedUserPassword").value="";
+ $("userPasswordGroup").classList.remove("hidden");
+ $("managedUserRole").value="coach";
+ $("managedUserRole").disabled=false;
+ $("cancelUserEditBtn").classList.add("hidden");
+ populateUserClubSelect();
+}
+
+function userClubName(id){
+ if(!id)return"بدون نادٍ";
+ return allClubsCache.find(c=>c.id===id)?.name||"نادي غير موجود";
+}
+
+async function loadUsers(){
+ try{
+  ensureAdmin();
+  $("userRows").innerHTML='<tr><td colspan="6" class="empty">جارٍ تحميل المستخدمين...</td></tr>';
+  $("reloadUsersBtn").disabled=true;
+
+  const r=await callAdminUsers({action:"list",page:1});
+  allUsersCache=r.users||[];
+
+  $("userListCount").textContent=allUsersCache.length+" مستخدم";
+
+  $("userRows").innerHTML=allUsersCache.length?allUsersCache.map(u=>{
+   const admin=u.role==="admin";
+   const actions=admin
+    ?'<span class="protected-account">حساب المدير العام محمي</span>'
+    :`<div class="user-actions"><button type="button" class="secondary edit-user" data-id="${escapeHTML(u.id)}">تعديل</button>${u.id!==currentUser?.id?`<button type="button" class="danger delete-user" data-id="${escapeHTML(u.id)}">حذف</button>`:""}</div>`;
+
+   return`<tr>
+    <td>${escapeHTML(u.full_name||"بدون اسم")}${u.id===currentUser?.id?' <span class="badge">حسابك</span>':""}</td>
+    <td>${escapeHTML(u.email||"—")}</td>
+    <td><span class="badge ${admin?"badge-protected":""}">${escapeHTML(roleName(u.role))}</span></td>
+    <td>${escapeHTML(userClubName(u.club_id))}</td>
+    <td>${escapeHTML(formatDate(u.last_sign_in_at))}</td>
+    <td>${actions}</td>
+   </tr>`;
+  }).join(""):'<tr><td colspan="6" class="empty">لا توجد حسابات.</td></tr>';
+
+  document.querySelectorAll(".edit-user").forEach(b=>b.addEventListener("click",()=>{
+   const u=allUsersCache.find(x=>x.id===b.dataset.id);
+   if(u)editUser(u);
+  }));
+
+  document.querySelectorAll(".delete-user").forEach(b=>b.addEventListener("click",()=>deleteUser(b.dataset.id)));
+
+  showMessage("userMsg","تم تحميل المستخدمين.","success");
+
+ }catch(e){
+  $("userRows").innerHTML='<tr><td colspan="6" class="empty">تعذر تحميل المستخدمين.</td></tr>';
+  showMessage("userMsg","خطأ تحميل المستخدمين:\n"+errorDetails(e),"error");
+ }finally{
+  $("reloadUsersBtn").disabled=false;
+ }
+}
+
+function editUser(u){
+ try{
+  ensureAdmin();
+  if(u.role==="admin"||u.id===currentUser?.id)throw new Error("لا يمكن تعديل حساب المدير العام أو الحساب الحالي.");
+  if(!["coach","referee"].includes(u.role))throw new Error("الدور غير قابل للتعديل.");
+
+  editingUserId=u.id;
+  $("userFormTitle").textContent="تعديل بيانات المستخدم";
+  $("saveUserBtn").textContent="حفظ التعديلات";
+  $("managedUserName").value=u.full_name||"";
+  $("managedUserEmail").value=u.email||"";
+  $("managedUserEmail").disabled=true;
+  $("managedUserPassword").required=false;
+  $("userPasswordGroup").classList.add("hidden");
+
+  populateUserClubSelect();
+  $("managedUserClub").value=u.club_id||"";
+  $("managedUserRole").value=u.role;
+  $("cancelUserEditBtn").classList.remove("hidden");
+  $("usersSection").scrollIntoView({behavior:"smooth"});
+
+ }catch(e){
+  showMessage("userMsg",errorDetails(e),"error");
+ }
+}
+
+$("userForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const b=$("saveUserBtn");
+ b.disabled=true;
+
+ try{
+  ensureAdmin();
+
+  const full_name=$("managedUserName").value.trim();
+  const role=$("managedUserRole").value;
+  const club_id=$("managedUserClub").value||null;
+
+  if(!full_name||!["coach","referee"].includes(role))throw new Error("تحقق من الاسم والصلاحية.");
+
+  if(editingUserId){
+   const u=allUsersCache.find(x=>x.id===editingUserId);
+   if(!u||u.role==="admin"||u.id===currentUser?.id)throw new Error("الحساب غير صالح للتعديل.");
+
+   await callAdminUsers({action:"update",user_id:editingUserId,full_name,role,club_id});
+   showMessage("userMsg","تم تعديل المستخدم.","success");
+
+  }else{
+   const email=$("managedUserEmail").value.trim();
+   const password=$("managedUserPassword").value;
+
+   if(!email||password.length<8)throw new Error("أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.");
+
+   await callAdminUsers({action:"create",email,password,full_name,role,club_id});
+   showMessage("userMsg","تم إنشاء الحساب.","success");
+  }
+
+  resetUserForm();
+  await loadUsers();
+
+ }catch(e){
+  showMessage("userMsg","تعذرت العملية:\n"+errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
+});
+
+async function deleteUser(id){
+ try{
+  ensureAdmin();
+
+  const u=allUsersCache.find(x=>x.id===id);
+  if(!u||u.role==="admin"||id===currentUser?.id)throw new Error("لا يمكن حذف هذا الحساب.");
+  if(!confirm(`حذف الحساب ${u.full_name||u.email}؟`))return;
+
+  await callAdminUsers({action:"delete",user_id:id});
+  showMessage("userMsg","تم حذف الحساب.","success");
+  await loadUsers();
+
+ }catch(e){
+  showMessage("userMsg","تعذر حذف الحساب:\n"+errorDetails(e),"error");
+ }
+}
+
+$("cancelUserEditBtn").addEventListener("click",()=>{
+ resetUserForm();
+ showMessage("userMsg","تم إلغاء التعديل.");
+});
+
+$("reloadUsersBtn").addEventListener("click",loadUsers);
+
+async function openUsers(){
+ try{
+  ensureAdmin();
+  $("usersSection").classList.remove("hidden");
+  await loadClubs();
+  resetUserForm();
+  await loadUsers();
+  $("usersSection").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  showMessage("userMsg",errorDetails(e),"error");
+ }
+}
+
+/* =====================================================
+   المنافسات
+===================================================== */
+
+const classifications={
+ national_or_local:"وطنية / محلية",
+ ijf_world_judo_tour:"IJF World Judo Tour",
+ ijf_world_championship:"IJF World Championship",
+ ijf_continental_championship:"IJF Continental Championship",
+ other_international:"دولية أخرى"
+};
+
+const statuses={
+ planned:"مسودة",
+ published:"منشورة",
+ registration_closed:"مغلق التسجيل"
+};
+
+function resetCompetitionForm(){
+ editingCompetitionId=null;
+ $("competitionForm").reset();
+ $("competitionSeason").value=new Date().getFullYear();
+ $("competitionStatus").value="planned";
+ $("competitionClassification").value="national_or_local";
+ $("competitionFormTitle").textContent="إنشاء منافسة جديدة";
+ $("saveCompetitionBtn").textContent="حفظ المنافسة";
+ $("cancelCompetitionEditBtn").classList.add("hidden");
+ $("competitionMsg").textContent="";
+}
+
+async function loadCompetitionRulesets(){
+ try{
+  ensureAdmin();
+
+  const {data,error}=await db.from("rulesets").select("id,name,version,ruleset_type,is_active").order("name");
+  if(error)throw error;
+
+  const a=$("competitionRuleset");
+  const b=$("competitionRefereeingRuleset");
+
+  a.innerHTML='<option value="">بدون تحديد</option>';
+  b.innerHTML='<option value="">بدون تحديد</option>';
+
+  (data||[]).forEach(r=>{
+   const o=document.createElement("option");
+   o.value=r.id;
+   o.textContent=`${r.name||"قواعد"} - ${r.version||""}`+(r.is_active?" (نشطة)":"");
+   (r.ruleset_type==="refereeing"?b:a).appendChild(o);
+  });
+
+  if(!editingCompetitionId){
+   a.value=(data||[]).find(r=>r.ruleset_type!=="refereeing"&&r.is_active)?.id||"";
+   b.value=(data||[]).find(r=>r.ruleset_type==="refereeing"&&r.is_active)?.id||"";
+  }
+
+ }catch(e){
+  showMessage("competitionMsg","تعذر تحميل القواعد:\n"+errorDetails(e),"error");
+ }
+}
+
+async function loadCompetitions(){
+ try{
+  ensureAdmin();
+  $("competitionRows").innerHTML='<tr><td colspan="6" class="empty">جارٍ تحميل المنافسات...</td></tr>';
+
+  const {data,error}=await db.from("competitions")
+   .select("id,name,competition_type,event_classification,location,start_date,end_date,season_year,status,ruleset_id,refereeing_ruleset_id")
+   .order("start_date",{ascending:false});
+
+  if(error)throw error;
+
+  $("competitionListCount").textContent=(data?.length||0)+" منافسة";
+
+  $("competitionRows").innerHTML=data?.length?data.map(c=>`
+   <tr>
+    <td>${escapeHTML(c.name)}</td>
+    <td>${escapeHTML(classifications[c.event_classification]||c.event_classification)}</td>
+    <td>${escapeHTML(c.start_date)} إلى ${escapeHTML(c.end_date)}</td>
+    <td>${escapeHTML(c.season_year)}</td>
+    <td>${escapeHTML(statuses[c.status]||c.status)}</td>
+    <td>
+     <button type="button" class="secondary edit-competition" data-id="${escapeHTML(c.id)}">تعديل</button>
+     <button type="button" class="success-btn manage-competition-clubs" data-id="${escapeHTML(c.id)}">إدارة الأندية</button>
+    </td>
+   </tr>
+  `).join(""):'<tr><td colspan="6" class="empty">لا توجد منافسات.</td></tr>';
+
+  document.querySelectorAll(".edit-competition").forEach(b=>b.addEventListener("click",()=>{
+   const c=data.find(x=>x.id===b.dataset.id);
+   if(c)editCompetition(c);
+  }));
+
+  document.querySelectorAll(".manage-competition-clubs").forEach(b=>b.addEventListener("click",()=>{
+   const c=data.find(x=>x.id===b.dataset.id);
+   if(c)openCompetitionClubs(c);
+  }));
+
+ }catch(e){
+  $("competitionRows").innerHTML='<tr><td colspan="6" class="empty">تعذر تحميل المنافسات.</td></tr>';
+  showMessage("competitionMsg",errorDetails(e),"error");
+ }
+}
+
+async function editCompetition(c){
+ try{
+  ensureAdmin();
+  closeCompetitionClubs();
+
+  editingCompetitionId=c.id;
+  $("competitionName").value=c.name||"";
+  $("competitionType").value=c.competition_type||"";
+  $("competitionClassification").value=c.event_classification||"national_or_local";
+  $("competitionLocation").value=c.location||"";
+  $("competitionStartDate").value=c.start_date||"";
+  $("competitionEndDate").value=c.end_date||"";
+  $("competitionSeason").value=c.season_year||"";
+  $("competitionStatus").value=c.status||"planned";
+
+  $("competitionFormTitle").textContent="تعديل بيانات المنافسة";
+  $("saveCompetitionBtn").textContent="حفظ التعديلات";
+  $("cancelCompetitionEditBtn").classList.remove("hidden");
+
+  await loadCompetitionRulesets();
+
+  $("competitionRuleset").value=c.ruleset_id||"";
+  $("competitionRefereeingRuleset").value=c.refereeing_ruleset_id||"";
+  $("competitionsSection").scrollIntoView({behavior:"smooth"});
+
+ }catch(e){
+  showMessage("competitionMsg",errorDetails(e),"error");
+ }
+}
+
+$("competitionForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+
+ const b=$("saveCompetitionBtn");
+ b.disabled=true;
+
+ try{
+  ensureAdmin();
+
+  const name=$("competitionName").value.trim();
+  const type=$("competitionType").value.trim();
+  const start=$("competitionStartDate").value;
+  const end=$("competitionEndDate").value;
+  const season=Number($("competitionSeason").value);
+
+  if(!name||!type||!start||!end||end<start||!Number.isInteger(season)||season<2000||season>2100){
+   throw new Error("تحقق من الاسم والنوع والتواريخ والموسم.");
+  }
+
+  const payload={
+   name,
+   competition_type:type,
+   event_classification:$("competitionClassification").value,
+   location:$("competitionLocation").value.trim()||null,
+   start_date:start,
+   end_date:end,
+   season_year:season,
+   status:$("competitionStatus").value,
+   ruleset_id:$("competitionRuleset").value||null,
+   refereeing_ruleset_id:$("competitionRefereeingRuleset").value||null
+  };
+
+  const q=editingCompetitionId
+   ?db.from("competitions").update(payload).eq("id",editingCompetitionId)
+   :db.from("competitions").insert(payload);
+
+  const {error}=await q;
+  if(error)throw error;
+
+  showMessage("competitionMsg",editingCompetitionId?"تم تعديل المنافسة.":"تم إنشاء المنافسة.","success");
+  resetCompetitionForm();
+  await loadCompetitions();
+  await loadAdminDashboard();
+
+ }catch(e){
+  showMessage("competitionMsg","تعذر حفظ المنافسة:\n"+errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
+});
+
+$("cancelCompetitionEditBtn").addEventListener("click",resetCompetitionForm);
+
+$("reloadCompetitionsBtn").addEventListener("click",async()=>{
+ await loadCompetitionRulesets();
+ await loadCompetitions();
+});
+
+async function openCompetitions(){
+ try{
+  ensureAdmin();
+  $("competitionsSection").classList.remove("hidden");
+  resetCompetitionForm();
+  await loadCompetitionRulesets();
+  await loadCompetitions();
+  $("competitionsSection").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  showMessage("competitionMsg",errorDetails(e),"error");
+ }
+}
+
+function closeCompetitionClubs(){
+ selectedCompetitionId=null;
+ selectedCompetition=null;
+ competitionClubsCache=[];
+ $("competitionClubsSection").classList.add("hidden");
+ $("selectedCompetitionName").textContent="";
+ $("competitionClubsCount").textContent="0 نادٍ مشارك";
+ $("availableClubsSelect").innerHTML='<option value="">اختر النادي</option>';
+ $("competitionClubRows").innerHTML='<tr><td colspan="5" class="empty">اختر منافسة لعرض أنديتها.</td></tr>';
+}
+
+async function openCompetitionClubs(c){
+ try{
+  ensureAdmin();
+  selectedCompetitionId=c.id;
+  selectedCompetition=c;
+  $("competitionClubsSection").classList.remove("hidden");
+  $("selectedCompetitionName").textContent="المنافسة: "+c.name;
+  await loadCompetitionClubs();
+  $("competitionClubsSection").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  showMessage("competitionClubsMsg",errorDetails(e),"error");
+ }
+}
+
+async function loadCompetitionClubs(){
+ try{
+  ensureAdmin();
+  if(!selectedCompetitionId)throw new Error("لم يتم تحديد منافسة.");
+
+  const {data,error}=await db.from("competition_clubs")
+   .select("id,competition_id,club_id,registration_status,created_at")
+   .eq("competition_id",selectedCompetitionId)
+   .order("created_at");
+
+  if(error)throw error;
+
+  const links=data||[];
+  const ids=links.map(x=>x.club_id);
+  let map={};
+
+  if(ids.length){
+   const r=await db.from("clubs").select("id,name,city,country").in("id",ids);
+   if(r.error)throw r.error;
+   (r.data||[]).forEach(c=>map[c.id]=c);
+  }
+
+  competitionClubsCache=links.map(x=>({...x,club:map[x.club_id]||null}));
+  renderCompetitionClubs();
+  renderAvailableClubs();
+  showMessage("competitionClubsMsg","تم تحديث الأندية المشاركة.","success");
+
+ }catch(e){
+  showMessage("competitionClubsMsg",errorDetails(e),"error");
+ }
+}
+
+function renderCompetitionClubs(){
+ const n=competitionClubsCache.length;
+ $("competitionClubsCount").textContent=n+" نادٍ مشارك";
+
+ $("competitionClubRows").innerHTML=n?competitionClubsCache.map(x=>`
+  <tr>
+   <td>${escapeHTML(x.club?.name||"غير متاح")}</td>
+   <td>${escapeHTML(x.club?.city||"—")}</td>
+   <td>${escapeHTML(x.club?.country||"—")}</td>
+   <td>${escapeHTML(x.registration_status||"registered")}</td>
+   <td><button type="button" class="danger remove-competition-club" data-id="${escapeHTML(x.id)}" data-name="${escapeHTML(x.club?.name||"النادي")}">إزالة</button></td>
+  </tr>
+ `).join(""):'<tr><td colspan="5" class="empty">لا توجد أندية مشاركة.</td></tr>';
+
+ document.querySelectorAll(".remove-competition-club").forEach(b=>{
+  b.addEventListener("click",()=>removeCompetitionClub(b.dataset.id,b.dataset.name));
+ });
+}
+
+function renderAvailableClubs(){
+ const s=$("availableClubsSelect");
+ const used=new Set(competitionClubsCache.map(x=>x.club_id));
+ const available=allClubsCache.filter(c=>!used.has(c.id));
+
+ s.innerHTML='<option value="">اختر النادي</option>';
+
+ available.forEach(c=>{
+  const o=document.createElement("option");
+  o.value=c.id;
+  o.textContent=c.name;
+  s.appendChild(o);
+ });
+
+ $("addCompetitionClubBtn").disabled=!available.length;
+}
+
+async function addCompetitionClub(){
+ try{
+  ensureAdmin();
+  if(!selectedCompetitionId)throw new Error("اختر المنافسة.");
+
+  const club_id=$("availableClubsSelect").value;
+
+  if(!club_id)throw new Error("اختر نادياً.");
+  if(competitionClubsCache.some(x=>x.club_id===club_id))throw new Error("النادي مسجل بالفعل.");
+
+  $("addCompetitionClubBtn").disabled=true;
+
+  const {error}=await db.from("competition_clubs").insert({
+   competition_id:selectedCompetitionId,
+   club_id,
+   registration_status:"registered"
+  });
+
+  if(error)throw error;
+  await loadCompetitionClubs();
+
+ }catch(e){
+  showMessage("competitionClubsMsg",errorDetails(e),"error");
+ }finally{
+  $("addCompetitionClubBtn").disabled=false;
+ }
+}
+
+async function removeCompetitionClub(id,name){
+ try{
+  ensureAdmin();
+  if(!confirm(`إزالة ${name} من المنافسة؟`))return;
+
+  const {error}=await db.from("competition_clubs")
+   .delete()
+   .eq("id",id)
+   .eq("competition_id",selectedCompetitionId);
+
+  if(error)throw error;
+  await loadCompetitionClubs();
+
+ }catch(e){
+  showMessage("competitionClubsMsg",errorDetails(e),"error");
+ }
+}
+
+$("addCompetitionClubBtn").addEventListener("click",addCompetitionClub);
+
+$("reloadCompetitionClubsBtn").addEventListener("click",async()=>{
+ await loadClubs();
+ await loadCompetitionClubs();
+});
+
+$("closeCompetitionClubsBtn").addEventListener("click",closeCompetitionClubs);
+
+/* =====================================================
+   التنقل بين الأقسام
+===================================================== */
+
+function bindCard(id,fn){
+ $(id).addEventListener("click",fn);
+ $(id).addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();
+   fn();
+  }
+ });
+}
+
+bindCard("openClubsBtn",async()=>{
+ $("clubsSection").scrollIntoView({behavior:"smooth"});
+ await loadClubs();
+});
+
+bindCard("openUsersBtn",openUsers);
+bindCard("openCompetitionsBtn",openCompetitions);
+bindCard("openFilesBtn",openFiles);
+
+/* =====================================================
+   تسجيل الدخول واستعادة كلمة المرور
+===================================================== */
+
+$("loginForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+
+ const b=$("loginBtn");
+ b.disabled=true;
+ b.textContent="جارٍ التحقق...";
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+
+  if(error)throw error;
+
+  await loadUserProfile(data.user);
+  await showApp(data.user);
+  showMessage("loginMsg","","normal");
+
+ }catch(e){
+  await db.auth.signOut();
+  currentUser=null;
+  currentProfile=null;
+  showLogin();
+  showMessage("loginMsg",errorDetails(e),"error");
+
+ }finally{
+  b.disabled=false;
+  b.textContent="دخول إلى المنصة";
+ }
+});
+
+$("forgotLink").addEventListener("click",()=>{
+ hideAllViews();
+ $("forgotView").classList.remove("hidden");
+ $("forgotEmail").value=$("email").value.trim();
+});
+
+$("backLogin").addEventListener("click",showLogin);
+
+$("forgotForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+
+ const b=$("forgotBtn");
+ b.disabled=true;
+
+ try{
+  const redirectTo=location.origin+location.pathname;
+
+  const {error}=await db.auth.resetPasswordForEmail(
+   $("forgotEmail").value.trim(),
+   {redirectTo}
+  );
+
+  if(error)throw error;
+
+  showMessage("forgotMsg","تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.","success");
+
+ }catch(e){
+  showMessage("forgotMsg",errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
+});
+
+db.auth.onAuthStateChange(event=>{
+ if(event==="PASSWORD_RECOVERY")showReset();
+});
+
+$("resetForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+
+ const p=$("newPassword").value;
+ const c=$("confirmPassword").value;
+
+ if(p.length<8||p!==c){
+  showMessage("resetMsg",p.length<8?"كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل.":"كلمتا المرور غير متطابقتين.","error");
+  return;
+ }
+
+ const b=$("resetBtn");
+ b.disabled=true;
+
+ try{
+  const {data,error}=await db.auth.updateUser({password:p});
+  if(error)throw error;
+
+  recoveryMode=false;
+  showMessage("resetMsg","تم تغيير كلمة المرور بنجاح.","success");
+  $("resetForm").reset();
+
+  history.replaceState({},document.title,location.pathname);
+
+  if(data.user){
+   await loadUserProfile(data.user);
+   await showApp(data.user);
+  }
+
+ }catch(e){
+  showMessage("resetMsg",errorDetails(e),"error");
+ }finally{
+  b.disabled=false;
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  alert(errorDetails(error));
+  return;
+ }
+
+ currentUser=null;
+ currentProfile=null;
+ allUsersCache=[];
+ currentFiles=[];
+ selectedFileClubId="";
+
+ closeCompetitionClubs();
+
+ ["competitionsSection","usersSection","filesSection"].forEach(id=>$(id).classList.add("hidden"));
+
+ resetClubForm();
+ resetCompetitionForm();
+ resetUserForm();
+
+ $("loginForm").reset();
+ showLogin();
+});
+
+/* =====================================================
+   استعادة الجلسة عند فتح المنصة
+===================================================== */
+
+(async()=>{
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+
+  if(recoveryMode){
+   showReset();
+   return;
+  }
+
+  if(data.session){
+   await loadUserProfile(data.session.user);
+   await showApp(data.session.user);
+  }else{
+   showLogin();
+  }
+
+ }catch(e){
+  await db.auth.signOut();
+
+  currentUser=null;
+  currentProfile=null;
+
+  showLogin();
+
+  showMessage(
+   "loginMsg",
+   "تعذر التحقق من الحساب أو الصلاحيات:\n"+errorDetails(e),
+   "error"
+  );
+ }
+})();
 </script>
 </body>
 </html>
