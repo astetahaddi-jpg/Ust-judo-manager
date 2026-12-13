@@ -583,11 +583,21 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 "use strict";
 
 // ========================================
+// 0. DOM HELPER - FIXED
+// ========================================
+// هذه الدالة كانت مفقودة، وكانت توقف تنفيذ بقية JavaScript.
+const $ = id => document.getElementById(id);
+
+// ========================================
 // 1. SUPABASE CONNECTION
 // ========================================
 
 const SUPABASE_URL = "https://vumjzgcflpkewbcwhqlm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2rQNuBNRNT46FTQui4413g_jbYGA0QJ";
+
+if (!window.supabase) {
+  throw new Error("تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.");
+}
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const ADMIN_USERS_URL = `${SUPABASE_URL}/functions/v1/admin-users`;
@@ -1089,7 +1099,10 @@ function editUser(user){
     $("managedUserRole").value=user.role||"coach";
 
     $("cancelUserEditBtn").classList.remove("hidden");
-    $("userSection").scrollIntoView({behavior:"smooth",block:"start"});
+
+    // FIX: الاسم الصحيح للقسم هو usersSection
+    $("usersSection").scrollIntoView({behavior:"smooth",block:"start"});
+
     $("managedUserName").focus();
 
     showMessage("userMsg","أنت تعدل بيانات: "+(user.email||""),"normal");
