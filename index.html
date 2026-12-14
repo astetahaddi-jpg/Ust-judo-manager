@@ -93,10 +93,21 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 .referee-event:last-child{border-bottom:0}
 .referee-event button{padding:5px 9px}
 .referee-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.draw-admin-panel{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#0b1728}
+.draw-admin-row{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(180px,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.draw-admin-row:last-child{border-bottom:0}
+.referee-draw-group{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0d1a2b}
+.referee-draw-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.referee-list-view,.referee-match-view{min-height:300px}
+.referee-match-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.referee-shortcut{font-size:11px;color:#c8d7e8;background:#263b55;border-radius:6px;padding:2px 6px;margin-inline-start:5px}
+.referee-score-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.referee-score-actions button{min-height:58px;font-size:16px}
+
 .referee-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .referee-grid .wide{grid-column:1/-1}
 .referee-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-@media(max-width:600px){.referee-athletes,.referee-grid{grid-template-columns:1fr}.referee-grid .wide{grid-column:auto}.referee-bout{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.draw-admin-row{grid-template-columns:1fr}.referee-athletes,.referee-grid{grid-template-columns:1fr}.referee-grid .wide{grid-column:auto}.referee-bout{align-items:flex-start;flex-direction:column}}
 
 </style>
 </head>
@@ -282,6 +293,12 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 <tbody id="competitionClubRows"><tr><td colspan="5" class="empty">اختر منافسة لعرض أنديتها.</td></tr></tbody>
 </table>
 </div>
+<div class="draw-admin-panel">
+ <div class="section-title"><h3>إرسال القرعة إلى الحكم</h3><button type="button" class="secondary" id="reloadDrawAssignmentsBtn">تحديث القرعات</button></div>
+ <div class="note">لا تظهر القرعة في حساب الحكم إلا بعد أن يرسلها المدير العام من هنا.</div>
+ <div id="adminDrawAssignments"><div class="empty">اختر منافسة لتحميل قرعاتها.</div></div>
+ <div id="adminDrawMsg" class="message"></div>
+</div>
 <div class="form-actions"><button type="button" class="secondary" id="closeCompetitionClubsBtn">إغلاق إدارة الأندية</button></div>
 <div class="note">إزالة النادي من المنافسة لا تحذف النادي من قاعدة البيانات.</div>
 </section>
@@ -327,42 +344,43 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 <div id="refereeView" class="hidden">
  <div class="panel">
   <div class="referee-toolbar">
-   <div><h3>لوحة التحكيم</h3><p class="subtitle">النزالات المسندة إليك وأدوات تسجيل النتائج.</p></div>
-   <button type="button" class="secondary" id="reloadRefereeBtn">تحديث النزالات</button>
+   <div><h3>لوحة التحكيم</h3><p class="subtitle">القرعات التي أرسلها إليك المدير العام فقط.</p></div>
+   <button type="button" class="secondary" id="reloadRefereeBtn">تحديث القرعات</button>
   </div>
   <div id="refereeMsg" class="message"></div>
-  <div class="section-title"><h3>النزالات المسندة إليّ</h3><span class="badge" id="refereeBoutCount">0 نزال</span></div>
-  <div id="refereeBouts" class="referee-bouts"><div class="empty">جارٍ تحميل النزالات...</div></div>
-  <section id="refereeBoutDetail" class="referee-detail hidden">
-   <div class="section-title"><h3 id="refereeBoutTitle">تفاصيل النزال</h3><span id="refereeBoutStatus" class="badge"></span></div>
-   <div id="refereeCompetitionInfo" class="note"></div>
-   <div class="referee-athletes">
-    <div class="referee-athlete blue"><span class="badge">الأزرق</span><strong id="refereeBlueName">—</strong></div>
-    <div class="referee-athlete white"><span class="badge">الأبيض</span><strong id="refereeWhiteName">—</strong></div>
-   </div>
-   <div class="referee-section">
-    <h3>إضافة حدث تحكيمي</h3>
-    <div class="referee-grid">
-     <div><label for="refereeEventAthlete">الرياضي</label><select id="refereeEventAthlete"></select></div>
-     <div><label for="refereeEventType">نوع الحدث</label><select id="refereeEventType"><option value="score">نقطة</option><option value="penalty">عقوبة</option><option value="hold_down">تثبيت</option></select></div>
-     <div id="refereeCodeWrap"><label for="refereeEventCode">القيمة</label><select id="refereeEventCode"></select></div>
-     <div id="refereeDurationWrap" class="hidden"><label for="refereeHoldDuration">مدة التثبيت (ثانية)</label><select id="refereeHoldDuration"></select></div>
-     <div><label for="refereeEventTime">زمن الحدث بالثواني (اختياري)</label><input id="refereeEventTime" type="number" min="0" step="0.1" placeholder="مثلاً 42"></div>
+  <section id="refereeListView" class="referee-list-view">
+   <div class="section-title"><h3>القرعات المسندة إليّ</h3><span class="badge" id="refereeBoutCount">0 نزال</span></div>
+   <div id="refereeBouts" class="referee-bouts"><div class="empty">جارٍ تحميل القرعات...</div></div>
+  </section>
+  <section id="refereeMatchView" class="referee-match-view hidden">
+   <div class="referee-match-top"><button type="button" class="secondary" id="backRefereeDrawsBtn">← العودة إلى القرعات</button><span class="badge" id="refereeBoutStatus"></span></div>
+   <section id="refereeBoutDetail" class="referee-detail">
+    <div class="section-title"><h3 id="refereeBoutTitle">تفاصيل النزال</h3></div>
+    <div id="refereeCompetitionInfo" class="note"></div>
+    <div class="referee-athletes">
+     <div class="referee-athlete blue"><span class="badge">الأزرق</span><strong id="refereeBlueName">—</strong></div>
+     <div class="referee-athlete white"><span class="badge">الأبيض</span><strong id="refereeWhiteName">—</strong></div>
     </div>
-    <div class="referee-actions"><button type="button" id="addRefereeEventBtn">إضافة الحدث</button></div>
-    <div class="note">القيم المتاحة تُحمّل من قواعد التحكيم المحددة للمنافسة. التثبيت يرسل المدة، وتحدد قاعدة البيانات قيمة النتيجة المناسبة.</div>
-   </div>
-   <div class="referee-section">
-    <h3>الأحداث المسجلة قبل اعتماد النتيجة</h3>
-    <div id="refereeEventsList"><div class="empty">لم تتم إضافة أحداث بعد.</div></div>
-   </div>
-   <div class="referee-section">
-    <h3>اعتماد نتيجة النزال</h3>
-    <label for="refereeWinner">الفائز</label>
-    <select id="refereeWinner"><option value="">اختر الفائز</option></select>
-    <div class="referee-actions"><button type="button" class="success-btn" id="submitRefereeResultBtn">اعتماد النتيجة وإنهاء النزال</button></div>
-    <div class="note">يجب اختيار الفائز يدوياً. اعتماد النتيجة يرسل الأحداث والفائز إلى دالة التحكيم، ثم تحدّث قاعدة البيانات مسار الفائز والخاسر تلقائياً وفق إعدادات القرعة.</div>
-   </div>
+    <div class="referee-section">
+     <h3>إضافة حدث تحكيمي</h3>
+     <div class="referee-grid">
+      <div><label for="refereeEventAthlete">الرياضي</label><select id="refereeEventAthlete"></select></div>
+      <div><label for="refereeEventType">نوع الحدث</label><select id="refereeEventType"><option value="score">نقطة</option><option value="penalty">عقوبة</option><option value="hold_down">تثبيت</option></select></div>
+      <div id="refereeCodeWrap"><label for="refereeEventCode">القيمة</label><select id="refereeEventCode"></select></div>
+      <div id="refereeDurationWrap" class="hidden"><label for="refereeHoldDuration">مدة التثبيت (ثانية)</label><select id="refereeHoldDuration"></select></div>
+      <div><label for="refereeEventTime">زمن الحدث بالثواني (اختياري)</label><input id="refereeEventTime" type="number" min="0" step="0.1" placeholder="مثلاً 42"></div>
+     </div>
+     <div class="referee-actions"><button type="button" id="addRefereeEventBtn">إضافة الحدث</button></div>
+     <div class="note">تُحمّل القيم من قواعد التحكيم المرتبطة بالمنافسة.</div>
+    </div>
+    <div class="referee-section"><h3>سجل أحداث النزال</h3><div id="refereeEventsList"><div class="empty">لم تتم إضافة أحداث بعد.</div></div></div>
+    <div class="referee-section">
+     <h3>اعتماد نتيجة النزال</h3><label for="refereeWinner">الفائز</label>
+     <select id="refereeWinner"><option value="">اختر الفائز</option></select>
+     <div class="referee-actions"><button type="button" class="success-btn" id="submitRefereeResultBtn">اعتماد النتيجة وإنهاء النزال</button></div>
+     <div class="note">يُعتمد الفائز بعد مراجعة الحكم للأحداث والنتيجة.</div>
+    </div>
+   </section>
   </section>
  </div>
 </div>
@@ -393,7 +411,7 @@ let currentUser=null,currentProfile=null,editingClubId=null,editingCompetitionId
 let allClubsCache=[],allUsersCache=[],competitionClubsCache=[],currentFiles=[];
 let recoveryMode=new URLSearchParams(location.hash.substring(1)).get("type")==="recovery";
 let selectedFileClubId="";
-let refereeAssignmentsCache=[],refereeBoutsCache=[],selectedRefereeBout=null;
+let refereeAssignmentsCache=[],refereeBoutsCache=[],selectedRefereeBout=null,adminDrawCache=[],adminRefereesCache=[];
 let refereeEventsDraft=[],refereeRulesCache={scores:[],penalties:[],holds:[]};
 
 function showMessage(id,text,type="normal"){
@@ -1307,7 +1325,7 @@ async function loadCompetitions(){
     <td>${escapeHTML(statuses[c.status]||c.status)}</td>
     <td>
      <button type="button" class="secondary edit-competition" data-id="${escapeHTML(c.id)}">تعديل</button>
-     <button type="button" class="success-btn manage-competition-clubs" data-id="${escapeHTML(c.id)}">إدارة الأندية</button>
+     <button type="button" class="success-btn manage-competition-clubs" data-id="${escapeHTML(c.id)}">الأندية وإسناد القرعة</button>
     </td>
    </tr>
   `).join(""):'<tr><td colspan="6" class="empty">لا توجد منافسات.</td></tr>';
@@ -1448,6 +1466,7 @@ async function openCompetitionClubs(c){
   $("competitionClubsSection").classList.remove("hidden");
   $("selectedCompetitionName").textContent="المنافسة: "+c.name;
   await loadCompetitionClubs();
+  await loadAdminDrawAssignments();
   $("competitionClubsSection").scrollIntoView({behavior:"smooth"});
  }catch(e){
   showMessage("competitionClubsMsg",errorDetails(e),"error");
@@ -1579,6 +1598,67 @@ $("closeCompetitionClubsBtn").addEventListener("click",closeCompetitionClubs);
 
 
 /* =====================================================
+   إسناد القرعات وإرسالها من المدير العام
+===================================================== */
+async function loadAdminDrawAssignments(){
+ try{
+  ensureAdmin();
+  if(!selectedCompetitionId)return;
+  $("adminDrawAssignments").innerHTML='<div class="empty">جارٍ تحميل القرعات...</div>';
+  const [drawRes,refRes]=await Promise.all([
+   db.from("draws").select("id,competition_id,weight_category_id,draw_format").eq("competition_id",selectedCompetitionId),
+   db.from("profiles").select("id,full_name,role").eq("role","referee").order("full_name")
+  ]);
+  if(drawRes.error)throw drawRes.error;
+  if(refRes.error)throw refRes.error;
+  adminDrawCache=drawRes.data||[];
+  adminRefereesCache=refRes.data||[];
+  const drawIds=adminDrawCache.map(d=>d.id);
+  let assignmentRows=[];
+  if(drawIds.length){
+   const assignmentRes=await db.from("draw_assignments").select("draw_id,referee_id,assigned_at").in("draw_id",drawIds);
+   if(assignmentRes.error)throw assignmentRes.error;
+   assignmentRows=assignmentRes.data||[];
+  }
+  const assigned=new Map(assignmentRows.map(x=>[x.draw_id,x.referee_id]));
+  if(!adminDrawCache.length){$("adminDrawAssignments").innerHTML='<div class="empty">لا توجد قرعات منشأة لهذه المنافسة بعد.</div>';return;}
+  $("adminDrawAssignments").innerHTML=adminDrawCache.map((d,i)=>{
+   const current=assigned.get(d.id)||"";
+   const opts='<option value="">غير مسندة — لا تظهر للحكم</option>'+adminRefereesCache.map(r=>`<option value="${escapeHTML(r.id)}" ${current===r.id?'selected':''}>${escapeHTML(r.full_name||'حكم')}</option>`).join('');
+   return `<div class="draw-admin-row"><div><strong>قرعة ${i+1}</strong><div class="note">${escapeHTML(d.draw_format||'قرعة')} · ${escapeHTML(d.id)}</div></div><select class="admin-draw-referee" data-draw="${escapeHTML(d.id)}">${opts}</select><div class="form-actions"><button type="button" class="success-btn send-admin-draw" data-draw="${escapeHTML(d.id)}">${current?'تحديث الإسناد':'إرسال إلى الحكم'}</button>${current?`<button type="button" class="danger withdraw-admin-draw" data-draw="${escapeHTML(d.id)}">سحب</button>`:''}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.send-admin-draw').forEach(b=>b.addEventListener('click',()=>sendDrawToReferee(b.dataset.draw)));
+  document.querySelectorAll('.withdraw-admin-draw').forEach(b=>b.addEventListener('click',()=>withdrawDrawFromReferee(b.dataset.draw)));
+  showMessage('adminDrawMsg','اختر الحكم ثم اضغط إرسال. لا تظهر القرعة قبل هذه الخطوة.','success');
+ }catch(e){
+  $("adminDrawAssignments").innerHTML='<div class="empty">تعذر تحميل القرعات.</div>';
+  showMessage('adminDrawMsg','تعذر تحميل إدارة إسناد القرعات:\n'+errorDetails(e),'error');
+ }
+}
+async function sendDrawToReferee(drawId){
+ try{
+  ensureAdmin();
+  const select=document.querySelector(`.admin-draw-referee[data-draw="${CSS.escape(drawId)}"]`);
+  const refereeId=select?.value||'';
+  if(!refereeId)throw new Error('اختر الحكم قبل الإرسال.');
+  const {error}=await db.from('draw_assignments').upsert({draw_id:drawId,referee_id:refereeId,assigned_by:currentProfile.id},{onConflict:'draw_id'});
+  if(error)throw error;
+  showMessage('adminDrawMsg','تم إرسال القرعة إلى الحكم بنجاح.','success');
+  await loadAdminDrawAssignments();
+ }catch(e){showMessage('adminDrawMsg','تعذر إرسال القرعة:\n'+errorDetails(e),'error');}
+}
+async function withdrawDrawFromReferee(drawId){
+ try{
+  ensureAdmin();
+  if(!confirm('سحب هذه القرعة من حساب الحكم؟'))return;
+  const {error}=await db.from('draw_assignments').delete().eq('draw_id',drawId);
+  if(error)throw error;
+  await loadAdminDrawAssignments();
+  showMessage('adminDrawMsg','تم سحب إسناد القرعة.','success');
+ }catch(e){showMessage('adminDrawMsg','تعذر سحب القرعة:\n'+errorDetails(e),'error');}
+}
+
+/* =====================================================
    لوحة الحكم وتسجيل نتائج النزالات
 ===================================================== */
 
@@ -1599,7 +1679,8 @@ async function loadRefereeDashboard(){
   if(!currentProfile||currentProfile.role!=="referee")throw new Error("هذه اللوحة مخصصة للحكام فقط.");
   $("refereeMsg").textContent="جارٍ تحميل النزالات المسندة إليك...";
   $("reloadRefereeBtn").disabled=true;
-  $("refereeBoutDetail").classList.add("hidden");
+  $("refereeListView").classList.remove("hidden");
+  $("refereeMatchView").classList.add("hidden");
   selectedRefereeBout=null;
   refereeEventsDraft=[];
 
@@ -1685,20 +1766,13 @@ function renderRefereeBouts(){
   return;
  }
 
- list.innerHTML=refereeBoutsCache.map(b=>{
-  const selected=selectedRefereeBout?.id===b.id?" selected":"";
-  const blue=b.blue_athlete_id?b.blue_name:"لم يحدد بعد";
-  const white=b.white_athlete_id?b.white_name:"لم يحدد بعد";
-  const disabled=b.status==="completed"?"disabled":"";
-  return `<div class="referee-bout${selected}">
-   <div>
-    <strong>${escapeHTML(b.competition.name||"منافسة")}</strong>
-    <div class="note">${escapeHTML(b.round_name||"دور غير محدد")} · النزال ${escapeHTML(b.bout_number)} · ${escapeHTML(refereeStatusLabel(b.status))}</div>
-    <div class="note">الأزرق: ${escapeHTML(blue)} | الأبيض: ${escapeHTML(white)}</div>
-   </div>
-   <button type="button" class="secondary open-referee-bout" data-id="${escapeHTML(b.id)}" ${disabled}>${b.status==="completed"?"نزال مكتمل":"فتح النزال"}</button>
-  </div>`;
- }).join("");
+ const groups=new Map();
+ refereeBoutsCache.forEach(b=>{const key=b.draw_id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(b);});
+ list.innerHTML=[...groups.entries()].map(([drawId,bouts],idx)=>{
+  const first=bouts[0];
+  return `<div class="referee-draw-group"><div class="referee-draw-title"><div><strong>${escapeHTML(first.competition.name||'منافسة')}</strong><div class="note">القرعة ${idx+1} · ${bouts.length} نزال · ${escapeHTML(first.draw.draw_format||'')}</div></div><span class="badge">مرسلة من المدير</span></div>`+
+   bouts.map(b=>{const blue=b.blue_athlete_id?b.blue_name:'بانتظار تحديد الرياضي';const white=b.white_athlete_id?b.white_name:'بانتظار تحديد الرياضي';const disabled=b.status==='completed'?'disabled':'';return `<div class="referee-bout"><div><strong>${escapeHTML(b.round_name||'دور غير محدد')} · النزال ${escapeHTML(b.bout_number)}</strong><div class="note">الأزرق: ${escapeHTML(blue)} | الأبيض: ${escapeHTML(white)}</div><span class="badge">${escapeHTML(refereeStatusLabel(b.status))}</span></div><button type="button" class="secondary open-referee-bout" data-id="${escapeHTML(b.id)}" ${disabled}>${b.status==='completed'?'مكتمل':'فتح لوحة النزال'}</button></div>`;}).join('')+'</div>';
+ }).join('');
 
  document.querySelectorAll(".open-referee-bout").forEach(button=>{
   button.addEventListener("click",()=>openRefereeBout(button.dataset.id));
@@ -1765,7 +1839,8 @@ async function openRefereeBout(id){
 
   selectedRefereeBout=bout;
   refereeEventsDraft=[];
-  $("refereeBoutDetail").classList.remove("hidden");
+  $("refereeListView").classList.add("hidden");
+  $("refereeMatchView").classList.remove("hidden");
   $("refereeBoutTitle").textContent=`${bout.round_name||"النزال"} — رقم ${bout.bout_number}`;
   $("refereeBoutStatus").textContent=refereeStatusLabel(bout.status);
   $("refereeCompetitionInfo").textContent=`${bout.competition.name||"منافسة"} · ${bout.competition.location||"المكان غير محدد"} · الموسم ${bout.competition.season_year||"—"}`;
@@ -1782,7 +1857,7 @@ async function openRefereeBout(id){
   await loadRefereeRules(bout.competition.refereeing_ruleset_id);
   refreshRefereeEventControls();
   renderRefereeEvents();
-  $("refereeBoutDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  $("refereeMatchView").scrollIntoView({behavior:"smooth",block:"start"});
   showMessage("refereeMsg","تم فتح النزال وتحميل قواعد التحكيم.","success");
  }catch(e){
   showMessage("refereeMsg","تعذر فتح النزال:\n"+errorDetails(e),"error");
@@ -1883,6 +1958,13 @@ async function submitRefereeResult(){
 }
 
 $("reloadRefereeBtn").addEventListener("click",loadRefereeDashboard);
+$("backRefereeDrawsBtn").addEventListener("click",()=>{
+ selectedRefereeBout=null;refereeEventsDraft=[];
+ $("refereeMatchView").classList.add("hidden");
+ $("refereeListView").classList.remove("hidden");
+ renderRefereeBouts();
+});
+$("reloadDrawAssignmentsBtn").addEventListener("click",loadAdminDrawAssignments);
 $("refereeEventType").addEventListener("change",refreshRefereeEventControls);
 $("addRefereeEventBtn").addEventListener("click",addRefereeEvent);
 $("submitRefereeResultBtn").addEventListener("click",submitRefereeResult);
