@@ -25,7 +25,7 @@ drop policy if exists coach_entry_requests_select on public.coach_entry_requests
 create policy coach_entry_requests_select on public.coach_entry_requests
 for select to authenticated using (
   exists (select 1 from public.profiles p where p.id = auth.uid()
-    and (p.role = 'admin' or (p.role = 'coach' and p.id = coach_id and p.club_id = club_id)))
+    and (p.role = 'admin' or (p.role = 'coach' and p.id = coach_id and p.club_id = coach_entry_requests.club_id)))
 );
 
 drop policy if exists coach_entry_requests_insert on public.coach_entry_requests;
