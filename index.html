@@ -2170,16 +2170,63 @@ function renderCoachAthleteChoices(){const cat=coachWeightCategoriesCache.find(x
 async function sendCoachEntries(){try{if(currentProfile?.role!=='coach')throw new Error('هذه العملية للمدربين فقط.');const competitionId=$('coachCompetition').value,categoryId=$('coachCategory').value,cat=coachWeightCategoriesCache.find(x=>x.id===categoryId);if(!competitionId||!cat)throw new Error('اختر المنافسة والفئة.');const ids=Array.from(document.querySelectorAll('.coach-athlete-check:checked')).map(x=>x.value);if(!ids.length)throw new Error('حدد رياضياً واحداً على الأقل.');const ex=await db.from('competition_entries').select('athlete_id').eq('competition_id',competitionId).in('athlete_id',ids);if(ex.error)throw ex.error;const already=new Set((ex.data||[]).map(x=>x.athlete_id)),fresh=ids.filter(id=>!already.has(id));if(!fresh.length)throw new Error('الرياضيون المحددون مسجلون مسبقاً.');const payload=fresh.map(athlete_id=>({coach_id:currentUser.id,club_id:currentProfile.club_id,competition_id:competitionId,athlete_id,weight_category_id:categoryId,status:'pending'}));const ins=await db.from('coach_entry_requests').insert(payload);if(ins.error)throw ins.error;showMessage('coachRegistrationMsg','تم إرسال '+fresh.length+' طلبات إلى المدير العام. لن تظهر في القرعة إلا بعد الموافقة.'+(already.size?' وتم تجاوز '+already.size+' مسجل مسبقاً.':''),'success');renderCoachAthleteChoices();}catch(e){showMessage('coachRegistrationMsg','تعذر إرسال القائمة: '+errorDetails(e),'error');}}
 async function removeDrawEntry(id){if(!confirm('إزالة تسجيل هذا الرياضي من المنافسة؟'))return;try{const {error}=await db.from('competition_entries').delete().eq('id',id);if(error)throw error;await loadDrawParticipants();showMessage('drawWorkspaceMsg','تمت إزالة التسجيل.','success');}catch(e){showMessage('drawWorkspaceMsg','تعذر إزالة التسجيل: '+errorDetails(e),'error');}}
 function shuffleList(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-async function generateSelectedDraw(){try{ensureAdmin();const competitionId=$('dwCompetition').value,categoryId=$('dwCategory').value,format=$('dwFormat').value;if(!competitionId||!categoryId||!format)throw new Error('اختر المنافسة والفئة ونظام القرعة.');const {data:existing,error:exErr}=await db.from('draws').select('id').eq('competition_id',competitionId).eq('weight_category_id',categoryId);if(exErr)throw exErr;if(existing?.length)throw new Error('توجد قرعة منشأة لهذه الفئة. اعرض القرعة الحالية بدلاً من إنشاء نسخة مكررة.');const {data:entries,error}=await db.from('competition_entries').select('athlete_id,seed_number,registration_status').eq('competition_id',competitionId).eq('weight_category_id',categoryId).neq('registration_status','withdrawn');if(error)throw error;let participants=(entries||[]).filter(e=>e.registration_status==='confirmed'||e.registration_status==='registered');if(participants.length<2)throw new Error('يلزم تسجيل رياضيين اثنين على الأقل.');let bouts=[],rounds=[];if(format==='round_robin'){let pool=participants.map(x=>x.athlete_id);if(pool.length%2)pool.push(null);const n=pool.length,roundCount=n-1;for(let r=0;r<roundCount;r++){const roundName=`الجولة ${r+1}`;for(let i=0;i<n/2;i++){const a=pool[i],b=pool[n-1-i];if(a&&b)bouts.push({round_name:roundName,bout_number:bouts.length+1,blue_athlete_id:a,white_athlete_id:b});}pool=[pool[0],pool[n-1],...pool.slice(1,n-1)];}}else if(format==='direct_knockout'){const count=participants.length;if(![2,4,8,16,32].includes(count))throw new Error('الإقصاء المباشر متاح حالياً لأعداد 2 أو 4 أو 8 أو 16 أو 32 لتفادي إنشاء إعفاءات غير محسوبة.');participants=participants.sort((a,b)=>{
- const sa=Number.isFinite(Number(a.seed_number))&&a.seed_number!==null?Number(a.seed_number):Number.MAX_SAFE_INTEGER;
- const sb=Number.isFinite(Number(b.seed_number))&&b.seed_number!==null?Number(b.seed_number):Number.MAX_SAFE_INTEGER;
- return sa-sb;
- });
- const seedSlots=n=>{let order=[1,2];for(let size=4;size<=n;size*=2){order=order.flatMap(seed=>[seed,size+1-seed]);}return order;};
- const ordered=seedSlots(count).map(seed=>participants[seed-1]?.athlete_id||null);
- const roundSizes=[];let size=count/2;while(size>=1){roundSizes.push(size);size=Math.floor(size/2);}const roundNames=roundSizes.map((sz,i)=>roundSizes.length===1?'النهائي':i===0?({2:'نصف النهائي',4:'ربع النهائي',8:'دور 16',16:'دور 32'}[sz]||`الدور ${i+1}`):i===roundSizes.length-1?'النهائي':i===roundSizes.length-2?'نصف النهائي':`الدور ${i+1}`);const rowsByRound=[];let cursor=0;for(let r=0;r<roundSizes.length;r++){const rows=[];for(let j=0;j<roundSizes[r];j++){const row={round_name:roundNames[r],bout_number:bouts.length+1,blue_athlete_id:r===0?ordered[cursor++]:null,white_athlete_id:r===0?ordered[cursor++]:null};bouts.push(row);rows.push(row);}rowsByRound.push(rows);}for(let r=0;r<rowsByRound.length-1;r++){rowsByRound[r].forEach((b,i)=>{b.__next=rowsByRound[r+1][Math.floor(i/2)];b.__slot=i%2===0?'blue':'white';});}}else{throw new Error('هذا النظام موجود في قائمة أنظمة المنافسة، لكن مولّده لم يُعتمد بعد. لم يتم إنشاء أي بيانات.');}
-const {data:draw,error:drawErr}=await db.from('draws').insert({competition_id:competitionId,weight_category_id:categoryId,draw_format:format,draw_data:{format_code:format,participant_ids:participants.map(x=>x.athlete_id),generated_by:'admin_ui'}}).select('id').single();if(drawErr)throw drawErr;const insertRows=bouts.map(b=>({draw_id:draw.id,round_name:b.round_name,bout_number:b.bout_number,blue_athlete_id:b.blue_athlete_id,white_athlete_id:b.white_athlete_id,status:'scheduled'}));const {data:created,error: boutErr}=await db.from('bouts').insert(insertRows).select('id,bout_number');if(boutErr){await db.from('draws').delete().eq('id',draw.id);throw boutErr;}if(format==='direct_knockout'&&created){const idByNumber=new Map(created.map(x=>[x.bout_number,x.id]));for(let i=0;i<bouts.length;i++){const b=bouts[i];if(b.__next){const {error:uErr}=await db.from('bouts').update({next_bout_id:idByNumber.get(b.__next.bout_number),next_bout_slot:b.__slot}).eq('id',idByNumber.get(b.bout_number));if(uErr)throw uErr;}}}
-const {error:cfgErr}=await db.from('draw_configurations').upsert({competition_id:competitionId,weight_category_id:categoryId,format_code:format,participant_count:participants.length,status:'generated'},{onConflict:'competition_id,weight_category_id'});if(cfgErr)showMessage('drawWorkspaceMsg','تم إنشاء القرعة، لكن تعذر تحديث سجل الإعدادات: '+errorDetails(cfgErr),'error');else showMessage('drawWorkspaceMsg',`تم إنشاء القرعة بنجاح: ${participants.length} مشارك و${bouts.length} نزال. يمكنك الآن إسنادها للحكم من قسم إدارة الأندية في صفحة المنافسة.`,'success');await loadDrawResults();}catch(e){showMessage('drawWorkspaceMsg','لم يتم إنشاء القرعة: '+errorDetails(e),'error');}}
+async function generateSelectedDraw(){
+ try{
+  ensureAdmin();
+  const competitionId=$('dwCompetition').value,categoryId=$('dwCategory').value,format=$('dwFormat').value;
+  if(!competitionId||!categoryId||!format)throw new Error('اختر المنافسة وفئة الوزن ونظام القرعة.');
+  const {data:existing,error:exErr}=await db.from('draws').select('id').eq('competition_id',competitionId).eq('weight_category_id',categoryId);
+  if(exErr)throw exErr;if(existing?.length)throw new Error('توجد قرعة منشأة لهذه الفئة. اعرض القرعة الحالية بدلاً من إنشاء نسخة مكررة.');
+  const {data:entries,error}=await db.from('competition_entries').select('athlete_id,seed_number,registration_status').eq('competition_id',competitionId).eq('weight_category_id',categoryId).neq('registration_status','withdrawn');
+  if(error)throw error;
+  let participants=(entries||[]).filter(e=>e.registration_status==='confirmed'||e.registration_status==='registered');
+  const repechage=['quarter_final_repechage','double_repechage'].includes(format);
+  if(participants.length<2)throw new Error('يلزم تسجيل رياضيين اثنين على الأقل.');
+  let bouts=[];
+  if(format==='round_robin'){
+   let pool=participants.map(x=>x.athlete_id);if(pool.length%2)pool.push(null);const n=pool.length;
+   for(let r=0;r<n-1;r++){const roundName='الجولة '+(r+1);for(let i=0;i<n/2;i++){const a=pool[i],b=pool[n-1-i];if(a&&b)bouts.push({round_name:roundName,bout_number:bouts.length+1,blue_athlete_id:a,white_athlete_id:b});}pool=[pool[0],pool[n-1],...pool.slice(1,n-1)];}
+  }else{
+   if(!['direct_knockout','quarter_final_repechage','double_repechage'].includes(format))throw new Error('مولّد هذا النظام غير متاح بعد، ولم يتم إنشاء أي بيانات.');
+   const count=participants.length;
+   if(![2,4,8,16,32].includes(count))throw new Error('عدد المشاركين يجب أن يكون 2 أو 4 أو 8 أو 16 أو 32 دون إعفاءات.');
+   if(repechage&&count<8)throw new Error('إعادة المنافسة تتطلب 8 مشاركين على الأقل.');
+   participants=participants.sort((a,b)=>{const sa=a.seed_number==null?Number.MAX_SAFE_INTEGER:Number(a.seed_number),sb=b.seed_number==null?Number.MAX_SAFE_INTEGER:Number(b.seed_number);return sa-sb;});
+   const seedSlots=n=>{let order=[1,2];for(let size=4;size<=n;size*=2)order=order.flatMap(seed=>[seed,size+1-seed]);return order;};
+   const ordered=seedSlots(count).map(seed=>participants[seed-1]?.athlete_id||null);
+   const roundSizes=[];for(let size=count/2;size>=1;size=Math.floor(size/2))roundSizes.push(size);
+   const roundNames=roundSizes.map(sz=>sz===1?'النهائي':sz===2?'نصف النهائي':sz===4?'ربع النهائي':sz===8?'دور 16':('دور '+(sz*2)));
+   const rowsByRound=[];let cursor=0;
+   for(let r=0;r<roundSizes.length;r++){const rows=[];for(let j=0;j<roundSizes[r];j++){const row={round_name:roundNames[r],bout_number:bouts.length+1,blue_athlete_id:r===0?ordered[cursor++]:null,white_athlete_id:r===0?ordered[cursor++]:null};bouts.push(row);rows.push(row);}rowsByRound.push(rows);}
+   for(let r=0;r<rowsByRound.length-1;r++)rowsByRound[r].forEach((b,i)=>{b.__next=rowsByRound[r+1][Math.floor(i/2)];b.__slot=i%2===0?'blue':'white';});
+   if(repechage){
+    const qfIndex=rowsByRound.length-3,sfIndex=rowsByRound.length-2;
+    if(qfIndex<0||rowsByRound[qfIndex].length!==4||rowsByRound[sfIndex].length!==2)throw new Error('تعذر تكوين مسار إعادة المنافسة لهذه البنية.');
+    const qf=rowsByRound[qfIndex],sf=rowsByRound[sfIndex];
+    const rep1={round_name:'إعادة المنافسة — نصف 1',bout_number:bouts.length+1},rep2={round_name:'إعادة المنافسة — نصف 2',bout_number:bouts.length+2};
+    const bronze1={round_name:'مباراة البرونزية 1',bout_number:bouts.length+3},bronze2={round_name:'مباراة البرونزية 2',bout_number:bouts.length+4};
+    bouts.push(rep1,rep2,bronze1,bronze2);
+    qf[0].__loserNext=rep1;qf[0].__loserSlot='blue';qf[1].__loserNext=rep1;qf[1].__loserSlot='white';
+    qf[2].__loserNext=rep2;qf[2].__loserSlot='blue';qf[3].__loserNext=rep2;qf[3].__loserSlot='white';
+    rep1.__next=bronze1;rep1.__slot='blue';rep2.__next=bronze2;rep2.__slot='blue';
+    sf[0].__loserNext=bronze1;sf[0].__loserSlot='white';sf[1].__loserNext=bronze2;sf[1].__loserSlot='white';
+   }
+  }
+  const {data:draw,error:drawErr}=await db.from('draws').insert({competition_id:competitionId,weight_category_id:categoryId,draw_format:format,draw_data:{format_code:format,participant_ids:participants.map(x=>x.athlete_id),generated_by:'admin_ui',repechage_enabled:repechage}}).select('id').single();
+  if(drawErr)throw drawErr;
+  const insertRows=bouts.map(b=>({draw_id:draw.id,round_name:b.round_name,bout_number:b.bout_number,blue_athlete_id:b.blue_athlete_id||null,white_athlete_id:b.white_athlete_id||null,status:'scheduled'}));
+  const {data:created,error:boutErr}=await db.from('bouts').insert(insertRows).select('id,bout_number');
+  if(boutErr){await db.from('draws').delete().eq('id',draw.id);throw boutErr;}
+  try{
+   const idByNumber=new Map(created.map(x=>[x.bout_number,x.id]));
+   for(const b of bouts){const patch={};if(b.__next){patch.next_bout_id=idByNumber.get(b.__next.bout_number);patch.next_bout_slot=b.__slot;}if(b.__loserNext){patch.loser_next_bout_id=idByNumber.get(b.__loserNext.bout_number);patch.loser_next_bout_slot=b.__loserSlot;}if(Object.keys(patch).length){const {error:uErr}=await db.from('bouts').update(patch).eq('id',idByNumber.get(b.bout_number));if(uErr)throw uErr;}}
+  }catch(linkError){await db.from('bouts').delete().eq('draw_id',draw.id);await db.from('draws').delete().eq('id',draw.id);throw new Error('فشل ربط المسارات وتم التراجع عن الإنشاء: '+errorDetails(linkError));}
+  const {error:cfgErr}=await db.from('draw_configurations').upsert({competition_id:competitionId,weight_category_id:categoryId,format_code:format,participant_count:participants.length,status:'generated'},{onConflict:'competition_id,weight_category_id'});
+  if(cfgErr)showMessage('drawWorkspaceMsg','تم إنشاء القرعة، لكن تعذر تحديث سجل الإعدادات: '+errorDetails(cfgErr),'error');
+  else showMessage('drawWorkspaceMsg','تم إنشاء القرعة: '+participants.length+' مشارك و'+bouts.length+' نزال، مع ربط مسارات الفائزين والخاسرين.','success');
+  await loadDrawResults();
+ }catch(e){showMessage('drawWorkspaceMsg','لم يتم إنشاء القرعة: '+errorDetails(e),'error');}
+}
 async function loadDrawResults(){try{
  const comp=$('dwCompetition').value,cat=$('dwCategory').value;
  if(!comp||!cat)throw new Error('اختر المنافسة والفئة.');
@@ -2187,7 +2234,7 @@ async function loadDrawResults(){try{
  if(error)throw error;
  if(!draws?.length){$('drawResultsView').innerHTML='<div class="empty">لا توجد قرعة لهذه الفئة.</div>';return;}
  const d=draws[0];
- const {data:bouts,error:be}=await db.from('bouts').select('id,round_name,bout_number,blue_athlete_id,white_athlete_id,winner_id,status,next_bout_id,next_bout_slot').eq('draw_id',d.id).order('bout_number');
+ const {data:bouts,error:be}=await db.from('bouts').select('id,round_name,bout_number,blue_athlete_id,white_athlete_id,winner_id,status,next_bout_id,next_bout_slot,loser_next_bout_id,loser_next_bout_slot').eq('draw_id',d.id).order('bout_number');
  if(be)throw be;
  if(!bouts?.length){$('drawResultsView').innerHTML='<div class="empty">تم إنشاء سجل القرعة لكن لا توجد نزالات لعرضها.</div>';return;}
  const ids=[...new Set(bouts.flatMap(b=>[b.blue_athlete_id,b.white_athlete_id,b.winner_id]).filter(Boolean))];
