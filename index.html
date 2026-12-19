@@ -2026,6 +2026,8 @@ async function submitRefereeResult(){
   selectedRefereeBout=null;
   refereeEventsDraft=[];
   $("refereeBoutDetail").classList.add("hidden");
+  $("refereeMatchView").classList.add("hidden");
+  $("refereeListView").classList.remove("hidden");
   await loadRefereeDashboard();
  }catch(e){
   showMessage("refereeMsg","تعذر اعتماد نتيجة النزال:\n"+errorDetails(e),"error");
