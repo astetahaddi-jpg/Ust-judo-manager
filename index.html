@@ -314,7 +314,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
  </div>
 </section>
 
-<section id="usersSection" class="hidden">
+<section id="usersSection" class="admin-workspace hidden">
 <div class="section-title"><h3>إدارة المستخدمين</h3><button type="button" class="secondary" id="reloadUsersBtn">تحديث القائمة</button></div>
 <div class="panel user-form-panel">
 <h3 id="userFormTitle">إنشاء حساب جديد</h3>
@@ -343,7 +343,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 </div>
 </section>
 
-<section id="clubsSection">
+<section id="clubsSection" class="admin-workspace hidden">
 <div class="section-title"><h3>إدارة الأندية</h3><button class="secondary" id="reloadClubsBtn">تحديث القائمة</button></div>
 <div class="panel" id="clubsManagementPanel">
 <h3 id="clubFormTitle">إضافة نادٍ جديد</h3>
@@ -370,7 +370,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 <div class="note">إضافة النادي لا تنشئ حساب مدرب تلقائياً. اربط حساب المدرب بالنادي من قسم إدارة المستخدمين.</div>
 </section>
 
-<section id="competitionsSection" class="hidden">
+<section id="competitionsSection" class="admin-workspace hidden">
 <div class="section-title"><h3>إدارة المنافسات</h3><button type="button" class="secondary" id="reloadCompetitionsBtn">تحديث القائمة</button></div>
 <div class="panel">
 <h3 id="competitionFormTitle">إنشاء منافسة جديدة</h3>
@@ -430,7 +430,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 <div class="note">إنشاء المنافسة لا ينشئ القرعة تلقائياً. لم يتم تفعيل القرعة والنتائج حتى لا تُنفّذ عمليات غير متوافقة مع قواعد المنافسة.</div>
 </section>
 
-<section id="filesSection" class="hidden">
+<section id="filesSection" class="admin-workspace hidden">
 <div class="section-title"><h3>إدارة ملفات الأندية</h3><button type="button" class="secondary" id="reloadFilesBtn">تحديث الملفات</button></div>
 <div class="panel">
 <div class="file-toolbar">
@@ -911,7 +911,7 @@ function showFileSelectionMessage(){
 async function openFiles(){
  try{
   ensureFileAccess();
-
+  if(currentProfile.role==="admin")hideAdminWorkspaces();
   $("filesSection").classList.remove("hidden");
   $("fileClubWrap").classList.toggle("hidden",currentProfile.role==="coach");
 
@@ -1368,6 +1368,7 @@ $("reloadUsersBtn").addEventListener("click",loadUsers);
 async function openUsers(){
  try{
   ensureAdmin();
+  hideAdminWorkspaces();
   $("usersSection").classList.remove("hidden");
   await loadClubs();
   resetUserForm();
@@ -1572,6 +1573,7 @@ $("reloadCompetitionsBtn").addEventListener("click",async()=>{
 async function openCompetitions(){
  try{
   ensureAdmin();
+  hideAdminWorkspaces();
   $("competitionsSection").classList.remove("hidden");
   resetCompetitionForm();
   await loadCompetitionRulesets();
@@ -2439,6 +2441,8 @@ function bindCard(id,fn){
 }
 
 bindCard("openClubsBtn",async()=>{
+ hideAdminWorkspaces();
+ $("clubsSection").classList.remove("hidden");
  $("clubsSection").scrollIntoView({behavior:"smooth"});
  await loadClubs();
 });
