@@ -279,7 +279,9 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
  <div><label for="directAthleteGender">الجنس *</label><select id="directAthleteGender"><option value="male">ذكر</option><option value="female">أنثى</option></select></div>
  <div><label for="directAthleteBirth">تاريخ الميلاد *</label><input id="directAthleteBirth" type="date" required></div>
  <div><label for="directAthleteClub">النادي</label><select id="directAthleteClub"><option value="">بدون نادٍ</option></select></div>
- </div><div class="form-actions"><button type="submit">حفظ في قائمة الرياضيين</button></div><div id="directAthleteMsg" class="message"></div></form>
+ <div><label for="directAthleteCompetition">المنافسة *</label><select id="directAthleteCompetition" required><option value="">اختر المنافسة</option></select></div>
+ <div><label for="directAthleteCategory">الفئة العمرية والوزن والجنس *</label><select id="directAthleteCategory" required><option value="">اختر المنافسة أولاً</option></select></div>
+ </div><div class="form-actions"><button type="submit">حفظ الرياضي وتسجيله في المنافسة</button></div><div id="directAthleteMsg" class="message"></div></form>
  <div class="section-title"><h3>الرياضيون المضافون مباشرة</h3><span class="badge" id="directAthletesCount">0 رياضي</span></div><div id="directAthletesList" class="workspace-list"><div class="empty">جارٍ التحميل...</div></div></div>
 </details>
 </section>
@@ -2260,7 +2262,45 @@ async function loadAdminAthletesWorkspace(){try{ensureAdmin();
  else $('directAthletesList').innerHTML='<div class="empty">لا توجد إضافات مباشرة حتى الآن.</div>';
  }catch(e){showMessage('directAthleteMsg','تعذر تحميل قسم الرياضيين: '+errorDetails(e),'error');}}
 async function reviewCoachRequest(id,action){try{ensureAdmin();const {error}=await db.rpc('admin_review_coach_entry_request',{p_request_id:id,p_action:action});if(error)throw error;showMessage('directAthleteMsg',action==='approve'?'تمت الموافقة وإدراج الرياضي في المنافسة.':'تم رفض الطلب.','success');await loadAdminAthletesWorkspace();}catch(e){showMessage('directAthleteMsg','تعذر تنفيذ القرار: '+errorDetails(e),'error');}}
-async function addDirectAthlete(ev){ev.preventDefault();try{ensureAdmin();const payload={first_name:$('directAthleteFirst').value.trim(),last_name:$('directAthleteLast').value.trim(),gender:$('directAthleteGender').value,birth_date:$('directAthleteBirth').value,club_id:$('directAthleteClub').value||null,nationality:'Algeria',active:true,registration_source:'direct'};if(!payload.first_name||!payload.last_name||!payload.birth_date)throw new Error('أكمل البيانات الإلزامية.');const {error}=await db.from('athletes').insert(payload);if(error)throw error;$('directAthleteForm').reset();showMessage('directAthleteMsg','تمت إضافة الرياضي إلى قائمة «إضافة مباشرة».','success');await loadAdminAthletesWorkspace();}catch(e){showMessage('directAthleteMsg','تعذر حفظ الرياضي: '+errorDetails(e),'error');}}
+function refreshDirectAthleteCategories(){
+ const competition=drawCompetitionsCache.find(x=>String(x.id)===$('directAthleteCompetition').value);
+ const select=$('directAthleteCategory'),previous=select.value;
+ if(!competition){select.innerHTML='<option value="">اختر المنافسة أولاً</option>';return;}
+ const categories=weightCategoriesCache.filter(x=>Number(x.season_year)===Number(competition.season_year));
+ select.innerHTML='<option value="">اختر الفئة العمرية والوزن والجنس</option>'+categories.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(ageLabel(x.age_category))+' · '+(x.gender==='male'?'ذكور':'إناث')+' · '+(x.is_heavyweight?'وزن مفتوح':escapeHTML(x.weight_limit)+' كغ')+'</option>').join('');
+ if(categories.some(x=>String(x.id)===String(previous)))select.value=previous;
+}
+async function addDirectAthlete(ev){
+ ev.preventDefault();
+ const submit=$('directAthleteForm').querySelector('button[type="submit"]');
+ try{
+  ensureAdmin();
+  const competitionId=$('directAthleteCompetition').value,categoryId=$('directAthleteCategory').value;
+  const competition=drawCompetitionsCache.find(x=>String(x.id)===String(competitionId));
+  const category=weightCategoriesCache.find(x=>String(x.id)===String(categoryId));
+  const payload={first_name:$('directAthleteFirst').value.trim(),last_name:$('directAthleteLast').value.trim(),gender:$('directAthleteGender').value,birth_date:$('directAthleteBirth').value,club_id:$('directAthleteClub').value||null,nationality:'Algeria',active:true,registration_source:'direct'};
+  if(!payload.first_name||!payload.last_name||!payload.birth_date||!competition||!category)throw new Error('أكمل بيانات الرياضي واختر المنافسة والفئة الوزنية.');
+  if(Number(category.season_year)!==Number(competition.season_year))throw new Error('الفئة الوزنية لا تتبع موسم المنافسة المختارة.');
+  if(category.gender!==payload.gender)throw new Error('جنس الرياضي لا يطابق جنس الفئة الوزنية المختارة.');
+  const birthYear=Number(payload.birth_date.slice(0,4));
+  if((category.birth_year_min&&birthYear<Number(category.birth_year_min))||(category.birth_year_max&&birthYear>Number(category.birth_year_max)))throw new Error('سنة ميلاد الرياضي لا توافق الفئة العمرية المختارة.');
+  submit.disabled=true;
+  const created=await db.from('athletes').insert(payload).select('id').single();
+  if(created.error)throw created.error;
+  const entry=await db.from('competition_entries').insert({competition_id:competitionId,athlete_id:created.data.id,weight_category_id:categoryId,age_category:category.age_category,registration_status:'registered'});
+  if(entry.error)throw new Error('تم إنشاء ملف الرياضي، لكن تعذر تسجيله في المنافسة: '+errorDetails(entry.error)+'. احتفظ بملف الرياضي ولا تعِد إضافته؛ يمكن إكمال التسجيل بعد إصلاح السبب.');
+  $('directAthleteForm').reset();
+  $('directAthleteClub').innerHTML='<option value="">بدون نادٍ</option>'+allClubsCache.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');
+  refreshDirectAthleteCategories();
+  showMessage('directAthleteMsg','تمت إضافة الرياضي وتسجيله مباشرة في المنافسة والفئة المختارة.','success');
+  await loadAdminAthletesWorkspace();
+  await loadDrawWorkspaceLists();
+  $('drawCenterCompetition').value=competitionId;
+  $('athleteDirectoryCompetition').value=competitionId;
+  await Promise.all([loadDrawCenter(),loadAthleteDirectory()]);
+ }catch(e){showMessage('directAthleteMsg','تعذر إكمال الإضافة: '+errorDetails(e),'error');}
+ finally{submit.disabled=false;}
+}
 async function openDrawWorkspace(){try{ensureAdmin();hideAdminWorkspaces();$('drawsSection').classList.remove('hidden');const legacy=document.querySelector('#drawsSection .draw-legacy');legacy.classList.add('hidden');legacy.classList.remove('active');$('drawCenterDetail').classList.add('hidden');$('drawCenterView').classList.remove('hidden');await loadDrawWorkspaceLists();$('drawsSection').scrollIntoView({behavior:'smooth'});await loadDrawCenter();}catch(e){showMessage('drawCenterMessage',errorDetails(e),'error');}}
 async function loadDrawWorkspaceLists(){
  try{
@@ -2281,7 +2321,8 @@ async function loadDrawWorkspaceLists(){
   weightCategoriesCache=weightResult.error?[]:(weightResult.data||[]);
   drawAthletesCache=athleteResult.error?[]:(athleteResult.data||[]);
   const options='<option value="">اختر المنافسة</option>'+drawCompetitionsCache.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+' — '+escapeHTML(x.season_year)+'</option>').join('');
-  ['athleteDirectoryCompetition','drawCenterCompetition','dwCompetition'].forEach(id=>{if($(id))$(id).innerHTML=options;});
+  ['athleteDirectoryCompetition','drawCenterCompetition','dwCompetition','directAthleteCompetition'].forEach(id=>{if($(id))$(id).innerHTML=options;});
+  refreshDirectAthleteCategories();
   const [entryResult]=await Promise.all([
    drawCompetitionsCache.length?db.from('competition_entries').select('competition_id,registration_status,weight_category_id').in('competition_id',drawCompetitionsCache.map(x=>x.id)):Promise.resolve({data:[],error:null})
   ]);
@@ -2542,6 +2583,8 @@ $('reloadAthletesAdminBtn').onclick=async()=>{await loadAthleteDirectory();await
 $('athleteDirectoryCompetition').onchange=loadAthleteDirectory;
 $('drawCenterCompetition').onchange=loadDrawCenter;
 $('directAthleteForm').addEventListener('submit',addDirectAthlete);
+$('directAthleteCompetition').onchange=refreshDirectAthleteCategories;
+$('directAthleteGender').onchange=refreshDirectAthleteCategories;
 $('directAthleteClub').innerHTML='<option value="">بدون نادٍ</option>'+allClubsCache.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');
 
 /* =====================================================
