@@ -265,7 +265,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
  <div class="workspace-toolbar"><div class="wide"><label for="athleteDirectoryCompetition">المنافسة</label><select id="athleteDirectoryCompetition"><option value="">اختر المنافسة</option></select></div></div>
  <div id="athleteDirectoryView"><div class="empty">اختر المنافسة لعرض الرياضيين المسجلين.</div></div>
  <details class="workspace-section"><summary>طلبات المدربين والإضافة المباشرة</summary>
- <div class="section-title"><div><h3>إدارة الرياضيين</h3><div class="subtitle">طلبات تسجيل المدربين والإضافات المباشرة من المدير العام.</div></div><button type="button" class="secondary" id="reloadAthletesAdminBtn">تحديث</button></div>
+ <div class="section-title"><div><h3>إدارة الرياضيين</h3><div class="subtitle">طلبات تسجيل المدربين والإضافات المباشرة من المدير العام.</div></div><button type="button" class="secondary" id="reloadAthletesDetailsBtn">تحديث</button></div>
  <div class="workspace-section"><div class="section-title"><h3>طلبات تسجيل المدربين</h3><span class="badge" id="coachRequestsCount">0 طلب</span></div><div id="coachRequestsList" class="workspace-list"><div class="empty">جارٍ تحميل الطلبات...</div></div></div>
  <div class="workspace-section"><div class="section-title"><h3>إضافة مباشرة</h3><span class="badge">بواسطة المدير العام</span></div>
  <form id="directAthleteForm" class="panel"><div class="form-grid">
@@ -285,7 +285,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
  <div id="drawCenterDetail" class="hidden"></div>
  <div id="drawCenterMessage" class="message"></div>
  <div class="draw-legacy hidden">
- <div class="section-title"><div><h3>إدارة القرعة والنتائج</h3><div class="subtitle">اختر المنافسة والفئة، راجع المسجلين، ثم أنشئ القرعة وأرسلها للحكم.</div></div><button type="button" class="secondary" id="reloadDrawWorkspaceBtn">تحديث</button></div>
+ <div class="section-title"><div><h3>إدارة القرعة والنتائج</h3><div class="subtitle">اختر المنافسة والفئة، راجع المسجلين، ثم أنشئ القرعة وأرسلها للحكم.</div></div><button type="button" class="secondary" id="reloadLegacyDrawWorkspaceBtn">تحديث</button></div>
  <div class="workspace-toolbar">
   <div><label for="dwCompetition">المنافسة *</label><select id="dwCompetition"><option value="">اختر المنافسة</option></select></div>
   <div><label for="dwCategory">فئة الوزن *</label><select id="dwCategory"><option value="">اختر الفئة</option></select></div>
@@ -308,7 +308,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
   <div class="section-title"><h3>إسناد القرعات إلى الحكام</h3><button type="button" class="secondary" id="reloadWorkspaceAssignmentsBtn">تحديث الإسناد</button></div>
   <div class="note">تظهر هنا قرعات المنافسة المختارة. لا تظهر للحكم إلا بعد إرسالها صراحةً.</div>
   <div id="workspaceDrawAssignments"><div class="empty">اختر المنافسة لتحميل القرعات.</div></div>
-  <div id="workspaceDrawAssignMsg" class="message"></div>
+  <div id="legacyWorkspaceDrawAssignMsg" class="message"></div>
  </div>
  <div class="note">الأنظمة المدعومة آلياً: الدوري من دور واحد، الإقصاء المباشر، والإقصاء مع إعادة المنافسة بعد ربع النهائي. نظام الإعادة المزدوجة غير مفعّل حتى تكتمل خوارزميته المستقلة. تتطلب قرعة إعادة المنافسة 8 أو 16 أو 32 مشاركاً، وتُنشئ مسارين للاستدراك ومباراتين للبرونزية.</div>
  </div>
@@ -2453,7 +2453,7 @@ bindCard("openFilesBtn",openFiles);
 
 bindCard("openDrawsBtn",openDrawWorkspace);
 bindCard("openAthletesBtn",openAthletesWorkspace);
-$('reloadAthletesAdminBtn').onclick=async()=>{await loadAthleteDirectory();await loadAdminAthletesWorkspace();};
+$('reloadAthletesAdminBtn').onclick=async()=>{await loadAthleteDirectory();await loadAdminAthletesWorkspace();};$('reloadAthletesDetailsBtn').onclick=loadAdminAthletesWorkspace;
 $('athleteDirectoryCompetition').onchange=loadAthleteDirectory;
 $('drawCenterCompetition').onchange=loadDrawCenter;
 $('directAthleteForm').addEventListener('submit',addDirectAthlete);
