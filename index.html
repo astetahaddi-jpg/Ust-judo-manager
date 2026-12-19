@@ -131,6 +131,8 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 .draw-board-legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 12px;color:var(--muted);font-size:11px}.draw-board-legend span{display:flex;align-items:center;gap:6px}.draw-board-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-blue{background:#2785d8}.legend-white{background:#d8e2ed}.legend-winner{background:#38b77c}
 @media(max-width:600px){.draw-round{width:220px;min-width:220px}.draw-bracket{gap:22px}.draw-athlete{font-size:12px}}
  
+/* Keep category/weight configuration out of the admin menu; preserve its database data. */
+#weightsSection{display:none!important}
 /* Modern age/weight navigation */
 #drawsSection .draw-legacy{display:none!important}
 #drawsSection>.workspace-section,#drawsSection>.workspace-toolbar:not(:first-of-type){display:none!important}
@@ -628,26 +630,33 @@ async function showApp(user){
  $("roleBadge").textContent=roleName(currentProfile.role);
  ["adminView","coachView","refereeView","unknownRoleView"].forEach(id=>$(id).classList.add("hidden"));
 
- if(currentProfile.role==="admin"){
-  $("dashboardTitle").textContent="لوحة المدير العام";
-  $("adminView").classList.remove("hidden");
-  await loadAdminDashboard();
-  await loadClubs();
-  return;
+ try{
+  if(currentProfile.role==="admin"){
+   $("dashboardTitle").textContent="لوحة المدير العام";
+   $("adminView").classList.remove("hidden");
+   await loadAdminDashboard();
+   await loadClubs();
+   return;
+  }
+  if(currentProfile.role==="coach"){
+   $("dashboardTitle").textContent="لوحة المدرب";
+   $("coachView").classList.remove("hidden");
+   await loadCoachRegistration();
+   return;
+  }
+  if(currentProfile.role==="referee"){
+   $("dashboardTitle").textContent="لوحة التحكيم";
+   $("refereeView").classList.remove("hidden");
+   await loadRefereeDashboard();
+   return;
+  }
+  $("unknownRoleView").classList.remove("hidden");
+ }catch(e){
+  const message="تم تسجيل الدخول، لكن تعذر تحميل بعض بيانات لوحة التحكم: "+errorDetails(e);
+  const target=currentProfile.role==="admin"?"adminMsg":currentProfile.role==="coach"?"coachRegistrationMsg":"refereeMsg";
+  if($(target))$(target).textContent=message;
+  console.error("Dashboard loading error:",e);
  }
- if(currentProfile.role==="coach"){
-  $("dashboardTitle").textContent="لوحة المدرب";
-  $("coachView").classList.remove("hidden");
-  await loadCoachRegistration();
-  return;
- }
- if(currentProfile.role==="referee"){
-  $("dashboardTitle").textContent="لوحة التحكيم";
-  $("refereeView").classList.remove("hidden");
-  await loadRefereeDashboard();
-  return;
- }
- $("unknownRoleView").classList.remove("hidden");
 }
 
 async function countRows(table){
@@ -2111,13 +2120,16 @@ async function deleteWeightCategory(id){if(!confirm('حذف هذا الوزن؟ 
 $('weightCategoryForm').addEventListener('submit',async ev=>{ev.preventDefault();try{ensureAdmin();const season=Number($('wcSeason').value),heavy=$('wcHeavy').value==='true',weight=$('wcWeight').value===''?null:Number($('wcWeight').value),min=$('wcBirthMin').value===''?null:Number($('wcBirthMin').value),max=$('wcBirthMax').value===''?null:Number($('wcBirthMax').value);if(!Number.isInteger(season)||season<2000||season>2100)throw new Error('سنة الموسم غير صحيحة.');if(!heavy&&(!weight||weight<=0))throw new Error('أدخل حد الوزن أو اختر الوزن المفتوح.');if(min&&max&&min>max)throw new Error('نطاق سنوات الميلاد غير صحيح.');const payload={season_year:season,age_category:$('wcAge').value,gender:$('wcGender').value,weight_limit:heavy?null:weight,is_heavyweight:heavy,birth_year_min:min,birth_year_max:max};const q=editingWeightCategoryId?db.from('weight_categories').update(payload).eq('id',editingWeightCategoryId):db.from('weight_categories').insert(payload);const {error}=await q;if(error)throw error;showMessage('weightsMsg',editingWeightCategoryId?'تم تعديل الفئة/الوزن.':'تمت إضافة الفئة/الوزن.','success');resetWeightCategoryForm();$('weightsSeasonFilter').value=season;await loadWeightCategories();}catch(e){showMessage('weightsMsg','تعذر الحفظ: '+errorDetails(e),'error');}});
 $('cancelWeightEditBtn').onclick=resetWeightCategoryForm;$('reloadWeightsBtn').onclick=loadWeightCategories;$('weightsSeasonFilter').onchange=loadWeightCategories;$('weightsAgeFilter').onchange=loadWeightCategories;$('weightsGenderFilter').onchange=loadWeightCategories;
 
+function isApprovedCompetitionEntry(status){
+ return status===null||status===undefined||status===""||status==="confirmed"||status==="registered";
+}
 let athleteDirectoryEntries=[],athleteDirectoryAthletes=[],drawCenterEntries=[],drawCenterDraws=[];
 function groupByAge(rows){const m=new Map();rows.forEach(x=>{const k=x.age_category||'غير محددة';if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]));}
 async function loadAthleteDirectory(){
  const comp=$('athleteDirectoryCompetition').value,box=$('athleteDirectoryView');if(!comp){box.innerHTML='<div class="empty">اختر المنافسة لعرض الرياضيين المسجلين.</div>';return;}
  try{
   const e=await db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp);if(e.error)throw e.error;
-  athleteDirectoryEntries=(e.data||[]).filter(x=>(x.registration_status||'')!=='withdrawn');
+  athleteDirectoryEntries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status));
   const aids=[...new Set(athleteDirectoryEntries.map(x=>x.athlete_id))],cids=[...new Set(athleteDirectoryEntries.map(x=>x.weight_category_id))];
   const [a,c]=await Promise.all([aids.length?db.from('athletes').select('id,first_name,last_name,gender,birth_date,club_id').in('id',aids):Promise.resolve({data:[],error:null}),cids.length?db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',cids):Promise.resolve({data:[],error:null})]);
   if(a.error)throw a.error;if(c.error)throw c.error;athleteDirectoryAthletes=a.data||[];const am=new Map(athleteDirectoryAthletes.map(x=>[x.id,x])),cm=new Map((c.data||[]).map(x=>[x.id,x]));
@@ -2132,7 +2144,7 @@ async function loadDrawCenter(){
  try{
   const [e,d]=await Promise.all([db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false})]);
   if(e.error)throw e.error;if(d.error)throw d.error;
-  drawCenterEntries=(e.data||[]).filter(x=>(x.registration_status||'')!=='withdrawn');drawCenterDraws=d.data||[];
+  drawCenterEntries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status));drawCenterDraws=d.data||[];
   const catIds=[...new Set(drawCenterEntries.map(x=>x.weight_category_id).filter(Boolean))];let cats=[];
   if(catIds.length){const c=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',catIds);if(c.error)throw c.error;cats=c.data||[];}
   const catMap=new Map(cats.map(x=>[x.id,x])),byAge=new Map();drawCenterEntries.forEach(x=>{const c=catMap.get(x.weight_category_id);if(!c)return;if(!byAge.has(c.age_category))byAge.set(c.age_category,[]);byAge.get(c.age_category).push({entry:x,cat:c});});
