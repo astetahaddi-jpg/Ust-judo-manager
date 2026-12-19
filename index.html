@@ -2123,7 +2123,7 @@ async function loadDrawWorkspaceLists(){
   $('dwFormat').innerHTML='<option value="">اختر النظام</option>'+drawFormatsCache.map(x=>`<option value="${escapeHTML(x.format_code)}">${escapeHTML(formatLabels[x.format_code]||x.format_name)}</option>`).join('');
   if(oldFormat&&drawFormatsCache.some(x=>x.format_code===oldFormat))$('dwFormat').value=oldFormat;
   refreshDrawCategoryOptions(oldCategory);
-  $('dwAthlete').innerHTML='<option value="">اختر الرياضي</option>'+drawAthletesCache.map(a=>`<option value="${escapeHTML(a.id)}">${escapeHTML([a.first_name,a.last_name].filter(Boolean).join(' '))}${a.gender?' — '+(a.gender==='male'?'ذكر':'أنثى'):''}</option>`).join('');
+  await refreshDrawAthleteOptions();
   selectedCompetitionId=$('dwCompetition').value||null;
   selectedCompetition=drawCompetitionsCache.find(x=>x.id===selectedCompetitionId)||null;
   if(selectedCompetitionId){
@@ -2144,12 +2144,32 @@ function refreshDrawCategoryOptions(preferredId=''){
  $('dwCategory').innerHTML='<option value="">اختر الفئة</option>'+cats.map(w=>`<option value="${escapeHTML(w.id)}">${escapeHTML(ageLabel(w.age_category))} · ${w.gender==='male'?'ذكور':'إناث'} · ${w.is_heavyweight?'مفتوح':w.weight_limit+' كغ'} · ${w.season_year}</option>`).join('');
  if(preferredId&&cats.some(x=>x.id===preferredId))$('dwCategory').value=preferredId;
 }
+async function refreshDrawAthleteOptions(){
+ const comp=$('dwCompetition').value;
+ const cat=$('dwCategory').value;
+ const wc=weightCategoriesCache.find(x=>x.id===cat);
+ if(!comp){$('dwAthlete').innerHTML='<option value="">اختر المنافسة أولاً</option>';return;}
+ const {data:registered,error}=await db.from('competition_entries').select('athlete_id').eq('competition_id',comp);
+ if(error)throw error;
+ const already=new Set((registered||[]).map(x=>String(x.athlete_id)));
+ const available=drawAthletesCache.filter(a=>{
+  if(already.has(String(a.id)))return false;
+  if(wc&&a.gender&&a.gender!==wc.gender)return false;
+  if(wc?.birth_year_min&&wc?.birth_year_max&&a.birth_date){
+   const y=Number(a.birth_date.slice(0,4));
+   if(y<wc.birth_year_min||y>wc.birth_year_max)return false;
+  }
+  return true;
+ });
+ $('dwAthlete').innerHTML='<option value="">'+(available.length?'اختر الرياضي':'لا يوجد رياضيون متاحون لهذه المنافسة')+'</option>'+available.map(a=>`<option value="${escapeHTML(a.id)}">${escapeHTML([a.first_name,a.last_name].filter(Boolean).join(' '))}${a.gender?' — '+(a.gender==='male'?'ذكر':'أنثى'):''}</option>`).join('');
+}
 async function loadDrawParticipants(){
  try{
   const comp=$('dwCompetition').value,cat=$('dwCategory').value;
   if(!comp||!cat){$('dwParticipants').innerHTML='<div class="empty">اختر المنافسة والفئة.</div>';return;}
   const {data,error}=await db.from('competition_entries').select('id,athlete_id,weight_category_id,actual_weight,seed_number,registration_status,age_category').eq('competition_id',comp).eq('weight_category_id',cat).neq('registration_status','withdrawn');
   if(error)throw error;drawEntriesCache=data||[];
+  await refreshDrawAthleteOptions();
   const athleteMap=new Map(drawAthletesCache.map(a=>[a.id,a]));
   const male=drawEntriesCache.filter(e=>athleteMap.get(e.athlete_id)?.gender==='male').length;
   const female=drawEntriesCache.filter(e=>athleteMap.get(e.athlete_id)?.gender==='female').length;
@@ -2260,8 +2280,9 @@ $('dwCompetition').onchange=async()=>{
   $('workspaceDrawAssignments').innerHTML='<div class="empty">اختر المنافسة لتحميل القرعات.</div>';
   return;
  }
+ await refreshDrawAthleteOptions();
  await Promise.all([loadDrawParticipants(),loadDrawResults(),loadAdminDrawAssignments()]);
-};$('dwCategory').onchange=()=>{loadDrawParticipants();loadDrawResults();};$('exportDrawParticipantsBtn').onclick=exportDrawParticipantsExcel;$('addDrawAthleteBtn').onclick=addDrawParticipant;$('generateDrawBtn').onclick=generateSelectedDraw;$('loadDrawResultsBtn').onclick=loadDrawResults;$('reloadDrawWorkspaceBtn').onclick=loadDrawWorkspaceLists;$('reloadWorkspaceAssignmentsBtn').onclick=loadAdminDrawAssignments;
+};$('dwCategory').onchange=async()=>{await refreshDrawAthleteOptions();await Promise.all([loadDrawParticipants(),loadDrawResults()]);};$('exportDrawParticipantsBtn').onclick=exportDrawParticipantsExcel;$('addDrawAthleteBtn').onclick=addDrawParticipant;$('generateDrawBtn').onclick=generateSelectedDraw;$('loadDrawResultsBtn').onclick=loadDrawResults;$('reloadDrawWorkspaceBtn').onclick=loadDrawWorkspaceLists;$('reloadWorkspaceAssignmentsBtn').onclick=loadAdminDrawAssignments;
 $('toggleManualAthleteBtn').onclick=()=>{ensureAdmin();$('manualAthleteForm').classList.toggle('hidden');$('manualAthleteClub').innerHTML='<option value="">اختر النادي</option>'+allClubsCache.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');};$('cancelManualAthleteBtn').onclick=()=>$('manualAthleteForm').classList.add('hidden');$('manualAthleteForm').addEventListener('submit',addManualAthleteToDraw);$('coachCompetition').onchange=renderCoachCategories;$('coachCategory').onchange=renderCoachAthleteChoices;$('sendCoachEntriesBtn').onclick=sendCoachEntries;$('reloadCoachRegistrationBtn').onclick=loadCoachRegistration;
 
 /* =====================================================
