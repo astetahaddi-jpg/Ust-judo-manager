@@ -2149,66 +2149,89 @@ async function loadAthleteDirectory(){
  }catch(err){box.innerHTML='<div class="empty">تعذر تحميل الرياضيين: '+escapeHTML(errorDetails(err))+'</div>';}
 }
 async function loadDrawCenter(){
- const comp=$('drawCenterCompetition').value,box=$('drawCenterView');$('drawCenterDetail').classList.add('hidden');
+ const comp=$('drawCenterCompetition').value,box=$('drawCenterView');
+ $('drawCenterDetail').classList.add('hidden');
  if(!comp){box.innerHTML='<div class="empty">اختر المنافسة لعرض الفئات المسجل فيها رياضيون.</div>';return;}
+ box.innerHTML='<div class="empty">جارٍ تحميل الفئات المسجلة...</div>';
  try{
-  const [e,d]=await Promise.all([db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false})]);
+  const [e,d]=await Promise.all([
+   db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),
+   db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false})
+  ]);
   if(e.error)throw e.error;if(d.error)throw d.error;
-  drawCenterEntries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status));drawCenterDraws=d.data||[];
-  const catIds=[...new Set(drawCenterEntries.map(x=>x.weight_category_id).filter(Boolean))];let cats=[];
-  if(catIds.length){const c=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',catIds);if(c.error)throw c.error;cats=c.data||[];}
-  const catMap=new Map(cats.map(x=>[x.id,x])),byAge=new Map();drawCenterEntries.forEach(x=>{const c=catMap.get(x.weight_category_id);if(!c)return;if(!byAge.has(c.age_category))byAge.set(c.age_category,[]);byAge.get(c.age_category).push({entry:x,cat:c});});
-  box.innerHTML=byAge.size?[...byAge.entries()].map(([age,items])=>'<button class="directory-age-button draw-age-open" data-age="'+escapeHTML(age)+'"><span>🏅 '+escapeHTML(ageLabel(age))+'</span><span class="count">'+items.length+' مشارك</span></button>').join(''):'<div class="empty">لا توجد فئات تضم رياضيين مسجلين في هذه المنافسة.</div>';
-  box.querySelectorAll('.draw-age-open').forEach(b=>b.onclick=()=>renderDrawAge(b.dataset.age,byAge.get(b.dataset.age)||[],catMap,comp));
- }catch(err){box.innerHTML='<div class="empty">تعذر تحميل فئات القرعة: '+escapeHTML(errorDetails(err))+'</div>';}
+  drawCenterEntries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status)&&x.weight_category_id);
+  drawCenterDraws=d.data||[];
+  const catIds=[...new Set(drawCenterEntries.map(x=>x.weight_category_id))];
+  let cats=[];
+  if(catIds.length){
+   const c=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',catIds);
+   if(c.error)throw c.error;
+   cats=c.data||[];
+  }
+  const catMap=new Map(cats.map(x=>[String(x.id),x]));
+  const byAge=new Map();
+  drawCenterEntries.forEach(entry=>{
+   const cat=catMap.get(String(entry.weight_category_id));
+   if(!cat)return;
+   const age=cat.age_category||'غير محددة';
+   if(!byAge.has(age))byAge.set(age,new Map());
+   const byWeight=byAge.get(age);
+   const key=String(cat.id);
+   if(!byWeight.has(key))byWeight.set(key,{cat,entries:[]});
+   byWeight.get(key).entries.push(entry);
+  });
+  if(!byAge.size){
+   box.innerHTML='<div class="empty">لا توجد فئات وزنية تضم رياضيين مسجلين في هذه المنافسة.</div>';
+   return;
+  }
+  box.innerHTML=[...byAge.entries()].map(([age,weights])=>
+   '<section class="draw-age-group"><div class="section-title"><h3>🏅 '+escapeHTML(ageLabel(age))+'</h3><span class="count">'+[...weights.values()].reduce((n,x)=>n+x.entries.length,0)+' مشارك</span></div><div class="weight-nav-grid">'+[...weights.entries()].map(([id,item])=>{
+    const c=item.cat;
+    const draw=drawCenterDraws.find(x=>String(x.weight_category_id)===String(id));
+    const sex=c.gender==='female'?'female':'male';
+    const weight=c.is_heavyweight?'وزن مفتوح':(c.weight_limit??'—')+' كغ';
+    return '<div class="weight-nav-card '+sex+'"><strong><span class="gender-chip '+sex+'">'+(sex==='female'?'♀ إناث':'♂ ذكور')+'</span>　'+escapeHTML(weight)+'</strong><small>'+item.entries.length+' مشارك مسجل</small><p><span class="draw-state '+(draw?'done':'wait')+'">'+(draw?'✓ القرعة أُجريت':'◷ لم تُجرَ القرعة')+'</span></p><button type="button" class="weight-action" data-category="'+escapeHTML(id)+'" data-draw="'+(draw?.id||'')+'">'+(draw?'فتح القرعة المحفوظة':'إجراء القرعة')+'</button></div>';
+   }).join('')+'</div></section>'
+  ).join('');
+  box.querySelectorAll('.weight-action').forEach(b=>b.onclick=()=>openDrawCenterCategory(b.dataset.category,b.dataset.draw,comp));
+ }catch(err){
+  box.innerHTML='<div class="empty">تعذر تحميل فئات القرعة: '+escapeHTML(errorDetails(err))+'</div>';
+ }
 }
-async function renderDrawAge(age,items,catMap,comp){
- const detail=$('drawCenterDetail'),view=$('drawCenterView');
- const weights=new Map();
- items.forEach(x=>{if(!weights.has(x.cat.id))weights.set(x.cat.id,[]);weights.get(x.cat.id).push(x);});
- detail.classList.add('hidden');
- view.classList.remove('hidden');
- view.innerHTML='<button class="secondary nav-back" id="drawAgeBack">← العودة إلى الفئات العمرية</button><h3>'+escapeHTML(ageLabel(age))+'</h3><div class="weight-nav-grid">'+[...weights.entries()].map(([id,list])=>{
-  const c=list[0].cat,draw=drawCenterDraws.find(d=>String(d.weight_category_id)===String(id)),sex=c.gender==='female'?'female':'male';
-  return '<div class="weight-nav-card '+sex+'"><strong><span class="gender-chip '+sex+'">'+(sex==='female'?'♀ إناث':'♂ ذكور')+'</span>　'+(c.is_heavyweight?'وزن مفتوح':c.weight_limit+' كغ')+'</strong><small>'+list.length+' مشارك مسجل</small><p><span class="draw-state '+(draw?'done':'wait')+'">'+(draw?'✓ القرعة أُجريت':'◷ لم تُجرَ القرعة')+'</span></p><button class="weight-action" data-category="'+escapeHTML(id)+'" data-draw="'+(draw?.id||'')+'">'+(draw?'فتح القرعة المحفوظة':'إجراء القرعة')+'</button></div>';
- }).join('')+'</div>';
- $('drawAgeBack').onclick=()=>loadDrawCenter();
- view.querySelectorAll('.weight-action').forEach(b=>b.onclick=async()=>{
-  try{
-   const categoryId=b.dataset.category,drawId=b.dataset.draw;
-   $('dwCompetition').value=comp;
-   selectedCompetitionId=comp;
-   selectedCompetition=drawCompetitionsCache.find(x=>String(x.id)===String(comp))||null;
-   refreshDrawCategoryOptions(categoryId);
-   $('dwCategory').value=categoryId;
-   const legacy=document.querySelector('#drawsSection .draw-legacy');
-   legacy.classList.remove('hidden');
-   legacy.classList.add('active');
-   view.classList.add('hidden');
-   detail.classList.add('hidden');
-   if(!$('drawBackToCategories')){
-    const back=document.createElement('button');
-    back.type='button';back.id='drawBackToCategories';back.className='secondary nav-back';
-    back.textContent='← العودة إلى الفئات';
-    legacy.prepend(back);
-    back.onclick=()=>{legacy.classList.add('hidden');legacy.classList.remove('active');view.classList.remove('hidden');loadDrawCenter();};
-   }
-   if(!drawId){
-    const formats=drawFormatsCache;
-    const suggested=formats.find(f=>['direct_knockout','round_robin','quarter_final_repechage'].includes(f.format_code));
-    $('dwFormat').value=suggested?.format_code||formats[0]?.format_code||'';
-   }
-   await Promise.all([loadDrawParticipants(),loadDrawResults(),loadAdminDrawAssignments()]);
-   legacy.scrollIntoView({behavior:'smooth',block:'start'});
-   if(!drawId){
-    $('generateDrawBtn').textContent='إجراء القرعة وحفظها';
-    $('generateDrawBtn').disabled=false;
-   }else{
-    $('generateDrawBtn').textContent='القرعة محفوظة';
-    $('generateDrawBtn').disabled=true;
-   }
-  }catch(e){showMessage('drawCenterMessage','تعذر فتح الفئة: '+errorDetails(e),'error');}
- });
+async function openDrawCenterCategory(categoryId,drawId,comp){
+ try{
+  $('dwCompetition').value=comp;
+  selectedCompetitionId=comp;
+  selectedCompetition=drawCompetitionsCache.find(x=>String(x.id)===String(comp))||null;
+  refreshDrawCategoryOptions(categoryId);
+  $('dwCategory').value=categoryId;
+  const legacy=document.querySelector('#drawsSection .draw-legacy');
+  legacy.classList.remove('hidden');
+  legacy.classList.add('active');
+  $('drawCenterView').classList.add('hidden');
+  $('drawCenterDetail').classList.add('hidden');
+  if(!$('drawBackToCategories')){
+   const back=document.createElement('button');
+   back.type='button';back.id='drawBackToCategories';back.className='secondary nav-back';
+   back.textContent='← العودة إلى الفئات';
+   legacy.prepend(back);
+   back.onclick=()=>{legacy.classList.add('hidden');legacy.classList.remove('active');$('drawCenterView').classList.remove('hidden');loadDrawCenter();};
+  }
+  if(!drawId){
+   const formats=drawFormatsCache;
+   const suggested=formats.find(f=>['direct_knockout','round_robin','quarter_final_repechage'].includes(f.format_code));
+   $('dwFormat').value=suggested?.format_code||formats[0]?.format_code||'';
+  }
+  await Promise.all([loadDrawParticipants(),loadDrawResults(),loadAdminDrawAssignments()]);
+  legacy.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!drawId){
+   $('generateDrawBtn').textContent='إجراء القرعة وحفظها';
+   $('generateDrawBtn').disabled=false;
+  }else{
+   $('generateDrawBtn').textContent='القرعة محفوظة';
+   $('generateDrawBtn').disabled=true;
+  }
+ }catch(e){showMessage('drawCenterMessage','تعذر فتح الفئة: '+errorDetails(e),'error');}
 }
 async function openAthletesWorkspace(){try{ensureAdmin();hideAdminWorkspaces();$('athletesSection').classList.remove('hidden');await loadDrawWorkspaceLists();$('athletesSection').scrollIntoView({behavior:'smooth'});await Promise.all([loadAthleteDirectory(),loadAdminAthletesWorkspace()]);}catch(e){showMessage('directAthleteMsg',errorDetails(e),'error');}}
 async function loadAdminAthletesWorkspace(){try{ensureAdmin();
