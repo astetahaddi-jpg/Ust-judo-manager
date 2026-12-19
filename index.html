@@ -2295,7 +2295,7 @@ async function loadDrawCompetitionOverview(){
  try{
   const results=await Promise.all([db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp),db.from('coach_entry_requests').select('id,athlete_id,weight_category_id,status').eq('competition_id',comp).eq('status','pending')]);
   for(const x of results)if(x.error)throw x.error;
-  const entries=(results[0].data||[]).filter(e=>(e.registration_status||'')!=='withdrawn'),draws=results[1].data||[],pending=results[2].data||[];
+  const entries=(results[0].data||[]).filter(e=>isApprovedCompetitionEntry(e.registration_status)),draws=results[1].data||[],pending=results[2].data||[];
   const ids=[...new Set([...entries.map(e=>e.athlete_id),...pending.map(e=>e.athlete_id)].filter(Boolean))];let athletes=[];
   if(ids.length){const a=await db.from('athletes').select('id,gender').in('id',ids);if(a.error)throw a.error;athletes=a.data||[];}
   const am=new Map(athletes.map(a=>[a.id,a])),male=entries.filter(e=>am.get(e.athlete_id)?.gender==='male').length,female=entries.filter(e=>am.get(e.athlete_id)?.gender==='female').length;
@@ -2343,7 +2343,7 @@ async function loadDrawParticipants(){
   if(!comp||!cat){$('dwParticipants').innerHTML='<div class="empty">اختر المنافسة والفئة.</div>';return;}
   const {data,error}=await db.from('competition_entries').select('id,athlete_id,weight_category_id,actual_weight,seed_number,registration_status,age_category').eq('competition_id',comp).eq('weight_category_id',cat);
   if(error)throw error;
-  drawEntriesCache=(data||[]).filter(e=>(e.registration_status||'')!=='withdrawn');
+  drawEntriesCache=(data||[]).filter(e=>isApprovedCompetitionEntry(e.registration_status));
   await refreshDrawAthleteOptions();
   const entryAthleteIds=[...new Set(drawEntriesCache.map(e=>e.athlete_id).filter(Boolean))];
   let entryAthletes=[];
@@ -2379,7 +2379,7 @@ async function generateSelectedDraw(){
   if(!competitionId||!categoryId||!format)throw new Error('اختر المنافسة وفئة الوزن ونظام القرعة.');
   const {data:existing,error:exErr}=await db.from('draws').select('id').eq('competition_id',competitionId).eq('weight_category_id',categoryId);
   if(exErr)throw exErr;if(existing?.length)throw new Error('توجد قرعة منشأة لهذه الفئة. اعرض القرعة الحالية بدلاً من إنشاء نسخة مكررة.');
-  const {data:entries,error}=await db.from('competition_entries').select('athlete_id,seed_number,registration_status').eq('competition_id',competitionId).eq('weight_category_id',categoryId).neq('registration_status','withdrawn');
+  const {data:entries,error}=await db.from('competition_entries').select('athlete_id,seed_number,registration_status').eq('competition_id',competitionId).eq('weight_category_id',categoryId);
   if(error)throw error;
   let participants=(entries||[]).filter(e=>isApprovedCompetitionEntry(e.registration_status));
   const repechage=format==='quarter_final_repechage';
