@@ -1730,7 +1730,7 @@ async function loadAdminDrawAssignments(){
  try{
   ensureAdmin();
   if(!selectedCompetitionId)return;
-  const target=$("drawsSection")&&!$("drawsSection").classList.contains("hidden")?$("workspaceDrawAssignments"):$("adminDrawAssignments");
+  const target=$("drawsSection")&&!$("drawsSection").classList.contains("hidden")?($("drawCenterAssignments")||$("workspaceDrawAssignments")):$("adminDrawAssignments");
   if(target)target.innerHTML='<div class="empty">جارٍ تحميل القرعات...</div>';
   const [drawRes,refRes]=await Promise.all([
    db.from("draws").select("id,competition_id,weight_category_id,draw_format").eq("competition_id",selectedCompetitionId),
@@ -1765,7 +1765,7 @@ async function loadAdminDrawAssignments(){
 async function sendDrawToReferee(drawId){
  try{
   ensureAdmin();
-  const activeTarget=$("drawsSection")&&!$("drawsSection").classList.contains("hidden")?$("workspaceDrawAssignments"):$("adminDrawAssignments");const select=activeTarget?.querySelector(`.admin-draw-referee[data-draw="${CSS.escape(drawId)}"]`);
+  const activeTarget=$("drawsSection")&&!$("drawsSection").classList.contains("hidden")?($("drawCenterAssignments")||$("workspaceDrawAssignments")):$("adminDrawAssignments");const select=activeTarget?.querySelector(`.admin-draw-referee[data-draw="${CSS.escape(drawId)}"]`);
   const refereeId=select?.value||'';
   if(!refereeId)throw new Error('اختر الحكم قبل الإرسال.');
   const {error}=await db.from('draw_assignments').upsert({draw_id:drawId,referee_id:refereeId,assigned_by:currentProfile.id},{onConflict:'draw_id'});
@@ -2363,7 +2363,7 @@ async function loadDrawResults(){try{
   const {data:allDraws,error:allDrawsError}=await db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false});
   if(allDrawsError)throw allDrawsError;
   const list=allDraws||[];
-  if(!list.length){$('drawResultsView').innerHTML='<div class="empty">لا توجد قرعات منشأة لهذه المنافسة بعد. اختر فئة الوزن لعرض المشاركين.</div>';return;}
+  if(!list.length){($('drawCenterResults')||$('drawResultsView')).innerHTML='<div class="empty">لا توجد قرعات منشأة لهذه المنافسة بعد. اختر فئة الوزن لعرض المشاركين.</div>';return;}
   const categoryIds=[...new Set(list.map(d=>d.weight_category_id).filter(Boolean))];
   const {data:cats,error:catsError}=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',categoryIds);
   if(catsError)throw catsError;
