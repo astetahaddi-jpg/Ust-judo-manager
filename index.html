@@ -269,7 +269,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
   <div id="workspaceDrawAssignments"><div class="empty">اختر المنافسة لتحميل القرعات.</div></div>
   <div id="workspaceDrawAssignMsg" class="message"></div>
  </div>
- <div class="note">التوليد الآلي مفعّل حالياً لنظام الدوري من دور واحد والإقصاء المباشر بأعداد متوافقة مع جدول إقصائي كامل (2 أو 4 أو 8 أو 16 أو 32). الأنظمة الأخرى تظهر في القائمة لكنها تحتاج خوارزمية قرعة مستقلة قبل اعتمادها، ولن يتم توليد قرعة غير موثوقة لها.</div>
+ <div class="note">الأنظمة المدعومة آلياً: الدوري من دور واحد، الإقصاء المباشر، والإقصاء مع إعادة المنافسة بعد ربع النهائي. نظام الإعادة المزدوجة غير مفعّل حتى تكتمل خوارزميته المستقلة. تتطلب قرعة إعادة المنافسة 8 أو 16 أو 32 مشاركاً، وتُنشئ مسارين للاستدراك ومباراتين للبرونزية.</div>
 </section>
 
 <section id="usersSection" class="hidden">
@@ -2180,14 +2180,14 @@ async function generateSelectedDraw(){
   const {data:entries,error}=await db.from('competition_entries').select('athlete_id,seed_number,registration_status').eq('competition_id',competitionId).eq('weight_category_id',categoryId).neq('registration_status','withdrawn');
   if(error)throw error;
   let participants=(entries||[]).filter(e=>e.registration_status==='confirmed'||e.registration_status==='registered');
-  const repechage=['quarter_final_repechage','double_repechage'].includes(format);
+  const repechage=format==='quarter_final_repechage';
   if(participants.length<2)throw new Error('يلزم تسجيل رياضيين اثنين على الأقل.');
   let bouts=[];
   if(format==='round_robin'){
    let pool=participants.map(x=>x.athlete_id);if(pool.length%2)pool.push(null);const n=pool.length;
    for(let r=0;r<n-1;r++){const roundName='الجولة '+(r+1);for(let i=0;i<n/2;i++){const a=pool[i],b=pool[n-1-i];if(a&&b)bouts.push({round_name:roundName,bout_number:bouts.length+1,blue_athlete_id:a,white_athlete_id:b});}pool=[pool[0],pool[n-1],...pool.slice(1,n-1)];}
   }else{
-   if(!['direct_knockout','quarter_final_repechage','double_repechage'].includes(format))throw new Error('مولّد هذا النظام غير متاح بعد، ولم يتم إنشاء أي بيانات.');
+   if(!['direct_knockout','quarter_final_repechage'].includes(format))throw new Error(format==='double_repechage'?'نظام الإعادة المزدوجة غير مفعّل بعد؛ اختر الإقصاء مع إعادة المنافسة بعد ربع النهائي.':'مولّد هذا النظام غير متاح بعد، ولم يتم إنشاء أي بيانات.');
    const count=participants.length;
    if(![2,4,8,16,32].includes(count))throw new Error('عدد المشاركين يجب أن يكون 2 أو 4 أو 8 أو 16 أو 32 دون إعفاءات.');
    if(repechage&&count<8)throw new Error('إعادة المنافسة تتطلب 8 مشاركين على الأقل.');
@@ -2223,7 +2223,7 @@ async function generateSelectedDraw(){
   }catch(linkError){await db.from('bouts').delete().eq('draw_id',draw.id);await db.from('draws').delete().eq('id',draw.id);throw new Error('فشل ربط المسارات وتم التراجع عن الإنشاء: '+errorDetails(linkError));}
   const {error:cfgErr}=await db.from('draw_configurations').upsert({competition_id:competitionId,weight_category_id:categoryId,format_code:format,participant_count:participants.length,status:'generated'},{onConflict:'competition_id,weight_category_id'});
   if(cfgErr)showMessage('drawWorkspaceMsg','تم إنشاء القرعة، لكن تعذر تحديث سجل الإعدادات: '+errorDetails(cfgErr),'error');
-  else showMessage('drawWorkspaceMsg','تم إنشاء القرعة: '+participants.length+' مشارك و'+bouts.length+' نزال، مع ربط مسارات الفائزين والخاسرين.','success');
+  else showMessage('drawWorkspaceMsg','تم إنشاء القرعة: '+participants.length+' مشارك و'+bouts.length+' نزال. '+(repechage?'تم ربط الخاسرين من ربع النهائي بمساري الاستدراك، وربط فائزي الاستدراك بخاسري نصف النهائي في مباراتي البرونزية.':'تم ربط مسارات الفائزين في الأدوار التالية.'),'success');
   await loadDrawResults();
  }catch(e){showMessage('drawWorkspaceMsg','لم يتم إنشاء القرعة: '+errorDetails(e),'error');}
 }
