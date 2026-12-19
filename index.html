@@ -2107,7 +2107,7 @@ async function loadDrawWorkspaceLists(){
    db.from('competitions').select('id,name,season_year').order('start_date',{ascending:false}),
    db.from('competition_formats').select('format_code,format_name,description').order('format_name'),
    db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight,season_year,birth_year_min,birth_year_max').order('season_year',{ascending:false}),
-   db.from('athletes').select('id,first_name,last_name,gender,birth_date,club_id,active').eq('active',true).order('first_name')
+   db.from('athletes').select('id,first_name,last_name,gender,birth_date,club_id,active').order('first_name')
   ]);
   for(const x of [c,f,w,a])if(x.error)throw x.error;
   drawCompetitionsCache=c.data||[];
@@ -2140,7 +2140,7 @@ async function loadDrawWorkspaceLists(){
 function refreshDrawCategoryOptions(preferredId=''){
  const comp=drawCompetitionsCache.find(x=>x.id===$('dwCompetition').value);
  const season=comp?.season_year;
- const cats=weightCategoriesCache.filter(x=>!season||x.season_year===season);
+ const cats=weightCategoriesCache.filter(x=>!season||Number(x.season_year)===Number(season));
  $('dwCategory').innerHTML='<option value="">اختر الفئة</option>'+cats.map(w=>`<option value="${escapeHTML(w.id)}">${escapeHTML(ageLabel(w.age_category))} · ${w.gender==='male'?'ذكور':'إناث'} · ${w.is_heavyweight?'مفتوح':w.weight_limit+' كغ'} · ${w.season_year}</option>`).join('');
  if(preferredId&&cats.some(x=>x.id===preferredId))$('dwCategory').value=preferredId;
 }
@@ -2167,10 +2167,18 @@ async function loadDrawParticipants(){
  try{
   const comp=$('dwCompetition').value,cat=$('dwCategory').value;
   if(!comp||!cat){$('dwParticipants').innerHTML='<div class="empty">اختر المنافسة والفئة.</div>';return;}
-  const {data,error}=await db.from('competition_entries').select('id,athlete_id,weight_category_id,actual_weight,seed_number,registration_status,age_category').eq('competition_id',comp).eq('weight_category_id',cat).neq('registration_status','withdrawn');
-  if(error)throw error;drawEntriesCache=data||[];
+  const {data,error}=await db.from('competition_entries').select('id,athlete_id,weight_category_id,actual_weight,seed_number,registration_status,age_category').eq('competition_id',comp).eq('weight_category_id',cat);
+  if(error)throw error;
+  drawEntriesCache=(data||[]).filter(e=>(e.registration_status||'')!=='withdrawn');
   await refreshDrawAthleteOptions();
-  const athleteMap=new Map(drawAthletesCache.map(a=>[a.id,a]));
+  const entryAthleteIds=[...new Set(drawEntriesCache.map(e=>e.athlete_id).filter(Boolean))];
+  let entryAthletes=[];
+  if(entryAthleteIds.length){
+   const {data:athletes,error:athleteError}=await db.from('athletes').select('id,first_name,last_name,gender,birth_date,club_id').in('id',entryAthleteIds);
+   if(athleteError)throw athleteError;
+   entryAthletes=athletes||[];
+  }
+  const athleteMap=new Map(entryAthletes.map(a=>[a.id,a]));
   const male=drawEntriesCache.filter(e=>athleteMap.get(e.athlete_id)?.gender==='male').length;
   const female=drawEntriesCache.filter(e=>athleteMap.get(e.athlete_id)?.gender==='female').length;
   $('dwParticipantCount').textContent=drawEntriesCache.length+' مشارك';
@@ -2249,7 +2257,24 @@ async function generateSelectedDraw(){
 }
 async function loadDrawResults(){try{
  const comp=$('dwCompetition').value,cat=$('dwCategory').value;
- if(!comp||!cat)throw new Error('اختر المنافسة والفئة.');
+ if(!comp)throw new Error('اختر المنافسة أولاً.');
+ if(!cat){
+  const {data:allDraws,error:allDrawsError}=await db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false});
+  if(allDrawsError)throw allDrawsError;
+  const list=allDraws||[];
+  if(!list.length){$('drawResultsView').innerHTML='<div class="empty">لا توجد قرعات منشأة لهذه المنافسة بعد. اختر فئة الوزن لعرض المشاركين.</div>';return;}
+  const categoryIds=[...new Set(list.map(d=>d.weight_category_id).filter(Boolean))];
+  const {data:cats,error:catsError}=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',categoryIds);
+  if(catsError)throw catsError;
+  const catMap=new Map((cats||[]).map(c=>[c.id,c]));
+  const drawIds=list.map(d=>d.id);
+  const {data:boutRows,error:boutError}=await db.from('bouts').select('id,draw_id,status').in('draw_id',drawIds);
+  if(boutError)throw boutError;
+  const counts=new Map();
+  (boutRows||[]).forEach(b=>{const x=counts.get(b.draw_id)||{total:0,done:0};x.total++;if(b.status==='completed')x.done++;counts.set(b.draw_id,x);});
+  $('drawResultsView').innerHTML='<div class="workspace-list">'+list.map(d=>{const c=catMap.get(d.weight_category_id)||{};const x=counts.get(d.id)||{total:0,done:0};return '<div class="draw-admin-row"><div><strong>'+escapeHTML(ageLabel(c.age_category)||'فئة غير محددة')+' · '+(c.gender==='male'?'ذكور':'إناث')+' · '+(c.is_heavyweight?'مفتوح':(c.weight_limit??'—')+' كغ')+'</strong><div class="note">'+escapeHTML(d.draw_format||'قرعة')+' · '+x.total+' نزال · '+x.done+' مكتمل</div></div><span class="badge success">قرعة منشأة</span></div>';}).join('')+'</div><div class="note">اختر فئة الوزن أعلاه لفتح جدول نزالاتها.</div>';
+  return;
+ }
  const {data:draws,error}=await db.from('draws').select('id,draw_format,created_at').eq('competition_id',comp).eq('weight_category_id',cat).order('created_at',{ascending:false});
  if(error)throw error;
  if(!draws?.length){$('drawResultsView').innerHTML='<div class="empty">لا توجد قرعة لهذه الفئة.</div>';return;}
