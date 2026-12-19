@@ -2156,12 +2156,22 @@ async function loadDrawCenter(){
  if(!comp){box.innerHTML='<div class="empty">اختر المنافسة لعرض الفئات المسجل فيها رياضيون.</div>';return;}
  box.innerHTML='<div class="empty">جارٍ تحميل الفئات المسجلة...</div>';
  try{
-  const [e,d]=await Promise.all([
+  const [e,d,coach]=await Promise.all([
    db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),
-   db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false})
+   db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false}),
+   db.from('coach_entry_requests').select('id,athlete_id,competition_id,weight_category_id,status').eq('competition_id',comp)
   ]);
   if(e.error)throw e.error;if(d.error)throw d.error;
-  drawCenterEntries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status)&&x.weight_category_id);
+  // المصدر الأساسي هو تسجيلات المنافسة، مع استكمال أي طلب مدرب تمت الموافقة عليه
+  // ولم ينشئ RPC الخاص بالموافقة سجل competition_entries له.
+  const entries=(e.data||[]).filter(x=>isApprovedCompetitionEntry(x.registration_status)&&x.weight_category_id);
+  const approvedRequests=(coach.error?[]:(coach.data||[]).filter(x=>['approved','accepted','registered','confirmed'].includes(String(x.status||'').toLowerCase())&&x.weight_category_id));
+  const seen=new Set(entries.map(x=>String(x.athlete_id)+'|'+String(x.weight_category_id)));
+  approvedRequests.forEach(x=>{
+   const key=String(x.athlete_id)+'|'+String(x.weight_category_id);
+   if(!seen.has(key)){entries.push({id:'coach-'+x.id,athlete_id:x.athlete_id,weight_category_id:x.weight_category_id,registration_status:x.status});seen.add(key);}
+  });
+  drawCenterEntries=entries;
   drawCenterDraws=d.data||[];
   const catIds=[...new Set(drawCenterEntries.map(x=>x.weight_category_id))];
   let cats=[];
