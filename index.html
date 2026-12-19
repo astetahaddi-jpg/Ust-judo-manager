@@ -130,6 +130,32 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 .draw-match-top{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:#1a3049;border-radius:9px 9px 0 0;font-size:11px;color:#a9c1d8}.draw-match-status{color:#d7bd79}.draw-athlete{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:11px 10px;min-height:43px;border-top:1px solid #263a50;font-size:13px}.draw-athlete.blue{border-right:4px solid #2785d8}.draw-athlete.white{border-right:4px solid #d8e2ed}.draw-athlete-name{font-weight:650;overflow-wrap:anywhere}.draw-athlete.is-winner{background:#173b35;color:#a8f0ca}.draw-winner-mark{font-size:10px;color:#8be0b6;white-space:nowrap}
 .draw-board-legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 12px;color:var(--muted);font-size:11px}.draw-board-legend span{display:flex;align-items:center;gap:6px}.draw-board-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-blue{background:#2785d8}.legend-white{background:#d8e2ed}.legend-winner{background:#38b77c}
 @media(max-width:600px){.draw-round{width:220px;min-width:220px}.draw-bracket{gap:22px}.draw-athlete{font-size:12px}}
+ 
+/* Modern age/weight navigation */
+#drawsSection .draw-legacy{display:none!important}
+#drawsSection>.workspace-section,#drawsSection>.workspace-toolbar:not(:first-of-type){display:none!important}
+#drawsSection .workspace-toolbar{grid-template-columns:1fr}
+#athletesSection> .workspace-section:not(details .workspace-section){display:none}
+#athletesSection>details{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#101f32}
+#athletesSection>details>summary{cursor:pointer;font-weight:800;color:var(--gold);padding:5px}
+.age-nav-grid,.weight-nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.age-nav-card,.weight-nav-card{border:1px solid #35506b;border-radius:16px;background:linear-gradient(145deg,#172d45,#102033);padding:16px;color:#edf5ff;text-align:right;cursor:pointer;transition:.18s;box-shadow:0 7px 20px #0002}
+.age-nav-card:hover,.weight-nav-card:hover{transform:translateY(-2px);border-color:#efb94c}
+.age-nav-card strong,.weight-nav-card strong{display:block;font-size:19px;margin-bottom:7px}
+.age-nav-card small,.weight-nav-card small{color:#b7cbe0;font-size:14px}
+.gender-chip{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:17px;padding:8px 13px;border-radius:12px}
+.gender-chip.male{color:#65b8ff;background:#12385a;border:1px solid #247dc0}
+.gender-chip.female{color:#ff8295;background:#511e31;border:1px solid #b63b5a}
+.weight-nav-card.male{border-right:5px solid #2785d8}.weight-nav-card.female{border-right:5px solid #d9274f}
+.draw-state{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:7px 11px;font-weight:800;font-size:13px}
+.draw-state.done{background:#123c31;color:#83e4b7}.draw-state.wait{background:#4b3514;color:#ffd27b}
+.directory-athlete{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#111f32;margin:8px 0}
+.directory-athlete strong{font-size:16px}.directory-athlete small{display:block;color:var(--muted);margin-top:4px}
+.directory-age-button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:17px 18px;border-radius:14px;border:1px solid #34516d;background:#172d45;color:#fff;text-align:right;font-size:19px;font-weight:900;cursor:pointer;margin:10px 0}
+.directory-age-button .count{background:#294765;border-radius:22px;padding:5px 12px;color:#fff;font-size:16px}
+.nav-back{margin:10px 0 16px}
+@media(max-width:600px){.age-nav-grid,.weight-nav-grid{grid-template-columns:1fr}.directory-athlete{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -206,7 +232,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 <div class="module module-clickable" id="openUsersBtn" role="button" tabindex="0"><span class="module-icon">👥</span><strong>إدارة المستخدمين</strong><small>المدربون والحكام</small></div>
 <div class="module module-clickable" id="openCompetitionsBtn" role="button" tabindex="0"><span class="module-icon">🏆</span><strong>المنافسات</strong><small>إنشاء ونشر وإدارة المنافسات</small></div>
 <div class="module module-clickable" id="openFilesBtn" role="button" tabindex="0"><span class="module-icon">📁</span><strong>إدارة الملفات</strong><small>رفع وتنزيل وتنظيم ملفات الأندية</small></div>
-<div class="module module-clickable" id="openWeightsBtn" role="button" tabindex="0"><span class="module-icon">⚖️</span><strong>الفئات والأوزان</strong><small>إدارة فئات الموسم والأوزان حسب الجنس وسنوات الميلاد</small></div>
+
 <div class="module module-clickable" id="openAthletesBtn" role="button" tabindex="0"><span class="module-icon">🥋</span><strong>الرياضيون</strong><small>طلبات المدربين والإضافة المباشرة</small></div>
 <div class="module module-clickable" id="openDrawsBtn" role="button" tabindex="0"><span class="module-icon">🎯</span><strong>القرعة والنتائج</strong><small>تسجيل المشاركين، إعداد القرعة، متابعة النزالات وإسناد الحكم</small></div>
 </div>
@@ -233,6 +259,10 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
 </section>
 
 <section id="athletesSection" class="admin-workspace hidden">
+ <div class="section-title"><div><h3>دليل الرياضيين المسجلين</h3><div class="subtitle">تصفح الرياضيين حسب المنافسة والفئة العمرية والوزن.</div></div><button type="button" class="secondary" id="reloadAthletesAdminBtn">⟳ تحديث</button></div>
+ <div class="workspace-toolbar"><div class="wide"><label for="athleteDirectoryCompetition">المنافسة</label><select id="athleteDirectoryCompetition"><option value="">اختر المنافسة</option></select></div></div>
+ <div id="athleteDirectoryView"><div class="empty">اختر المنافسة لعرض الرياضيين المسجلين.</div></div>
+ <details class="workspace-section"><summary>طلبات المدربين والإضافة المباشرة</summary>
  <div class="section-title"><div><h3>إدارة الرياضيين</h3><div class="subtitle">طلبات تسجيل المدربين والإضافات المباشرة من المدير العام.</div></div><button type="button" class="secondary" id="reloadAthletesAdminBtn">تحديث</button></div>
  <div class="workspace-section"><div class="section-title"><h3>طلبات تسجيل المدربين</h3><span class="badge" id="coachRequestsCount">0 طلب</span></div><div id="coachRequestsList" class="workspace-list"><div class="empty">جارٍ تحميل الطلبات...</div></div></div>
  <div class="workspace-section"><div class="section-title"><h3>إضافة مباشرة</h3><span class="badge">بواسطة المدير العام</span></div>
@@ -244,8 +274,15 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
  <div><label for="directAthleteClub">النادي</label><select id="directAthleteClub"><option value="">بدون نادٍ</option></select></div>
  </div><div class="form-actions"><button type="submit">حفظ في قائمة الرياضيين</button></div><div id="directAthleteMsg" class="message"></div></form>
  <div class="section-title"><h3>الرياضيون المضافون مباشرة</h3><span class="badge" id="directAthletesCount">0 رياضي</span></div><div id="directAthletesList" class="workspace-list"><div class="empty">جارٍ التحميل...</div></div></div>
+</details>
 </section>
 <section id="drawsSection" class="admin-workspace hidden">
+ <div class="section-title"><div><h3>مركز القرعة</h3><div class="subtitle">اختر المنافسة، ثم الفئة العمرية والوزن لإجراء القرعة أو فتح القرعة المحفوظة.</div></div><button type="button" class="secondary" id="reloadDrawWorkspaceBtn">⟳ تحديث</button></div>
+ <div class="workspace-toolbar"><div class="wide"><label for="drawCenterCompetition">المنافسة</label><select id="drawCenterCompetition"><option value="">اختر المنافسة</option></select></div></div>
+ <div id="drawCenterView"><div class="empty">اختر المنافسة لعرض الفئات المسجل فيها رياضيون.</div></div>
+ <div id="drawCenterDetail" class="hidden"></div>
+ <div id="drawCenterMessage" class="message"></div>
+ <div class="draw-legacy hidden">
  <div class="section-title"><div><h3>إدارة القرعة والنتائج</h3><div class="subtitle">اختر المنافسة والفئة، راجع المسجلين، ثم أنشئ القرعة وأرسلها للحكم.</div></div><button type="button" class="secondary" id="reloadDrawWorkspaceBtn">تحديث</button></div>
  <div class="workspace-toolbar">
   <div><label for="dwCompetition">المنافسة *</label><select id="dwCompetition"><option value="">اختر المنافسة</option></select></div>
@@ -272,6 +309,7 @@ td button{padding:7px 11px;font-size:12px;margin:2px}
   <div id="workspaceDrawAssignMsg" class="message"></div>
  </div>
  <div class="note">الأنظمة المدعومة آلياً: الدوري من دور واحد، الإقصاء المباشر، والإقصاء مع إعادة المنافسة بعد ربع النهائي. نظام الإعادة المزدوجة غير مفعّل حتى تكتمل خوارزميته المستقلة. تتطلب قرعة إعادة المنافسة 8 أو 16 أو 32 مشاركاً، وتُنشئ مسارين للاستدراك ومباراتين للبرونزية.</div>
+ </div>
 </section>
 
 <section id="usersSection" class="hidden">
@@ -2073,7 +2111,44 @@ async function deleteWeightCategory(id){if(!confirm('حذف هذا الوزن؟ 
 $('weightCategoryForm').addEventListener('submit',async ev=>{ev.preventDefault();try{ensureAdmin();const season=Number($('wcSeason').value),heavy=$('wcHeavy').value==='true',weight=$('wcWeight').value===''?null:Number($('wcWeight').value),min=$('wcBirthMin').value===''?null:Number($('wcBirthMin').value),max=$('wcBirthMax').value===''?null:Number($('wcBirthMax').value);if(!Number.isInteger(season)||season<2000||season>2100)throw new Error('سنة الموسم غير صحيحة.');if(!heavy&&(!weight||weight<=0))throw new Error('أدخل حد الوزن أو اختر الوزن المفتوح.');if(min&&max&&min>max)throw new Error('نطاق سنوات الميلاد غير صحيح.');const payload={season_year:season,age_category:$('wcAge').value,gender:$('wcGender').value,weight_limit:heavy?null:weight,is_heavyweight:heavy,birth_year_min:min,birth_year_max:max};const q=editingWeightCategoryId?db.from('weight_categories').update(payload).eq('id',editingWeightCategoryId):db.from('weight_categories').insert(payload);const {error}=await q;if(error)throw error;showMessage('weightsMsg',editingWeightCategoryId?'تم تعديل الفئة/الوزن.':'تمت إضافة الفئة/الوزن.','success');resetWeightCategoryForm();$('weightsSeasonFilter').value=season;await loadWeightCategories();}catch(e){showMessage('weightsMsg','تعذر الحفظ: '+errorDetails(e),'error');}});
 $('cancelWeightEditBtn').onclick=resetWeightCategoryForm;$('reloadWeightsBtn').onclick=loadWeightCategories;$('weightsSeasonFilter').onchange=loadWeightCategories;$('weightsAgeFilter').onchange=loadWeightCategories;$('weightsGenderFilter').onchange=loadWeightCategories;
 
-async function openAthletesWorkspace(){try{ensureAdmin();$('athletesSection').classList.remove('hidden');await loadAdminAthletesWorkspace();$('athletesSection').scrollIntoView({behavior:'smooth'});}catch(e){showMessage('directAthleteMsg',errorDetails(e),'error');}}
+let athleteDirectoryEntries=[],athleteDirectoryAthletes=[],drawCenterEntries=[],drawCenterDraws=[];
+function groupByAge(rows){const m=new Map();rows.forEach(x=>{const k=x.age_category||'غير محددة';if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]));}
+async function loadAthleteDirectory(){
+ const comp=$('athleteDirectoryCompetition').value,box=$('athleteDirectoryView');if(!comp){box.innerHTML='<div class="empty">اختر المنافسة لعرض الرياضيين المسجلين.</div>';return;}
+ try{
+  const e=await db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp);if(e.error)throw e.error;
+  athleteDirectoryEntries=(e.data||[]).filter(x=>(x.registration_status||'')!=='withdrawn');
+  const aids=[...new Set(athleteDirectoryEntries.map(x=>x.athlete_id))],cids=[...new Set(athleteDirectoryEntries.map(x=>x.weight_category_id))];
+  const [a,c]=await Promise.all([aids.length?db.from('athletes').select('id,first_name,last_name,gender,birth_date,club_id').in('id',aids):Promise.resolve({data:[],error:null}),cids.length?db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',cids):Promise.resolve({data:[],error:null})]);
+  if(a.error)throw a.error;if(c.error)throw c.error;athleteDirectoryAthletes=a.data||[];const am=new Map(athleteDirectoryAthletes.map(x=>[x.id,x])),cm=new Map((c.data||[]).map(x=>[x.id,x]));
+  const byAge=new Map();athleteDirectoryEntries.forEach(en=>{const cat=cm.get(en.weight_category_id);if(!cat)return;const key=cat.age_category;if(!byAge.has(key))byAge.set(key,[]);byAge.get(key).push({entry:en,cat,athlete:am.get(en.athlete_id)});});
+  box.innerHTML=byAge.size?[...byAge.entries()].map(([age,items])=>'<button class="directory-age-button" data-age="'+escapeHTML(age)+'"><span>🥋 '+escapeHTML(ageLabel(age))+'</span><span class="count">'+items.length+' رياضي</span></button><div class="directory-age-content hidden" data-content="'+escapeHTML(age)+'"></div>').join(''):'<div class="empty">لا يوجد رياضيون مسجلون في هذه المنافسة.</div>';
+  box.querySelectorAll('.directory-age-button').forEach(b=>b.onclick=()=>{const target=box.querySelector('[data-content="'+CSS.escape(b.dataset.age)+'"]');target.classList.toggle('hidden');if(!target.dataset.loaded){const items=byAge.get(b.dataset.age)||[],weights=new Map();items.forEach(x=>{const k=x.cat.id;if(!weights.has(k))weights.set(k,[]);weights.get(k).push(x);});target.innerHTML=[...weights.entries()].map(([id,list])=>{const c=list[0].cat,sex=c.gender==='female'?'female':'male';return '<div class="weight-nav-card '+sex+'"><strong><span class="gender-chip '+sex+'">'+(sex==='female'?'♀ إناث':'♂ ذكور')+'</span>　'+(c.is_heavyweight?'وزن مفتوح':c.weight_limit+' كغ')+'</strong><small>'+list.length+' رياضي مسجل</small><div class="directory-weight-athletes">'+list.map(x=>'<div class="directory-athlete"><strong>'+escapeHTML([x.athlete?.first_name,x.athlete?.last_name].filter(Boolean).join(' ')||'رياضي')+'</strong><small>'+escapeHTML(x.athlete?.birth_date||'')+'</small></div>').join('')+'</div></div>';}).join('');target.dataset.loaded='1';}});
+ }catch(err){box.innerHTML='<div class="empty">تعذر تحميل الرياضيين: '+escapeHTML(errorDetails(err))+'</div>';}
+}
+async function loadDrawCenter(){
+ const comp=$('drawCenterCompetition').value,box=$('drawCenterView');$('drawCenterDetail').classList.add('hidden');
+ if(!comp){box.innerHTML='<div class="empty">اختر المنافسة لعرض الفئات المسجل فيها رياضيون.</div>';return;}
+ try{
+  const [e,d]=await Promise.all([db.from('competition_entries').select('id,athlete_id,weight_category_id,registration_status').eq('competition_id',comp),db.from('draws').select('id,weight_category_id,draw_format,created_at').eq('competition_id',comp).order('created_at',{ascending:false})]);
+  if(e.error)throw e.error;if(d.error)throw d.error;
+  drawCenterEntries=(e.data||[]).filter(x=>(x.registration_status||'')!=='withdrawn');drawCenterDraws=d.data||[];
+  const catIds=[...new Set(drawCenterEntries.map(x=>x.weight_category_id).filter(Boolean))];let cats=[];
+  if(catIds.length){const c=await db.from('weight_categories').select('id,age_category,gender,weight_limit,is_heavyweight').in('id',catIds);if(c.error)throw c.error;cats=c.data||[];}
+  const catMap=new Map(cats.map(x=>[x.id,x])),byAge=new Map();drawCenterEntries.forEach(x=>{const c=catMap.get(x.weight_category_id);if(!c)return;if(!byAge.has(c.age_category))byAge.set(c.age_category,[]);byAge.get(c.age_category).push({entry:x,cat:c});});
+  box.innerHTML=byAge.size?[...byAge.entries()].map(([age,items])=>'<button class="directory-age-button draw-age-open" data-age="'+escapeHTML(age)+'"><span>🏅 '+escapeHTML(ageLabel(age))+'</span><span class="count">'+items.length+' مشارك</span></button>').join(''):'<div class="empty">لا توجد فئات تضم رياضيين مسجلين في هذه المنافسة.</div>';
+  box.querySelectorAll('.draw-age-open').forEach(b=>b.onclick=()=>renderDrawAge(b.dataset.age,byAge.get(b.dataset.age)||[],catMap,comp));
+ }catch(err){box.innerHTML='<div class="empty">تعذر تحميل فئات القرعة: '+escapeHTML(errorDetails(err))+'</div>';}
+}
+async function renderDrawAge(age,items,catMap,comp){
+ const detail=$('drawCenterDetail'),weights=new Map();items.forEach(x=>{if(!weights.has(x.cat.id))weights.set(x.cat.id,[]);weights.get(x.cat.id).push(x);});
+ detail.classList.remove('hidden');detail.innerHTML='<button class="secondary nav-back" id="drawAgeBack">← العودة إلى الفئات</button><h3>'+escapeHTML(ageLabel(age))+'</h3><div class="weight-nav-grid">'+[...weights.entries()].map(([id,list])=>{const c=list[0].cat,draw=drawCenterDraws.find(d=>d.weight_category_id===id),sex=c.gender==='female'?'female':'male';return '<div class="weight-nav-card '+sex+'"><strong><span class="gender-chip '+sex+'">'+(sex==='female'?'♀ إناث':'♂ ذكور')+'</span>　'+(c.is_heavyweight?'وزن مفتوح':c.weight_limit+' كغ')+'</strong><small>'+list.length+' مشارك</small><p><span class="draw-state '+(draw?'done':'wait')+'">'+(draw?'✓ القرعة أُجريت':'◷ لم تُجرَ القرعة')+'</span></p><button class="weight-action" data-category="'+id+'" data-draw="'+(draw?.id||'')+'">'+(draw?'فتح القرعة المحفوظة':'إجراء القرعة')+'</button></div>';}).join('')+'</div>';
+ $('drawAgeBack').onclick=()=>detail.classList.add('hidden');
+ detail.querySelectorAll('.weight-action').forEach(b=>b.onclick=async()=>{const categoryId=b.dataset.category,drawId=b.dataset.draw;const legacy=async()=>{ $('dwCompetition').value=comp;$('dwCategory').value=categoryId;selectedCompetitionId=comp;selectedCompetition=drawCompetitionsCache.find(x=>x.id===comp)||null;refreshDrawCategoryOptions(categoryId);await loadDrawParticipants();await loadDrawResults();await loadAdminDrawAssignments();$('drawCenterDetail').classList.add('hidden');$('drawCenterView').classList.add('hidden');$('drawCenterMessage').innerHTML='';const pane=$('drawCenterDetail');pane.classList.remove('hidden');pane.innerHTML='<button class="secondary nav-back" id="drawDetailBack">← العودة إلى الفئات</button><div id="drawResultsView"></div><div class="workspace-section"><h3>إسناد القرعة إلى حكم</h3><div id="workspaceDrawAssignments"></div><div id="workspaceDrawAssignMsg" class="message"></div></div><div id="drawWorkspaceMsg" class="message"></div>';if(!drawId){const formats=drawFormatsCache;const suggested=formats.find(f=>['direct_knockout','round_robin','quarter_final_repechage'].includes(f.format_code));$('dwFormat').value=suggested?.format_code||formats[0]?.format_code||'';await generateSelectedDraw();}else await loadDrawResults();await loadAdminDrawAssignments();$('drawDetailBack').onclick=()=>{pane.classList.add('hidden');$('drawCenterView').classList.remove('hidden');};};
+ await legacy();
+ });
+}
+async function openAthletesWorkspace(){try{ensureAdmin();hideAdminWorkspaces();$('athletesSection').classList.remove('hidden');await loadDrawWorkspaceLists();$('athletesSection').scrollIntoView({behavior:'smooth'});await loadAthleteDirectory();await loadAdminAthletesWorkspace();}catch(e){showMessage('directAthleteMsg',errorDetails(e),'error');}}
 async function loadAdminAthletesWorkspace(){try{ensureAdmin();
  const [q,a]=await Promise.all([
   db.from('coach_entry_requests').select('id,coach_id,club_id,athlete_id,competition_id,weight_category_id,status,created_at').eq('status','pending').order('created_at',{ascending:true}),
@@ -2101,7 +2176,7 @@ async function loadAdminAthletesWorkspace(){try{ensureAdmin();
  }catch(e){showMessage('directAthleteMsg','تعذر تحميل قسم الرياضيين: '+errorDetails(e),'error');}}
 async function reviewCoachRequest(id,action){try{ensureAdmin();const {error}=await db.rpc('admin_review_coach_entry_request',{p_request_id:id,p_action:action});if(error)throw error;showMessage('directAthleteMsg',action==='approve'?'تمت الموافقة وإدراج الرياضي في المنافسة.':'تم رفض الطلب.','success');await loadAdminAthletesWorkspace();}catch(e){showMessage('directAthleteMsg','تعذر تنفيذ القرار: '+errorDetails(e),'error');}}
 async function addDirectAthlete(ev){ev.preventDefault();try{ensureAdmin();const payload={first_name:$('directAthleteFirst').value.trim(),last_name:$('directAthleteLast').value.trim(),gender:$('directAthleteGender').value,birth_date:$('directAthleteBirth').value,club_id:$('directAthleteClub').value||null,nationality:'Algeria',active:true,registration_source:'direct'};if(!payload.first_name||!payload.last_name||!payload.birth_date)throw new Error('أكمل البيانات الإلزامية.');const {error}=await db.from('athletes').insert(payload);if(error)throw error;$('directAthleteForm').reset();showMessage('directAthleteMsg','تمت إضافة الرياضي إلى قائمة «إضافة مباشرة».','success');await loadAdminAthletesWorkspace();}catch(e){showMessage('directAthleteMsg','تعذر حفظ الرياضي: '+errorDetails(e),'error');}}
-async function openDrawWorkspace(){try{ensureAdmin();$('drawsSection').classList.remove('hidden');await loadDrawWorkspaceLists();$('drawsSection').scrollIntoView({behavior:'smooth'});}catch(e){showMessage('drawWorkspaceMsg',errorDetails(e),'error');}}
+async function openDrawWorkspace(){try{ensureAdmin();hideAdminWorkspaces();$('drawsSection').classList.remove('hidden');await loadDrawWorkspaceLists();$('drawsSection').scrollIntoView({behavior:'smooth'});$('drawCenterCompetition').innerHTML=$('dwCompetition').innerHTML;$('drawCenterCompetition').value=$('dwCompetition').value;await loadDrawCenter();}catch(e){showMessage('drawCenterMessage',errorDetails(e),'error');}}
 async function loadDrawWorkspaceLists(){
  try{
   ensureAdmin();
@@ -2113,6 +2188,8 @@ async function loadDrawWorkspaceLists(){
   ]);
   for(const x of [c,f,w,a])if(x.error)throw x.error;
   drawCompetitionsCache=c.data||[];
+  if($('athleteDirectoryCompetition')){const old=$('athleteDirectoryCompetition').value;$('athleteDirectoryCompetition').innerHTML='<option value="">اختر المنافسة</option>'+drawCompetitionsCache.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)} — ${escapeHTML(x.season_year)}</option>`).join('');if(old)$('athleteDirectoryCompetition').value=old;}
+  if($('drawCenterCompetition')){const old=$('drawCenterCompetition').value;$('drawCenterCompetition').innerHTML='<option value="">اختر المنافسة</option>'+drawCompetitionsCache.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)} — ${escapeHTML(x.season_year)}</option>`).join('');if(old)$('drawCenterCompetition').value=old;}
   drawFormatsCache=f.data||[];
   weightCategoriesCache=w.data||[];
   drawAthletesCache=a.data||[];
@@ -2338,6 +2415,7 @@ $('toggleManualAthleteBtn').onclick=()=>{ensureAdmin();$('manualAthleteForm').cl
    التنقل بين الأقسام
 ===================================================== */
 
+function hideAdminWorkspaces(){document.querySelectorAll('.admin-workspace').forEach(x=>x.classList.add('hidden'));}
 function bindCard(id,fn){
  $(id).addEventListener("click",fn);
  $(id).addEventListener("keydown",e=>{
@@ -2356,10 +2434,12 @@ bindCard("openClubsBtn",async()=>{
 bindCard("openUsersBtn",openUsers);
 bindCard("openCompetitionsBtn",openCompetitions);
 bindCard("openFilesBtn",openFiles);
-bindCard("openWeightsBtn",openWeights);
+
 bindCard("openDrawsBtn",openDrawWorkspace);
 bindCard("openAthletesBtn",openAthletesWorkspace);
-$('reloadAthletesAdminBtn').onclick=loadAdminAthletesWorkspace;
+$('reloadAthletesAdminBtn').onclick=async()=>{await loadAthleteDirectory();await loadAdminAthletesWorkspace();};
+$('athleteDirectoryCompetition').onchange=loadAthleteDirectory;
+$('drawCenterCompetition').onchange=loadDrawCenter;
 $('directAthleteForm').addEventListener('submit',addDirectAthlete);
 $('directAthleteClub').innerHTML='<option value="">بدون نادٍ</option>'+allClubsCache.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');
 
