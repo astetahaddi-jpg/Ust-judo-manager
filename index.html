@@ -2128,7 +2128,10 @@ $('weightCategoryForm').addEventListener('submit',async ev=>{ev.preventDefault()
 $('cancelWeightEditBtn').onclick=resetWeightCategoryForm;$('reloadWeightsBtn').onclick=loadWeightCategories;$('weightsSeasonFilter').onchange=loadWeightCategories;$('weightsAgeFilter').onchange=loadWeightCategories;$('weightsGenderFilter').onchange=loadWeightCategories;
 
 function isApprovedCompetitionEntry(status){
- return status===null||status===undefined||status===""||status==="confirmed"||status==="registered";
+ const value=String(status??"").trim().toLowerCase();
+ // طلبات المدربين المعلقة تحفظ في coach_entry_requests؛
+ // أي تسجيل موجود في competition_entries يعد مقبولاً ما لم يكن مسحوباً.
+ return !["withdrawn","cancelled","canceled","rejected","pending","awaiting_approval"].includes(value);
 }
 let athleteDirectoryEntries=[],athleteDirectoryAthletes=[],drawCenterEntries=[],drawCenterDraws=[];
 function groupByAge(rows){const m=new Map();rows.forEach(x=>{const k=x.age_category||'غير محددة';if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]));}
